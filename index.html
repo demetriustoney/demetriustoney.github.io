@@ -55,6 +55,7 @@
 
   /* ---------- cover ---------- */
   .cover{padding:0}
+  html.home-lock, html.home-lock body{overflow:hidden;height:100%}
   .home-screen{min-height:calc(100svh - 96px);display:flex;align-items:center}
   .home-screen .wrap{width:100%}
   .home-flex{display:flex;align-items:center;gap:58px;padding:36px 0 10px}
@@ -1394,6 +1395,7 @@
   var foot = document.getElementById('cvFooter');
   if (!home || !cv || !foot) return;
   function showContent(hash){
+    document.documentElement.classList.remove('home-lock');
     if (cv.hidden){
       cv.hidden = false;
       foot.hidden = false;
@@ -1406,6 +1408,7 @@
     window.scrollTo(0, 0);
   }
   function showHome(){
+    document.documentElement.classList.add('home-lock');
     cv.hidden = true;
     foot.hidden = true;
     home.style.display = '';
@@ -1436,6 +1439,7 @@
     var t0 = document.querySelector(window.location.hash);
     if (t0 && cv.contains(t0)) showContent(window.location.hash);
   }
+  if (cv.hidden) document.documentElement.classList.add('home-lock');
 })();
 </script>
 
