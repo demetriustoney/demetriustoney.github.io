@@ -55,6 +55,11 @@
 
   /* ---------- cover ---------- */
   .cover{padding:0}
+  .home-flex{display:flex;align-items:center;gap:38px;padding:36px 0 10px}
+  .home-flex figure{flex:1.25}
+  .home-flex figure img{width:100%;height:auto;display:block;box-shadow:0 14px 34px rgba(0,0,0,.12)}
+  .home-name{flex:1;font-family:var(--serif);font-size:clamp(46px,6.5vw,86px);font-weight:700;line-height:1.04;letter-spacing:.01em}
+  @media (max-width:700px){ .home-flex{flex-direction:column;align-items:flex-start;gap:18px;padding-top:24px} .home-name{font-size:44px} }
   .cover figure{max-width:1180px;margin:0 auto;padding:18px 20px 0}
   .cover img{width:100%;max-height:88vh;object-fit:cover;object-position:center 30%}
   .cover figcaption{text-align:center;padding-bottom:6px}
@@ -254,11 +259,14 @@
 
 <main id="top">
 
-  <!-- COVER (photo only, as on the deck's first slide) -->
-  <section class="cover" aria-label="Cover">
-    <figure class="zoomable">
-      <img src="assets/asset-05.gif" alt="Looping studio footage of Demetrius Toney seated in his studio, reading, with his paintings on the walls behind him">
-    </figure>
+  <!-- HOME SCREEN — the studio GIF with his name beside it -->
+  <section class="home-screen" aria-label="Home">
+    <div class="wrap home-flex">
+      <figure>
+        <img src="assets/asset-05.gif" alt="Looping studio footage of Demetrius Toney seated in his studio, reading, with his paintings on the walls behind him">
+      </figure>
+      <h1 class="home-name">Demetrius Toney</h1>
+    </div>
   </section>
 
   <!-- Background audio: preloads immediately and tries to start right away;
@@ -282,7 +290,7 @@
     <div class="wrap">
       <div class="bio-grid">
         <div class="bio-text">
-          <h1 class="bio-name">Demetrius Toney</h1>
+          <h2 class="bio-name">Demetrius Toney</h2>
           <p class="bio-loc">Los Angeles, CA</p>
           <p>Demetrius Toney is a figurative painter who lives and works in Los Angeles, CA. Working mostly on wood, he paints portraits of the people and artists he is surrounded by and close to, drawn from moments of vulnerability and community.</p>
           <p>His work captures the subtle voyeurism of an observer watching his subjects in their element — unguarded, and often unaware they are being watched.</p>
