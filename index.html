@@ -1256,34 +1256,33 @@
 /* Selected Works gallery button: every pictured work in chronological order, with name and details */
 (function(){
   var works = [
-    {src:'assets/asset-37.jpg', cap:'<b><i>Untitled</i></b> · Pastel on paper, 2023'},
-    {src:'assets/asset-38.jpg', cap:'<b><i>Untitled</i></b> · Pastel on paper, 2023'},
-    {src:'assets/asset-39.jpg', cap:'<b><i>Untitled</i></b> · Pastel on paper, 2023'},
-    {src:'assets/asset-15.jpg', cap:'<b><i>Portrait of Weggens Jean-Baptiste</i></b> · Oil on panel, 2024'},
-    {src:'assets/asset-32.jpg', cap:'<b><i>Portrait of Weggens Jean-Baptiste</i></b> · Oil on panel, 2024'},
-    {src:'assets/asset-34.jpg', cap:'<b><i>Red Rasputin</i></b> · Oil on wood panel, 2024'},
-    {src:'assets/asset-35.jpg', cap:'<b><i>Blue Rasputin</i></b> · Oil on wood panel, 2024'},
-    {src:'assets/asset-36.jpg', cap:'<b><i>Portrait of Kial Hocker</i></b> · Oil on wood panel, 2024'},
-    {src:'assets/asset-11.jpg', cap:'<b><i>GoldenEye</i></b> · Oil on wood panel, 2025'},
-    {src:'assets/asset-12.jpg', cap:'<b><i>GoldenEye II</i></b> · Oil on wood panel, 2025'},
-    {src:'assets/asset-09.jpg', cap:'<b><i>Dinner at Raffi\u2019s</i></b> · Oil on wood, 2025'},
-    {src:'assets/asset-40.jpg', cap:'<b><i>\u201CSon of Man\u201D Shroud</i></b> · Oil on wood panel, 2025'},
-    {src:'assets/asset-41.jpg', cap:'<b><i>Inflated dictator</i></b> · Oil on canvas, 2025'},
-    {src:'assets/asset-29.jpg', cap:'<b><i>Studio Couch portrait</i></b> · Oil on wood panel, 2025'},
-    {src:'assets/asset-30.jpg', cap:'<b><i>Self portrait in Kill Me T-shirt</i></b> · Oil on canvas, 2025'},
-    {src:'assets/asset-33.jpg', cap:'<b><i>Untitled portrait of Alice Coltrane</i></b> · 2025'},
-    {src:'assets/asset-17.jpg', cap:'<b><i>Naheim</i></b> · Oil on wood panel, 2025'},
-    {src:'assets/asset-31.jpg', cap:'<b><i>Naheim</i></b> · Oil on wood panel, 2025'},
-    {src:'assets/asset-10.jpg', cap:'<b><i>Self and Raffi</i></b>'},
     {src:'assets/asset-27.jpg', cap:'<b><i>Self portrait with a gun</i></b> · Oil on wood panel, 2026'},
+    {src:'assets/asset-24.jpg', cap:'<b>Pool drawing</b> · Shown at <i>Painters\u2019 Pool</i>, Summer Books, Sep\u2013Oct 2026'},
+    {src:'assets/asset-23.jpg', cap:'<b><i>Afters at Marcelinos</i></b> · Oil on wood panel, 2026'},
     {src:'assets/asset-28.jpg', cap:'<b><i>Ballerina clown</i></b> · Oil on wood panel, 2026'},
     {src:'assets/asset-22.jpg', cap:'<b><i>Self at Marcelino\u2019s</i></b> · Oil on canvas, 2026'},
-    {src:'assets/asset-23.jpg', cap:'<b><i>Afters at Marcelinos</i></b> · Oil on wood panel, 2026'},
-    {src:'assets/asset-24.jpg', cap:'<b>Pool drawing</b> · Shown at <i>Painters\u2019 Pool</i>, Summer Books, Sep\u2013Oct 2026'},
     {src:'assets/asset-25.jpg', cap:'<b>Marcelino\u2019s drawing</b> · Oil pastel on paper, 2026'},
-    {src:'assets/asset-26.jpg', cap:'<b>Marcelino\u2019s drawing</b> · Oil pastel on paper, 2026'}
+    {src:'assets/asset-26.jpg', cap:'<b>Marcelino\u2019s drawing</b> · Oil pastel on paper, 2026'},
+    {src:'assets/asset-10.jpg', cap:'<b><i>Self and Raffi</i></b>'},
+    {src:'assets/asset-41.jpg', cap:'<b><i>Inflated dictator</i></b> · Oil on canvas, 2025'},
+    {src:'assets/asset-40.jpg', cap:'<b><i>\u201CSon of Man\u201D Shroud</i></b> · Oil on wood panel, 2025'},
+    {src:'assets/asset-33.jpg', cap:'<b><i>Untitled portrait of Alice Coltrane</i></b> · 2025'},
+    {src:'assets/asset-09.jpg', cap:'<b><i>Dinner at Raffi\u2019s</i></b> · Oil on wood, 2025'},
+    {src:'assets/asset-12.jpg', cap:'<b><i>GoldenEye II</i></b> · Oil on wood panel, 2025'},
+    {src:'assets/asset-11.jpg', cap:'<b><i>GoldenEye</i></b> · Oil on wood panel, 2025'},
+    {src:'assets/asset-17.jpg', cap:'<b><i>Naheim</i></b> · Oil on wood panel, 2025'},
+    {src:'assets/asset-31.jpg', cap:'<b><i>Naheim</i></b> · Oil on wood panel, 2025'},
+    {src:'assets/asset-29.jpg', cap:'<b><i>Studio Couch portrait</i></b> · Oil on wood panel, 2025'},
+    {src:'assets/asset-15.jpg', cap:'<b><i>Portrait of Weggens Jean-Baptiste</i></b> · Oil on panel, 2024'},
+    {src:'assets/asset-32.jpg', cap:'<b><i>Portrait of Weggens Jean-Baptiste</i></b> · Oil on panel, 2024'},
+    {src:'assets/asset-35.jpg', cap:'<b><i>Blue Rasputin</i></b> · Oil on wood panel, 2024'},
+    {src:'assets/asset-34.jpg', cap:'<b><i>Red Rasputin</i></b> · Oil on wood panel, 2024'},
+    {src:'assets/asset-39.jpg', cap:'<b><i>Untitled</i></b> · Pastel on paper, 2023'},
+    {src:'assets/asset-37.jpg', cap:'<b><i>Untitled</i></b> · Pastel on paper, 2023'},
+    {src:'assets/asset-38.jpg', cap:'<b><i>Untitled</i></b> · Pastel on paper, 2023'},
+    {src:'assets/asset-36.jpg', cap:'<b><i>Portrait of Kial Hocker</i></b> · Oil on wood panel, 2024'},
+    {src:'assets/asset-30.jpg', cap:'<b><i>Self portrait in Kill Me T-shirt</i></b> · Oil on canvas, 2025'}
   ];
-  works.reverse();
   var btn = document.getElementById('galleryBtn');
   var lb = document.getElementById('galleryLightbox');
   var img = document.getElementById('galImg');
