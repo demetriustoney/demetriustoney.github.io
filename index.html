@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Demetrius Toney — Artist CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --ink:#111111; --muted:#5a5a5a; --line:#e7e2da; --soft:#faf8f4;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Nunito", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:var(--ink)}
+  button,[role="button"]{min-height:44px;min-width:44px}
+
+  /* ---------- top nav ---------- */
+  .topnav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topnav-inner{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .topnav .brand{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.02em;text-decoration:none}
+  .topnav nav{display:flex;gap:4px;flex-wrap:wrap}
+  .topnav nav a{text-decoration:none;font-size:13.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 10px;border-radius:6px;transition:color .2s ease,background .2s ease,box-shadow .2s ease}
+  .topnav nav a:hover{color:var(--ink);background:var(--soft)}
+  .topnav nav a.active{color:var(--ink);font-weight:800;background:var(--soft);box-shadow:inset 0 -2px 0 var(--ink)}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0 8px}
+  section:first-of-type{padding-top:0}
+
+  h1,h2,h3{font-family:var(--serif);line-height:1.08;margin:0}
+  .kicker{font-size:12.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .sec-title{font-size:clamp(34px,5vw,52px);font-weight:600;margin-bottom:14px}
+  .sec-lede{max-width:68ch;color:#2b2b2b;margin:0 0 28px}
+  .rule{height:1px;background:var(--line);border:0;margin:56px 0 0}
+
+  /* clickable images */
+  figure{margin:0}
+  figure.zoomable{cursor:zoom-in}
+  figure.zoomable img{transition:transform .35s ease, box-shadow .35s ease}
+  figure.zoomable:hover img{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.14)}
+  figcaption{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.5}
+  figcaption b{color:var(--ink);font-weight:700}
+  figcaption i{font-family:var(--serif);font-size:16px}
+
+  /* ---------- cover ---------- */
+  .cover{padding:0}
+  .cover figure{max-width:1180px;margin:0 auto;padding:18px 20px 0}
+  .cover img{width:100%;max-height:88vh;object-fit:cover;object-position:center 30%}
+  .cover figcaption{text-align:center;padding-bottom:6px}
+  .scroll-hint{text-align:center;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:14px 0 0;font-weight:700}
+
+  /* ---------- bio ---------- */
+  .bio-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+  .bio-name{font-size:clamp(44px,6.5vw,72px);font-weight:700;letter-spacing:.01em;margin-bottom:6px}
+  .bio-loc{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--muted);margin:0 0 22px}
+  .bio-text p{margin:0 0 16px;max-width:62ch}
+  .mini-head{font-family:var(--serif);font-size:26px;font-weight:700;margin:30px 0 8px}
+  .res-list{list-style:none;margin:0;padding:0}
+  .res-list li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .res-list .yrs{font-weight:700;white-space:nowrap}
+
+  /* ---------- exhibitions ---------- */
+  .ex-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+  .ex-year{font-family:var(--serif);font-size:30px;font-weight:700;margin:26px 0 6px}
+  .ex-year:first-child{margin-top:0}
+  .ex-list{list-style:none;margin:0;padding:0}
+  .ex-list li{padding:11px 0;border-bottom:1px solid var(--line)}
+  .ex-list .t{font-weight:700}
+  .ex-list li.ex-bold{font-weight:700}
+  .ex-list li.ex-bold .d{color:#3d3d3d}
+  .ex-list .d{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+  .pool-ball-btn{background:none;border:0;cursor:pointer;font-size:16px;line-height:1;padding:4px 5px;margin-left:4px;vertical-align:middle;min-height:32px;min-width:32px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
+  .pool-ball-btn:hover{background:var(--soft)}
+  .pool-ball-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  /* ---------- background audio + sound toggle ---------- */
+  /* The audio element stays rendered (some browsers refuse to play a
+     display:none / hidden element) but is visually clipped away. */
+  .media-hidden{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;border:0;padding:0;margin:0}
+  .sound-toggle{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.14);min-height:44px}
+  .sound-toggle:hover{background:var(--soft)}
+  .sound-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .sound-toggle svg{width:18px;height:18px;flex-shrink:0}
+  .sound-toggle .st-on{display:none}
+  .sound-toggle.is-on .st-on{display:block}
+  .sound-toggle.is-on .st-off{display:none}
+  .sound-toggle.is-waiting{animation:soundPulse 1.6s ease-in-out infinite;border-color:var(--ink)}
+  @keyframes soundPulse{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.14)}50%{box-shadow:0 8px 24px rgba(0,0,0,.14),0 0 0 7px rgba(17,17,17,.14)}}
+
+  /* ---------- interstitial studio loop (between Residencies and Exhibitions) ---------- */
+  .studio-break{padding:8px 0 0}
+  .studio-break figure{max-width:760px;margin:0 auto}
+  .studio-break img{width:100%;height:auto;display:block;background:#111;box-shadow:0 14px 34px rgba(0,0,0,.12)}
+
+  /* ---------- galleries: varied pacing ---------- */
+  .g1{max-width:860px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .g-asym{display:grid;grid-template-columns:1.35fr .85fr;gap:28px;align-items:start}
+  .stack{display:grid;gap:28px}
+  .note{font-size:14.5px;color:var(--muted);font-style:italic;max-width:62ch;margin-top:18px}
+
+  /* ---------- figures ---------- */
+  .figures-band{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:64px;padding:56px 0 64px}
+  .figures-word{font-family:var(--serif);font-weight:700;font-size:clamp(56px,11vw,124px);letter-spacing:.06em;line-height:.95;margin:0 0 8px}
+  .figures-sub{color:var(--muted);max-width:60ch;margin:0 0 34px}
+
+  /* ---------- selected works ---------- */
+  .works-cols{columns:2;column-gap:56px}
+  .works-cols p{margin:0 0 12px;break-inside:avoid;font-size:16px}
+  .works-cols i{font-family:var(--serif);font-size:18px}
+  .ex-list a.ex-link{text-decoration:underline;text-decoration-color:#c9c2b4;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+  .ex-list a.ex-link:hover{text-decoration-color:var(--ink);background:var(--soft)}
+  .ex-list a.ex-link:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  section[id]{scroll-margin-top:84px}
+  figure[id]{scroll-margin-top:96px}
+  .works-cols a.work-link{text-decoration:underline;text-decoration-color:#c9c2b4;text-underline-offset:3px;cursor:pointer}
+  .works-cols a.work-link:hover{text-decoration-color:var(--ink);background:var(--soft)}
+  .works-cols a.work-link:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  figure[id^="work-"]{scroll-margin-top:96px}
+  figure.work-flash img{box-shadow:0 0 0 4px #111,0 18px 40px rgba(0,0,0,.22)!important}
+  figure:target img{box-shadow:0 0 0 4px #111,0 18px 40px rgba(0,0,0,.22)}
+
+  /* ---------- GAG! ---------- */
+  .gag-quote{font-family:var(--serif);font-style:italic;font-size:clamp(23px,3vw,31px);line-height:1.35;max-width:56ch;margin:4px 0 28px}
+  .gag-btn{display:inline-block;text-decoration:none;line-height:0;border-radius:8px;flex-shrink:0}
+  .gag-btn img{width:240px;max-width:58vw;height:auto;display:block}
+  .gag-btn:hover img{opacity:.92}
+  .gag-btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .gag-cta{display:flex;align-items:flex-start;gap:18px;flex-wrap:nowrap}
+  .gag-label{display:flex;flex-direction:column;align-items:flex-start;padding-top:72px}
+  .gag-label-text{font-family:var(--serif);font-style:italic;font-weight:600;font-size:40px;line-height:1;color:var(--ink);white-space:nowrap}
+  .gag-arrow{width:118px;height:42px;margin-top:8px;color:var(--ink)}
+  @media (max-width:560px){
+    .gag-label{padding-top:44px}
+    .gag-label-text{font-size:30px}
+    .gag-arrow{width:88px;height:32px}
+    .gag-btn img{width:190px}
+  }
+
+  /* ---------- contact ---------- */
+  .contact{text-align:center;padding-bottom:72px}
+  .contact figure{max-width:760px;margin:0 auto 30px}
+  .contact .c-name{font-family:var(--serif);font-size:clamp(36px,5vw,54px);font-weight:700}
+  .contact p{margin:6px 0;color:#2b2b2b}
+  .contact a{font-weight:700}
+
+  footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;font-size:13.5px;color:var(--muted)}
+
+  /* ---------- lightbox ---------- */
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(12,12,12,.96);display:none;flex-direction:column}
+  .lightbox.open{display:flex}
+  .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;color:#fff}
+  .lb-count{font-size:13.5px;font-weight:700;letter-spacing:.08em;color:#cfcfcf;min-width:70px}
+  .lb-actions{display:flex;gap:6px}
+  .lb-btn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-family:var(--sans);font-size:15px;font-weight:700;padding:10px 18px;cursor:pointer;min-height:44px}
+  .lb-btn:hover{background:rgba(255,255,255,.22)}
+  .lb-stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:6px 64px;min-height:0}
+  .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 50px rgba(0,0,0,.6)}
+  .lb-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;width:52px;height:52px;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .lb-arrow:hover{background:rgba(255,255,255,.24)}
+  .lb-prev{left:10px}.lb-next{right:10px}
+  .lb-cap{color:#eee;text-align:center;padding:12px 20px 20px;font-size:15px;line-height:1.55}
+  .lb-cap b{color:#fff}
+  .lb-cap i{font-family:var(--serif);font-size:17px}
+  body.lb-locked{overflow:hidden}
+
+  /* ---------- video lightbox ---------- */
+  .video-lightbox{position:fixed;inset:0;z-index:110;background:rgba(12,12,12,.96);display:none;flex-direction:column}
+  .video-lightbox.open{display:flex}
+  .video-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 20px 24px;min-height:0}
+  .video-stage video{max-width:100%;max-height:100%;width:auto;height:auto;max-height:82vh;background:#000;box-shadow:0 10px 50px rgba(0,0,0,.6)}
+
+  /* ---------- pleasure palace + brewery popups ---------- */
+  .pp-lightbox,.brew-lightbox,.raffi-lightbox{position:fixed;inset:0;z-index:115;background:rgba(12,12,12,.97);display:none;flex-direction:column}
+  .pp-lightbox.open,.brew-lightbox.open,.raffi-lightbox.open{display:flex}
+  .pp-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0}
+  .pp-gallery{max-width:760px;margin:0 auto;padding:22px 18px 40px;display:grid;gap:34px}
+  .pp-gallery figure{margin:0}
+  .pp-gallery img{width:100%;height:auto;display:block;box-shadow:0 10px 40px rgba(0,0,0,.55)}
+  .pp-gallery video{width:100%;height:auto;display:block;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.55)}
+  .pp-gallery figcaption{color:#cfcfcf;font-size:14px;margin-top:10px;text-align:center}
+  .pp-gallery figcaption b{color:#fff}
+  .pp-intro{color:#eee;text-align:center;max-width:56ch;margin:2px auto 4px;font-size:15.5px;line-height:1.6}
+  .pp-intro i{font-family:var(--serif);font-size:17px}
+  .topnav nav a.pp-tab{cursor:pointer}
+  .res-popup-link{text-decoration:underline;text-decoration-color:#c9c2b4;text-underline-offset:3px;cursor:pointer;color:var(--ink);font-weight:700}
+  .res-popup-link:hover{text-decoration-color:var(--ink);background:var(--soft)}
+  .res-popup-link:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  @media (max-width:820px){
+    .bio-grid,.ex-grid,.g-asym{grid-template-columns:1fr}
+    .g2,.g3{grid-template-columns:1fr}
+    .works-cols{columns:1}
+    section{padding-top:48px}
+    .lb-stage{padding:6px 8px}
+    .lb-arrow{width:46px;height:46px;top:auto;bottom:-4px;transform:none}
+    .lb-prev{left:14px}.lb-next{right:14px}
+    .topnav nav a{padding:10px 7px;font-size:12.5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    figure.zoomable img{transition:none}
+    .sound-toggle.is-waiting{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="#top">Demetrius Toney</a>
+    <nav aria-label="Sections">
+      <a href="#bio">Bio</a>
+      <a href="#exhibitions">Exhibitions</a>
+      <a href="#painters-pool">Painters Pool</a>
+      <a href="#figures">Figures</a>
+      <a href="#selected-works">Selected Works</a>
+      <a href="#gag">GAG!</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- COVER (photo only, as on the deck's first slide) -->
+  <section class="cover" aria-label="Cover">
+    <figure class="zoomable">
+      <img src="assets/asset-01.jpg" alt="Demetrius Toney crouching in his studio in 2026, with Self at Marcelino's and Afters at Marcelinos on the walls behind him">
+      <figcaption>Demetrius Toney in his studio, 2026 — with <i>Self at Marcelino's</i> and <i>Afters at Marcelinos</i> on the walls</figcaption>
+    </figure>
+    <p class="scroll-hint">Scroll ↓</p>
+  </section>
+
+  <!-- Background audio: preloads immediately and tries to start right away;
+       browsers block sound before the first interaction, so the script at the
+       end of the page retries on every tap / click / keypress until the track
+       is really playing, then unmutes it. The sound toggle (fixed, bottom
+       right) is the always-available manual start and shows whether the
+       song is on. The track loops. -->
+  <audio id="siteAudio" class="media-hidden" loop preload="auto" autoplay muted playsinline aria-hidden="true" tabindex="-1">
+    <source src="assets/asset-02.m4a" type="audio/mp4">
+    <source src="assets/asset-03.mp3" type="audio/mpeg">
+  </audio>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn the background song on or off" title="Background song on / off">
+    <svg class="st-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
+    <svg class="st-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>
+    <span id="soundToggleLabel">Sound off</span>
+  </button>
+
+  <!-- BIO -->
+  <section id="bio">
+    <div class="wrap">
+      <div class="bio-grid">
+        <figure class="zoomable">
+          <img src="assets/asset-04.jpg" alt="Demetrius Toney facing the camera in his studio in 2024, a paintbrush held in his mouth, with portraits on the wall behind him">
+          <figcaption>Demetrius Toney in the studio, 2024</figcaption>
+        </figure>
+        <div class="bio-text">
+          <h1 class="bio-name">Demetrius Toney</h1>
+          <p class="bio-loc">Los Angeles, CA</p>
+          <p>Demetrius Toney is a figurative painter who lives and works in Los Angeles, CA. Working mostly on wood, he paints portraits of the people and artists he is surrounded by and close to, drawn from moments of vulnerability and community.</p>
+          <p>His work captures the subtle voyeurism of an observer watching his subjects in their element — unguarded, and often unaware they are being watched.</p>
+          <p>His work ranges from fully rendered depictions, to wood-stain pieces that reduce the figure to a bare outline, to pastel works that depict only the negative space of the shadows on and around his subjects.</p>
+
+          <h2 class="mini-head">Education</h2>
+          <p>Studied under painter Raffi Kalenderian for two years at his Lincoln Heights studio.</p>
+
+          <h2 class="mini-head">Residencies</h2>
+          <ul class="res-list">
+            <li><span><a href="#" class="res-popup-link" id="raffiTab" role="button" aria-haspopup="dialog" title="View Raffi Kalenderian studio photos">Raffi Kalenderian studio</a></span><span class="yrs">2024–2026</span></li>
+            <li><span><a href="#" class="res-popup-link" id="breweryTab" role="button" aria-haspopup="dialog" title="View Brewery Art Village studio photos">Brewery Art Village</a></span><span class="yrs">2023–2024</span></li>
+            <li><span><a href="#" class="res-popup-link" id="pleasurePalaceTab" role="button" aria-haspopup="dialog" title="View Pleasure Palace photos">Pleasure Palace</a></span><span class="yrs">2022</span></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- STUDIO LOOP — animated GIF in the page flow between Residencies and
+       Exhibitions; no nav tab. A GIF needs no play() call, no autoplay
+       permission and no tap: it animates and loops on its own in every
+       browser, including iOS WebViews where the video version was blocked. -->
+  <section class="studio-break" aria-label="Studio footage of Demetrius Toney">
+    <div class="wrap">
+      <figure>
+        <img src="assets/asset-05.gif" alt="Looping studio footage of Demetrius Toney seated in his studio, reading, with his paintings on the walls behind him" width="358" height="202">
+      </figure>
+    </div>
+  </section>
+
+  <!-- EXHIBITIONS -->
+  <section id="exhibitions">
+    <div class="wrap">
+      <p class="kicker">CV</p>
+      <h2 class="sec-title">Exhibitions</h2>
+      <p class="sec-lede">Select a title to jump to photos of that exhibition on this page.</p>
+      <div class="ex-grid">
+        <div>
+          <h3 class="ex-year">2026</h3>
+          <ul class="ex-list">
+            <li><span class="t"><a class="ex-link" href="#work-pool-drawing">Painters' Pool</a></span> — Summer Books, Los Angeles, CA<span class="d">September – October 2026 <button class="pool-ball-btn" id="poolBallBtn" type="button" aria-label="Play video from Painters' Pool at Summer Books" title="Play video">🎱</button></span></li>
+            <li><span class="t">Other Places Art Fair</span> with GAG!, Los Angeles<span class="d">September 19, 2026</span></li>
+            <li class="ex-bold"><span class="t"><a class="ex-link" href="#basket-bar">Basket Bar</a></span>, group exhibition at Night Gallery, Los Angeles, CA<span class="d">September 1–19, 2026</span></li>
+            <li class="ex-bold"><span class="t"><a class="ex-link" href="#tryst">TRYST Art Fair</a></span> with GAG!, Torrance Art Museum, Torrance, CA<span class="d">August 7–9, 2026</span></li>
+            <li><span class="t">EMERGE</span>, two-person exhibition with Michael Todd Serr, Baldwin Avenue Gallery, Sierra Madre, CA<span class="d">June 6 – July 25, 2026</span></li>
+            <li><span class="t">Salon Sessions 001</span>, GAG! x Harun Coffee, Los Angeles, CA<span class="d">February 28, 2026</span></li>
+          </ul>
+
+          <h3 class="ex-year">2025</h3>
+          <ul class="ex-list">
+            <li><span class="t"><a class="ex-link" href="#two-faced">A Cabinet of Curiosities</a></span>, Two Faced Gallery + Studio, Los Angeles, CA<span class="d">December 2025 – January 2026</span></li>
+            <li><span class="t">Fall Painting Exhibition</span>, curated by Ben Quinn, Barbara's at the Brewery, Los Angeles, CA<span class="d">November 2025</span></li>
+            <li><span class="t"><a class="ex-link" href="#grounded">1 Year of Grounded Showroom: Art &amp; Music Night</a></span>, Grounded Showroom<span class="d">August 16, 2025</span></li>
+            <li class="ex-bold"><span class="t"><a class="ex-link" href="#laguna">California Cool Art Auction</a></span>, Laguna Art Museum, Laguna Beach, CA<span class="d">2025</span></li>
+            <li><span class="t"><a class="ex-link" href="#redacted">REDACTED Art Fair</a></span>, presented by Gallery Thirtysix &amp; Level 8, curated by JM Art Management, Los Angeles, CA<span class="d">February 19–23, 2025</span></li>
+          </ul>
+
+          <h3 class="ex-year">2024</h3>
+          <ul class="ex-list">
+            <li><span class="t">Meadow Woods x GAG!</span>, group exhibition<span class="d">July 2024</span></li>
+            <li><span class="t"><a class="ex-link" href="#exhibition-residency-show">Residency group show</a></span>, Raffi Kalenderian's studio<span class="d">2024</span></li>
+          </ul>
+
+          <h3 class="ex-year">2023</h3>
+          <ul class="ex-list">
+            <li><span class="t">GAG! at These Days</span>, These Days, Los Angeles, CA<span class="d">December 16–30, 2023</span></li>
+            <li><span class="t">GAG! art show</span>, Permanent Storage Projects<span class="d">July 8, 2023</span></li>
+            <li><span class="t">SOLO</span>, group exhibition<span class="d">February 22, 2023</span></li>
+          </ul>
+        </div>
+        <div class="stack">
+          <figure class="zoomable">
+            <img src="assets/asset-06.jpg" alt="Installation view from a 2026 exhibition">
+            <figcaption>Installation view, 2026</figcaption>
+          </figure>
+          <figure class="zoomable" id="exhibition-residency-show">
+            <img src="assets/asset-07.jpg" alt="Demetrius Toney's paintings, including Naheim and Portrait of Kial Hocker, hung in Raffi Kalenderian's studio for the 2024 residency group show">
+            <figcaption>Residency group show at Raffi Kalenderian's studio, 2024 — <i>Naheim</i> and <i>Portrait of Kial Hocker</i> among the paintings hung</figcaption>
+          </figure>
+        </div>
+      </div>
+      <hr class="rule">
+    </div>
+  <!-- TRYST -->
+  <section id="tryst">
+    <div class="wrap">
+      <p class="kicker">August 7–9, 2026 · Torrance</p>
+      <h2 class="sec-title">TRYST Art Fair</h2>
+      <p class="sec-lede"><i>Afters at Marcelinos</i> installed at TRYST Art Fair with GAG!, Torrance Art Museum.</p>
+      <figure class="zoomable" style="max-width:560px">
+        <img src="assets/asset-08.jpg" alt="Afters at Marcelinos installed at TRYST Art Fair">
+        <figcaption><b><i>Afters at Marcelinos</i></b> · Installed at TRYST Art Fair, Torrance Art Museum, 2026</figcaption>
+      </figure>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- TWO FACED / DINNER AT RAFFI'S -->
+  <section id="two-faced">
+    <div class="wrap">
+      <p class="kicker">December 2025 – January 2026</p>
+      <h2 class="sec-title">A Cabinet of Curiosities — Two Faced Gallery</h2>
+      <p class="sec-lede">Works shown at Two Faced Gallery + Studio, Los Angeles, including <i>Dinner at Raffi's</i> and the <i>GoldenEye</i> paintings.</p>
+      <div class="g2">
+        <figure class="zoomable" id="work-dinner-at-raffis"><img src="assets/asset-09.jpg" alt="Dinner at Raffi's — a yellow interior with Raffi standing in the doorway"><figcaption><b><i>Dinner at Raffi's</i></b> · Oil on wood, 2025</figcaption></figure>
+        <figure class="zoomable"><img src="assets/asset-10.jpg" alt="Self and Raffi — a sepia canvas with two figures"><figcaption><b><i>Self and Raffi</i></b></figcaption></figure>
+      </div>
+      <div class="g2" style="margin-top:28px">
+        <figure class="zoomable" id="work-goldeneye"><img src="assets/asset-11.jpg" alt="GoldenEye — a kneeling girl on a yellow wood panel"><figcaption><b><i>GoldenEye</i></b> · Oil on wood panel, 2025</figcaption></figure>
+        <figure class="zoomable" id="work-goldeneye-ii"><img src="assets/asset-12.jpg" alt="GoldenEye II — a woman holding a drink on an ochre wood panel"><figcaption><b><i>GoldenEye II</i></b> · Oil on wood panel, 2025</figcaption></figure>
+      </div>
+      <p class="note">Demetrius made many paintings and drawings depicting his time studying under Raffi Kalenderian at the Brewery Art Village.</p>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- LAGUNA -->
+  <section id="laguna">
+    <div class="wrap">
+      <p class="kicker">2025</p>
+      <h2 class="sec-title">California Cool Art Auction — Laguna Art Museum</h2>
+      <p class="sec-lede"><i>Portrait of Weggens Jean-Baptiste</i> (2024) was included in the 42nd Annual California Cool Art Auction at Laguna Art Museum, Laguna Beach — Lot #163, oil on panel, courtesy of the artist — and sold at the auction.</p>
+      <div class="g-asym">
+        <figure class="zoomable">
+          <img src="assets/asset-13.jpg" alt="Demetrius Toney with his painting at Laguna Art Museum, pictured with Raffi Kalenderian, Weggens Jean-Baptiste, and Ben Quinn">
+          <figcaption>At Laguna Art Museum with Raffi Kalenderian, Weggens Jean-Baptiste, and Ben Quinn</figcaption>
+        </figure>
+        <div class="stack">
+          <figure class="zoomable"><img src="assets/asset-14.jpg" alt="Installation view at Laguna Art Museum"><figcaption>Installation view, Laguna Art Museum</figcaption></figure>
+          <figure class="zoomable" id="work-portrait-of-weggens-jean-baptiste"><img src="assets/asset-15.jpg" alt="Portrait of Weggens Jean-Baptiste — a seated figure in a dark interior"><figcaption><b><i>Portrait of Weggens Jean-Baptiste</i></b> · Oil on panel, 2024</figcaption></figure>
+        </div>
+      </div>
+      <figure class="zoomable" style="margin-top:28px;max-width:640px">
+        <img src="assets/asset-16.jpg" alt="Portrait of Weggens Jean-Baptiste installed at Laguna Art Museum with its auction wall label">
+        <figcaption>Installed at Laguna Art Museum, with auction label</figcaption>
+      </figure>
+      <hr class="rule">
+    </div>
+  </section>
+
+
+  </section>
+
+  <!-- BASKET BAR / NIGHT GALLERY -->
+  <section id="basket-bar">
+    <div class="wrap">
+      <p class="kicker">September 2026</p>
+      <h2 class="sec-title">Basket Bar — <strong>Night Gallery</strong></h2>
+      <p class="sec-lede"><i>Naheim</i> (2025), a reclining figure on a bed, was shown in <em>Basket Bar</em> at <strong>Night Gallery</strong>, Los Angeles, September 1–19, 2026 — presented as “Raffi and Al's Presents… Basket Bar” at Night Gallery North.</p>
+      <figure class="zoomable g1" id="work-naheim">
+        <img src="assets/asset-17.jpg" alt="Naheim — a figure reclining on a blue bed, holding a red phone, beneath a warm lamp">
+        <figcaption><b><i>Naheim</i></b> · Oil on wood panel, 2025 — shown at Basket Bar, <strong>Night Gallery</strong></figcaption>
+      </figure>
+      <div class="g3" style="margin-top:28px">
+        <figure class="zoomable"><img src="assets/asset-18.jpg" alt="Installation view of Naheim at Night Gallery"><figcaption>Installation view, Night Gallery</figcaption></figure>
+        <figure class="zoomable"><img src="assets/asset-19.jpg" alt="Installation view of Naheim at Night Gallery"><figcaption>Installation view, Night Gallery</figcaption></figure>
+        <figure class="zoomable"><img src="assets/asset-20.jpg" alt="Installation view of the Basket Bar exhibition at Night Gallery"><figcaption>Installation view, Basket Bar</figcaption></figure>
+      </div>
+      <figure class="zoomable" style="margin-top:28px;max-width:520px">
+        <img src="assets/asset-21.jpg" alt="Demetrius Toney standing with Naheim at Night Gallery">
+        <figcaption>Demetrius Toney with <i>Naheim</i> at Night Gallery</figcaption>
+      </figure>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- PAINTERS POOL -->
+  <section id="painters-pool">
+    <div class="wrap">
+      <p class="kicker">Series · Mid-2025 — Late 2026</p>
+      <h2 class="sec-title">Painters Pool</h2>
+      <p class="sec-lede">Begun in mid-2025 and continuing through late 2026, the Painters Pool series comes from nights at Marcelino's, a dive bar in Lincoln Heights, where Demetrius watched — and painted and drew — the art scene that gathered around the pool tables.</p>
+      <div class="g2">
+        <figure class="zoomable" id="work-self-at-marcelinos"><img src="assets/asset-22.jpg" alt="Self at Marcelino's — a player leaning over a blue pool table"><figcaption><b><i>Self at Marcelino's</i></b> · Oil on canvas, 2026</figcaption></figure>
+        <figure class="zoomable" id="work-afters-at-marcelinos"><img src="assets/asset-23.jpg" alt="Afters at Marcelinos — a wide pool-hall scene with a man in a white t-shirt holding a cue"><figcaption><b><i>Afters at Marcelinos</i></b> · Oil on wood panel, 2026</figcaption></figure>
+      </div>
+      <h3 class="mini-head">Marcelino's drawings <span style="font-family:var(--sans);font-size:15px;font-weight:600;color:var(--muted)">(Painters Pool series)</span></h3>
+      <p class="sec-lede">Oil pastel on paper — figures drawn at Marcelino's, including portraits of Dylan and Juan.</p>
+      <div class="g3">
+        <figure class="zoomable" id="work-pool-drawing"><img src="assets/asset-24.jpg" alt="Black-and-white pool drawing shown at Painters' Pool, Summer Books"><figcaption><b>Pool drawing</b> · Shown at <i>Painters' Pool</i>, Summer Books, Sep–Oct 2026</figcaption></figure>
+        <figure class="zoomable"><img src="assets/asset-25.jpg" alt="Marcelino's drawing — oil pastel on paper"><figcaption><b>Marcelino's drawing</b> · Oil pastel on paper</figcaption></figure>
+        <figure class="zoomable"><img src="assets/asset-26.jpg" alt="Marcelino's drawing — oil pastel on paper"><figcaption><b>Marcelino's drawing</b> · Oil pastel on paper</figcaption></figure>
+      </div>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- FIGURES -->
+  <div class="figures-band" id="figures">
+    <div class="wrap">
+      <h2 class="figures-word">FIGURES</h2>
+      <p class="figures-sub">Portraits and figures — fully rendered, reduced to an outline in wood stain, or held in shadow. Click any work to view it large.</p>
+      <div class="g2">
+        <figure class="zoomable" id="work-self-portrait-with-a-gun"><img src="assets/asset-27.jpg" alt="Self portrait with a gun"><figcaption><b><i>Self portrait with a gun</i></b> · Oil on wood panel, 2026</figcaption></figure>
+        <figure class="zoomable" id="work-ballerina-clown">
+          <img src="assets/asset-28.jpg" alt="Ballerina clown painting">
+          <figcaption><b><i>Ballerina clown</i></b> — 2026</figcaption>
+        </figure>
+      </div>
+      <div class="g2" style="margin-top:28px">
+        <figure class="zoomable" id="work-studio-couch-portrait"><img src="assets/asset-29.jpg" alt="Studio Couch portrait — a woman seated on a couch with a step ladder"><figcaption><b><i>Studio Couch portrait</i></b> · Oil on wood panel, 2025</figcaption></figure>
+        <figure class="zoomable" id="work-self-portrait-in-kill-me-t-shirt"><img src="assets/asset-30.jpg" alt="Self portrait in Kill Me T-shirt"><figcaption><b><i>Self portrait in Kill Me T-shirt</i></b> · Oil on canvas, 2025</figcaption></figure>
+      </div>
+      <div class="g2" style="margin-top:28px">
+        <figure class="zoomable" id="work-naheim-figures"><img src="assets/asset-31.jpg" alt="Naheim — a figure reclining on a blue bed, holding a red phone, beneath a warm lamp"><figcaption><b><i>Naheim</i></b> · Oil on wood panel, 2025</figcaption></figure>
+        <figure class="zoomable" id="work-portrait-of-weggens-jean-baptiste-figures"><img src="assets/asset-32.jpg" alt="Portrait of Weggens Jean-Baptiste — a seated figure in a dark interior"><figcaption><b><i>Portrait of Weggens Jean-Baptiste</i></b> · 2024</figcaption></figure>
+      </div>
+      <div class="g3" style="margin-top:28px">
+        <figure class="zoomable" id="work-untitled-portrait-of-alice-coltrane"><img src="assets/asset-33.jpg" alt="Untitled portrait of Alice Coltrane — a red and purple portrait"><figcaption><b><i>Untitled portrait of Alice Coltrane</i></b> · 2025</figcaption></figure>
+        <figure class="zoomable" id="work-red-rasputin"><img src="assets/asset-34.jpg" alt="Red Rasputin portrait"><figcaption><b><i>Red Rasputin</i></b> · Oil on wood panel, 2024</figcaption></figure>
+        <figure class="zoomable" id="work-blue-rasputin"><img src="assets/asset-35.jpg" alt="Blue Rasputin portrait"><figcaption><b><i>Blue Rasputin</i></b> · Oil on wood panel, 2024</figcaption></figure>
+      </div>
+      <figure class="zoomable" style="margin-top:28px;max-width:560px" id="work-portrait-of-kial-hocker"><img src="assets/asset-36.jpg" alt="Portrait of Kial Hocker — a hooded figure seated in a chair, smoking, beside a small round table"><figcaption><b><i>Portrait of Kial Hocker</i></b> · Oil on wood panel, 2024</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- UNTITLED PASTELS, 2023 (moved out of Painters Pool, after Figures) -->
+  <section id="untitled-pastels">
+    <div class="wrap">
+      <h2 class="sec-title">Untitled pastels, 2023</h2>
+      <p class="sec-lede">Three untitled pastel works from 2023, depicting only the negative space of shadows on and around their subjects.</p>
+      <div class="g3">
+        <figure class="zoomable" id="work-untitled-pastel-1"><img src="assets/asset-37.jpg" alt="Untitled pastel work, 2023"><figcaption><b><i>Untitled</i></b> · Pastel on paper, 2023</figcaption></figure>
+        <figure class="zoomable" id="work-untitled-pastel-2"><img src="assets/asset-38.jpg" alt="Untitled pastel work, 2023"><figcaption><b><i>Untitled</i></b> · Pastel on paper, 2023</figcaption></figure>
+        <figure class="zoomable" id="work-untitled-pastel-3"><img src="assets/asset-39.jpg" alt="Untitled pastel work, 2023"><figcaption><b><i>Untitled</i></b> · Pastel on paper, 2023</figcaption></figure>
+      </div>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- SHROUD + DICTATOR -->
+  <section id="shroud-dictator">
+    <div class="wrap">
+      <p class="kicker">2025 · A Pairing</p>
+      <h2 class="sec-title">Shroud &amp; Dictator</h2>
+      <div class="g2">
+        <figure class="zoomable" id="work-son-of-man-shroud"><img src="assets/asset-40.jpg" alt="Son of Man Shroud painting"><figcaption><b><i>“Son of Man” Shroud</i></b> · Oil on wood panel, 2025</figcaption></figure>
+        <figure class="zoomable" id="work-inflated-dictator"><img src="assets/asset-41.jpg" alt="Inflated dictator painting"><figcaption><b><i>Inflated dictator</i></b> · Oil on canvas, 2025</figcaption></figure>
+      </div>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- REDACTED -->
+  <section id="redacted">
+    <div class="wrap">
+      <p class="kicker">February 19–23, 2025 · DTLA</p>
+      <h2 class="sec-title">REDACTED Art Fair</h2>
+      <p class="sec-lede">Presented by Gallery Thirtysix &amp; Level 8, curated by JM Art Management, at REDACTED Lincoln Heights DTLA.</p>
+      <div class="g2">
+        <figure class="zoomable"><img src="assets/asset-42.jpg" alt="Demetrius Toney seated beside his painting at the REDACTED Art Fair"><figcaption>Demetrius Toney beside his painting at REDACTED</figcaption></figure>
+        <figure class="zoomable"><img src="assets/asset-43.jpg" alt="Installation view at REDACTED — the painting of a standing figure before a window, on a red rug, hung on a black wall"><figcaption>Installation view — standing figure before a window, on a red rug</figcaption></figure>
+      </div>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- GROUNDED -->
+  <section id="grounded">
+    <div class="wrap">
+      <p class="kicker">August 16, 2025</p>
+      <h2 class="sec-title">Grounded Showroom</h2>
+      <p class="sec-lede">One-year celebration of Grounded Showroom — Art &amp; Music Night (artist's work shown on far right). His work was also featured in a 2025 book by Nolan Gross, Grounded Showroom.</p>
+      <figure class="zoomable g1">
+        <img src="assets/asset-44.jpg" alt="Installation view of the Grounded Showroom one-year Art and Music Night, with Demetrius Toney's work on the far right">
+        <figcaption>Installation view, Grounded Showroom — artist's work on far right</figcaption>
+      </figure>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- SELECTED WORKS -->
+  <section id="selected-works">
+    <div class="wrap">
+      <p class="kicker">CV</p>
+      <h2 class="sec-title">Selected Works</h2>
+      <p class="sec-lede">Select a title to jump to that work pictured on this page.</p>
+      <div class="works-cols">
+        <p><a class="work-link" href="#work-self-portrait-with-a-gun"><i>Self portrait with a gun</i> — oil on wood panel, 2026</a></p>
+        <p><a class="work-link" href="#work-self-at-marcelinos"><i>Self at Marcelino's</i> — oil on canvas, 2026</a></p>
+        <p><a class="work-link" href="#work-afters-at-marcelinos"><i>Afters at Marcelinos</i> — oil on wood panel, 2026</a></p>
+        <p><a class="work-link" href="#work-ballerina-clown"><i>Ballerina clown</i> — oil on wood panel, 2026</a></p>
+        <p><i>Painters' Pool</i> — pastel on paper, 2026</p>
+        <p><i>Portrait of Oyl</i> — oil on canvas, 2026</p>
+        <p><a class="work-link" href="#work-dinner-at-raffis"><i>Dinner at Raffi's</i> — oil on wood, 2025</a></p>
+        <p><a class="work-link" href="#work-son-of-man-shroud"><i>“Son of Man” Shroud</i> — oil on wood panel, 2025</a></p>
+        <p><a class="work-link" href="#work-inflated-dictator"><i>Inflated dictator</i> — oil on canvas, 2025</a></p>
+        <p><a class="work-link" href="#work-goldeneye"><i>GoldenEye</i> — oil on wood panel, 2025</a></p>
+        <p><a class="work-link" href="#work-goldeneye-ii"><i>GoldenEye II</i> — oil on wood panel, 2025</a></p>
+        <p><a class="work-link" href="#work-naheim"><i>Naheim</i> — oil on wood panel, 2025</a></p>
+        <p><a class="work-link" href="#work-studio-couch-portrait"><i>Studio Couch portrait</i> — oil on wood panel, 2025</a></p>
+        <p><a class="work-link" href="#work-self-portrait-in-kill-me-t-shirt"><i>Self portrait in Kill Me T-shirt</i> — oil on canvas, 2025</a></p>
+        <p><i>Untitled</i> — oil and oil pastel on wood panel, 2025</p>
+        <p><a class="work-link" href="#work-untitled-portrait-of-alice-coltrane"><i>Untitled portrait of Alice Coltrane</i> — 2025</a></p>
+        <p><a class="work-link" href="#work-red-rasputin"><i>Red Rasputin</i> — oil on wood panel, 2024</a></p>
+        <p><a class="work-link" href="#work-blue-rasputin"><i>Blue Rasputin</i> — oil on wood panel, 2024</a></p>
+        <p><a class="work-link" href="#work-portrait-of-kial-hocker"><i>Portrait of Kial Hocker</i> — oil on wood panel, 2024</a></p>
+        <p><a class="work-link" href="#work-portrait-of-weggens-jean-baptiste"><i>Portrait of Weggens Jean-Baptiste</i> — oil on panel, 2024</a></p>
+        <p><a class="work-link" href="#work-untitled-pastel-1"><i>Untitled</i> — pastel on paper, 2023</a></p>
+        <p><a class="work-link" href="#work-untitled-pastel-2"><i>Untitled</i> — pastel on paper, 2023</a></p>
+        <p><a class="work-link" href="#work-untitled-pastel-3"><i>Untitled</i> — pastel on paper, 2023</a></p>
+      </div>
+      <p class="note" style="margin-top:24px">Talks — Artist Talk with Michael Todd Serr, Baldwin Avenue Gallery, 2026 · Artist Talk, Salon Sessions 001, Harun Coffee, 2026. &nbsp;·&nbsp; Collections — <i>Portrait of Weggens Jean-Baptiste</i>, sold at the California Cool Art Auction, Laguna Art Museum, 2025.</p>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- GAG! -->
+  <section id="gag">
+    <div class="wrap">
+      <p class="kicker">Collective</p>
+      <h2 class="sec-title">GAG!</h2>
+      <p class="sec-lede" style="font-family:var(--serif);font-size:25px;font-style:italic;margin-bottom:14px">Gallery Attendants Gallery</p>
+      <p class="sec-lede">An art collective I'm part of, formed with talented artists — some of my closest friends — back when we all worked as gallery attendants at MOCA, wanting to chart our own waters after feeling rejected by institutions.</p>
+      <blockquote class="gag-quote">&ldquo;an art collective formed by gallery attendants in response to the contemporary art world. the longest inside joke, gagging at the results.&rdquo;</blockquote>
+      <!-- Photo spot: GAG! Spokes-people at Cal Arts lecture (2026) — image file to be added here -->
+      <p class="sec-lede">Check us out!</p>
+      <div class="gag-cta">
+        <div class="gag-label">
+          <span class="gag-label-text">gag me</span>
+          <svg class="gag-arrow" viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M6 6 C 42 34, 76 38, 104 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M92 14 L106 21 L94 31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p style="margin:0"><a class="gag-btn" href="https://gagatm.com/" target="_blank" rel="noopener" aria-label="gag me"><img src="assets/asset-45.jpg" alt="gag me"></a></p>
+      </div>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- CONTACT / CLOSING -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <figure class="zoomable">
+        <img src="assets/asset-46.jpg" alt="Demetrius Toney in profile in his studio, 2024">
+        <figcaption>Demetrius Toney in the studio, 2024</figcaption>
+      </figure>
+      <p class="c-name">Demetrius Toney</p>
+      <p>Los Angeles, CA</p>
+      <p><a href="mailto:toneydemetrius6@gmail.com">toneydemetrius6@gmail.com</a> · <a href="tel:+12135717060">213-571-7060</a></p>
+      <p>Instagram <a href="https://www.instagram.com/givemethatofu" target="_blank" rel="noopener">@givemethatofu</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>Demetrius Toney — Artist CV · Los Angeles, CA · Click any image to view it large</footer>
+
+<!-- VIDEO LIGHTBOX -->
+<div class="video-lightbox" id="videoLightbox" role="dialog" aria-modal="true" aria-label="Painters' Pool video">
+  <div class="lb-bar">
+    <span class="lb-count">Painters' Pool — Summer Books</span>
+    <div class="lb-actions">
+      <button class="lb-btn" id="videoClose" type="button">✕ &nbsp;Close</button>
+    </div>
+  </div>
+  <div class="video-stage" id="videoStage">
+    <video id="poolVideo" src="assets/asset-47.mp4" controls playsinline preload="metadata"></video>
+  </div>
+</div>
+
+<!-- PLEASURE PALACE POPUP -->
+<div class="pp-lightbox" id="pleasurePalaceLightbox" role="dialog" aria-modal="true" aria-label="Pleasure Palace photos">
+  <div class="lb-bar">
+    <span class="lb-count">Pleasure Palace — Residency, 2022</span>
+    <div class="lb-actions">
+      <button class="lb-btn" id="ppClose" type="button">✕ &nbsp;Close</button>
+    </div>
+  </div>
+  <div class="pp-scroll" id="ppScroll" tabindex="0" aria-label="Pleasure Palace photos — scroll to view all">
+    <div class="pp-gallery">
+      <p class="pp-intro">Photos from <i>Pleasure Palace</i> — Demetrius Toney's 2022 residency. Scroll to view all four.</p>
+      <figure>
+        <img src="assets/asset-48.jpg" alt="Inside Pleasure Palace — a person in a hooded puffer jacket and cap standing in a red-walled room while another person crouches nearby and a third plays guitar on a couch">
+        <figcaption><b>Pleasure Palace</b> · 2022 — inside the house</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/asset-49.jpg" alt="Demetrius Toney at Pleasure Palace — portrait against a red wall in a blue, green and light-blue striped sweater, lit in blue and orange">
+        <figcaption><b>Pleasure Palace</b> · 2022 — portrait against the red wall</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/asset-50.jpg" alt="Friends gathered at Pleasure Palace at night — a woman in a pink dress in the centre with others around her, red walls and a city view through the window behind">
+        <figcaption><b>Pleasure Palace</b> · 2022 — a night at the house</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/asset-51.jpg" alt="Photo collage from Pleasure Palace and nights out — Demetrius Toney holding a tray of food in the red-walled room at centre, surrounded by smaller photos from the residency and a diner">
+        <figcaption><b>Pleasure Palace</b> · 2022 — collage from the residency</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- BREWERY ART VILLAGE POPUP -->
+<div class="brew-lightbox" id="breweryLightbox" role="dialog" aria-modal="true" aria-label="Brewery Art Village studio photos">
+  <div class="lb-bar">
+    <span class="lb-count">Brewery Art Village — Residency, 2023–2024</span>
+    <div class="lb-actions">
+      <button class="lb-btn" id="brewClose" type="button">✕ &nbsp;Close</button>
+    </div>
+  </div>
+  <div class="pp-scroll" id="brewScroll" tabindex="0" aria-label="Brewery Art Village studio photos — scroll to view all">
+    <div class="pp-gallery">
+      <p class="pp-intro">Studio photos from <i>Brewery Art Village</i> — Demetrius Toney's 2023–2024 residency. Scroll to view both.</p>
+      <figure>
+        <img src="assets/asset-52.jpg" alt="Demetrius Toney standing on a chair in his Brewery Art Village studio holding a palette and brush, in front of a large purple seated figure painting with other works pinned around it">
+        <figcaption><b>Brewery Art Village</b> · 2023–2024 — in the studio, working on the large seated figure</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/asset-53.jpg" alt="Demetrius Toney in a paint-covered apron sipping a drink through a straw in his Brewery studio, standing beside the large blue seated figure painting">
+        <figcaption><b>Brewery Art Village</b> · 2023–2024 — in the studio, in his apron</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- RAFFI KALENDERIAN STUDIO POPUP -->
+<div class="raffi-lightbox" id="raffiLightbox" role="dialog" aria-modal="true" aria-label="Raffi Kalenderian studio photos">
+  <div class="lb-bar">
+    <span class="lb-count">Raffi Kalenderian studio — Residency, 2024–2026</span>
+    <div class="lb-actions">
+      <button class="lb-btn" id="raffiClose" type="button">✕ &nbsp;Close</button>
+    </div>
+  </div>
+  <div class="pp-scroll" id="raffiScroll" tabindex="0" aria-label="Raffi Kalenderian studio photos — scroll to view all">
+    <div class="pp-gallery">
+      <p class="pp-intro">Photos and videos from <i>Raffi Kalenderian's studio</i> in Lincoln Heights — where Demetrius studied and worked, 2024–2026. Scroll to view all four photos, then the videos below them. Videos play muted, so the site's music keeps playing.</p>
+      <figure>
+        <img src="assets/asset-54.jpg" alt="Demetrius Toney seated in Raffi Kalenderian's studio in an olive coat holding a print, with Raffi standing with his back to the camera and small colourful works spread on the floor">
+        <figcaption><b>Raffi Kalenderian studio</b> · 2024–2026 — Demetrius seated with prints on the floor</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/asset-55.jpg" alt="Naheim hanging on the paint-splattered wall of Raffi Kalenderian's studio, with Demetrius Toney seated on one side and Naheim seated on the other, a paint table between them">
+        <figcaption><b>Raffi Kalenderian studio</b> · 2024–2026 — <i>Naheim</i> on the studio wall</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/asset-56.jpg" alt="A figure silhouetted in a chair against the tall sunlit windows of Raffi Kalenderian's studio, sheer curtains glowing with afternoon light">
+        <figcaption><b>Raffi Kalenderian studio</b> · 2024–2026 — by the studio windows</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/asset-57.jpg" alt="Wide view of Raffi Kalenderian's studio with paintings hung along the white wall, work tables and carts, tall windows at the far end, and Demetrius Toney in the foreground">
+        <figcaption><b>Raffi Kalenderian studio</b> · 2024–2026 — the studio</figcaption>
+      </figure>
+      <figure>
+        <video class="raffi-video" src="assets/asset-58.mp4" poster="assets/asset-59.jpg" muted controls playsinline preload="metadata" aria-label="Muted video — Demetrius Toney and Raffi Kalenderian smiling together at the studio"></video>
+        <figcaption><b>Raffi Kalenderian studio</b> · Video 1 — Demetrius and Raffi together (muted)</figcaption>
+      </figure>
+      <figure>
+        <video class="raffi-video" src="assets/asset-60.mp4" poster="assets/asset-61.jpg" muted controls playsinline preload="metadata" aria-label="Muted video — Demetrius Toney in an olive outfit standing with Raffi Kalenderian in the studio"></video>
+        <figcaption><b>Raffi Kalenderian studio</b> · Video 2 — Demetrius and Raffi in the studio (muted)</figcaption>
+      </figure>
+      <figure>
+        <video class="raffi-video" src="assets/asset-62.mp4" poster="assets/asset-63.jpg" muted controls playsinline preload="metadata" aria-label="Muted video — Demetrius Toney working in Raffi Kalenderian's studio, wearing a blue glove"></video>
+        <figcaption><b>Raffi Kalenderian studio</b> · Video 3 — Demetrius at work in the studio (muted)</figcaption>
+      </figure>
+      <figure>
+        <video class="raffi-video" src="assets/asset-64.mp4" poster="assets/asset-65.jpg" muted controls playsinline preload="metadata" aria-label="Muted video — a gathering in Raffi Kalenderian's studio with Raffi dancing among the work tables"></video>
+        <figcaption><b>Raffi Kalenderian studio</b> · Video 4 — a gathering in the studio (muted)</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-bar">
+    <span class="lb-count" id="lbCount"></span>
+    <div class="lb-actions">
+      <button class="lb-btn" id="lbClose" type="button">✕ &nbsp;Close</button>
+    </div>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-arrow lb-prev" id="lbPrev" type="button" aria-label="Previous image">‹</button>
+    <img id="lbImg" alt="">
+    <button class="lb-arrow lb-next" id="lbNext" type="button" aria-label="Next image">›</button>
+  </div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+/* Background song — iOS-hardened. Why it stayed silent on the owner's
+   iPhone while desktop played it:
+   - A muted <audio> element is NOT allowed to autoplay anywhere (only
+     muted <video> gets that exception), and iOS WebKit inside an
+     in-app browser (WKWebView, e.g. the Muse app) can require a user
+     gesture for all media. Audible playback is only ever unlocked by
+     play() called synchronously inside a real tap handler.
+   - The previous version listened with {passive:true} for
+     pointerdown/touchstart — on iOS those are scroll gestures, not
+     reliable media activation, and pointer events are the weakest
+     signal WebKit accepts. This version retries from non-passive
+     touchend and click handlers (the gestures WebKit honours), calls
+     load() inside the first gesture because iOS ignores
+     preload="auto" until then, and retries on pageshow (WebView
+     back/forward-cache restores) as well as visibility changes.
+   - The track is now served first as AAC (.m4a, iOS's native format,
+     faststart, 96 kbps — smaller and quicker to buffer than the
+     7.5 MB MP3, which remains as the fallback source), from a
+     versioned URL so a cached copy of the old file is bypassed.
+   - "On" is only claimed once a play() promise has resolved or a
+     'playing' event fired. Until the song is actually playing, the
+     fixed Sound toggle pulses and reads "Tap for sound": a direct tap
+     on it is the strongest activation iOS accepts, so it always works
+     as the manual start when autoplay is blocked (e.g. Low Power
+     Mode, which no website can override).
+   While the Painters' Pool video popup is open the song stays paused
+   (that popup's own handler pauses and resumes it), so the gesture
+   retries skip starting it then. The track loops via `loop`. */
+(function(){
+  var audio = document.getElementById('siteAudio');
+  if (!audio) return;
+  var toggle = document.getElementById('soundToggle');
+  var toggleLabel = document.getElementById('soundToggleLabel');
+  var wantSound = true;   /* the visitor has not muted via the toggle */
+  var heard = false;      /* the track is playing AND unmuted right now */
+  var interacted = false; /* a real tap/click/key has happened */
+
+  try { audio.preload = 'auto'; } catch(e) {}
+  audio.muted = true;
+
+  function poolIsOpen(){
+    var poolOpen = document.getElementById('videoLightbox');
+    return !!(poolOpen && poolOpen.classList.contains('open'));
+  }
+  function reflect(){
+    var on = heard && wantSound;
+    var waiting = wantSound && !on && interacted;
+    if (toggle) {
+      toggle.classList.toggle('is-on', on);
+      toggle.classList.toggle('is-waiting', waiting);
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (toggleLabel) toggleLabel.textContent = on ? 'Sound on' : (waiting ? 'Tap for sound' : 'Sound off');
+  }
+  function attempt(unmute){
+    if (poolIsOpen()) return;
+    if (unmute && !wantSound) return;
+    if (!audio.paused && (!unmute || !audio.muted)) return;
+    /* iOS fetches nothing before the first gesture: start the load
+       inside the gesture's own call stack. */
+    if (audio.readyState === 0) { try { audio.load(); } catch(e) {} }
+    if (unmute) audio.muted = false;
+    else if (!heard) audio.muted = true;
+    var p;
+    try { p = audio.play(); } catch(e) { reflect(); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function(){
+        if (!audio.muted && !audio.paused) heard = true;
+        reflect();
+      }).catch(function(){
+        /* Blocked again — stay ready; the next interaction retries.
+           If we just unmuted speculatively, re-mute so a later muted
+           start attempt is not mistaken for audible playback. */
+        if (!heard) audio.muted = true;
+        reflect();
+      });
+    }
+  }
+  function attemptMuted(){ attempt(false); }
+  function attemptAudible(){
+    interacted = true;
+    attempt(true);
+    reflect();
+  }
+
+  /* Earliest possible attempts (muted — the only kind allowed pre-touch). */
+  attemptMuted();
+  audio.addEventListener('canplay', attemptMuted);
+  window.addEventListener('load', attemptMuted);
+  window.addEventListener('pageshow', attemptMuted);
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) attemptMuted();
+  });
+
+  /* First — and every later — real tap retries the audible start until
+     it has actually been heard. touchend/click are registered
+     non-passive: those are the handlers iOS WebKit honours for media
+     activation. pointerdown/touchstart remain as extra early tries. */
+  document.addEventListener('touchend', attemptAudible, {passive:false});
+  document.addEventListener('click', attemptAudible);
+  document.addEventListener('keydown', attemptAudible);
+  document.addEventListener('pointerdown', attemptAudible, {passive:true});
+  document.addEventListener('touchstart', attemptAudible, {passive:true});
+
+  audio.addEventListener('playing', function(){
+    if (!audio.muted) heard = true;
+    reflect();
+  });
+  audio.addEventListener('pause', function(){ heard = false; reflect(); });
+
+  /* Sound toggle: a direct tap is the strongest activation a browser
+     accepts, so this always works as a manual start. It records the
+     state on pointerdown — before the document-level starter above
+     runs — so the click that STARTS the song is not read as a mute. */
+  if (toggle) {
+    var wasOn = false;
+    toggle.addEventListener('pointerdown', function(){
+      wasOn = heard && wantSound;
+    }, {passive:true});
+    toggle.addEventListener('touchstart', function(){
+      wasOn = heard && wantSound;
+    }, {passive:true});
+    toggle.addEventListener('click', function(){
+      interacted = true;
+      if (wasOn) {
+        wantSound = false;
+        audio.muted = true;
+        heard = false;
+      } else {
+        wantSound = true;
+        if (audio.readyState === 0) { try { audio.load(); } catch(e) {} }
+        audio.muted = false;
+        var p;
+        try { p = audio.play(); } catch(e) { p = null; }
+        if (p && typeof p.then === 'function') {
+          p.then(function(){ heard = true; reflect(); }).catch(function(){ reflect(); });
+        }
+      }
+      reflect();
+    });
+  }
+  reflect();
+})();
+</script>
+<script>
+(function(){
+  var figures = Array.prototype.slice.call(document.querySelectorAll('figure.zoomable'));
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbCount = document.getElementById('lbCount');
+  var idx = 0, lastFocus = null;
+
+  function captionFor(fig){
+    var cap = fig.querySelector('figcaption');
+    if (cap) return cap.innerHTML;
+    var img = fig.querySelector('img');
+    return img ? img.getAttribute('alt') || '' : '';
+  }
+  function show(i){
+    idx = (i + figures.length) % figures.length;
+    var fig = figures[idx];
+    var img = fig.querySelector('img');
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = img.getAttribute('alt') || '';
+    lbCap.innerHTML = captionFor(fig);
+    lbCount.textContent = (idx + 1) + ' / ' + figures.length;
+  }
+  function open(i, el){
+    lastFocus = el || document.activeElement;
+    show(i);
+    lb.classList.add('open');
+    document.body.classList.add('lb-locked');
+    document.getElementById('lbClose').focus();
+  }
+  function close(){
+    lb.classList.remove('open');
+    document.body.classList.remove('lb-locked');
+    lbImg.removeAttribute('src');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  figures.forEach(function(fig, i){
+    fig.setAttribute('tabindex','0');
+    fig.setAttribute('role','button');
+    fig.setAttribute('aria-label','View image large');
+    fig.addEventListener('click', function(){ open(i, fig); });
+    fig.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i, fig); }
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(idx + 1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb || e.target.classList.contains('lb-stage')) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  /* touch swipe */
+  var tx = null;
+  lb.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 48) show(idx + (dx < 0 ? 1 : -1));
+    tx = null;
+  }, {passive:true});
+})();
+</script>
+
+<script>
+/* Pool ball 🎱: open video lightbox, pause background song while it plays, resume on close */
+(function(){
+  var btn = document.getElementById('poolBallBtn');
+  var overlay = document.getElementById('videoLightbox');
+  var video = document.getElementById('poolVideo');
+  var closeBtn = document.getElementById('videoClose');
+  var stage = document.getElementById('videoStage');
+  var audio = document.getElementById('siteAudio');
+  if (!btn || !overlay || !video) return;
+  var bgWasPlaying = false;
+  var lastFocus = null;
+
+  function openVideo(){
+    lastFocus = document.activeElement;
+    /* Pause background music so it doesn't play over the video.
+       The click that opens this also triggers the background-music
+       starter (pointerdown), so check the audio state at click time. */
+    if (audio) {
+      bgWasPlaying = !audio.paused;
+      /* If playback was just started by this same interaction, paused
+         may still read true briefly — treat a started-but-pending
+         track as playing if it has a source and hasn't ended. */
+      if (!bgWasPlaying && audio.readyState >= 0 && audio.currentTime === 0) {
+        /* First interaction on the page: music would be starting now */
+        bgWasPlaying = true;
+      }
+      try { audio.pause(); } catch(e) {}
+    }
+    overlay.classList.add('open');
+    document.body.classList.add('lb-locked');
+    var p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(function(){});
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeVideo(){
+    if (!overlay.classList.contains('open')) return;
+    overlay.classList.remove('open');
+    document.body.classList.remove('lb-locked');
+    try { video.pause(); } catch(e) {}
+    if (bgWasPlaying && audio) {
+      /* Resume audibly: reaching this popup required an interaction,
+         which already unmuted the track — make sure it stays unmuted. */
+      try { audio.muted = false; } catch(e) {}
+      var p2 = audio.play();
+      if (p2 && typeof p2.catch === 'function') p2.catch(function(){});
+    }
+    bgWasPlaying = false;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    openVideo();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeVideo);
+  overlay.addEventListener('click', function(e){
+    if (e.target === overlay || e.target === stage) closeVideo();
+  });
+  document.addEventListener('keydown', function(e){
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeVideo();
+  });
+  video.addEventListener('ended', function(){
+    /* Keep overlay open on end so visitor can replay or close; music stays paused until close */
+  });
+})();
+</script>
+<script>
+/* Pleasure Palace (Residencies): open scrollable photo popup */
+(function(){
+  var tab = document.getElementById('pleasurePalaceTab');
+  var overlay = document.getElementById('pleasurePalaceLightbox');
+  var closeBtn = document.getElementById('ppClose');
+  var scrollEl = document.getElementById('ppScroll');
+  if (!tab || !overlay) return;
+  var lastFocus = null;
+  function openPP(e){
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    lastFocus = document.activeElement;
+    overlay.classList.add('open');
+    document.body.classList.add('lb-locked');
+    if (scrollEl) scrollEl.scrollTop = 0;
+    if (closeBtn) closeBtn.focus();
+    if (scrollEl) scrollEl.focus({preventScroll:true});
+  }
+  function closePP(){
+    if (!overlay.classList.contains('open')) return;
+    overlay.classList.remove('open');
+    document.body.classList.remove('lb-locked');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  tab.addEventListener('click', openPP);
+  if (closeBtn) closeBtn.addEventListener('click', closePP);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closePP(); });
+  document.addEventListener('keydown', function(e){
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closePP();
+  });
+})();
+</script>
+<script>
+/* Brewery Art Village (Residencies): open scrollable photo popup */
+(function(){
+  var tab = document.getElementById('breweryTab');
+  var overlay = document.getElementById('breweryLightbox');
+  var closeBtn = document.getElementById('brewClose');
+  var scrollEl = document.getElementById('brewScroll');
+  if (!tab || !overlay) return;
+  var lastFocus = null;
+  function openBrew(e){
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    lastFocus = document.activeElement;
+    overlay.classList.add('open');
+    document.body.classList.add('lb-locked');
+    if (scrollEl) scrollEl.scrollTop = 0;
+    if (closeBtn) closeBtn.focus();
+    if (scrollEl) scrollEl.focus({preventScroll:true});
+  }
+  function closeBrew(){
+    if (!overlay.classList.contains('open')) return;
+    overlay.classList.remove('open');
+    document.body.classList.remove('lb-locked');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  tab.addEventListener('click', openBrew);
+  if (closeBtn) closeBtn.addEventListener('click', closeBrew);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeBrew(); });
+  document.addEventListener('keydown', function(e){
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeBrew();
+  });
+})();
+</script>
+<script>
+/* Raffi Kalenderian studio (Residencies): open scrollable photo + video popup.
+   Videos here are MUTED and must NOT interrupt the site's background song —
+   unlike the pool video, this handler never pauses or touches #siteAudio. */
+(function(){
+  var tab = document.getElementById('raffiTab');
+  var overlay = document.getElementById('raffiLightbox');
+  var closeBtn = document.getElementById('raffiClose');
+  var scrollEl = document.getElementById('raffiScroll');
+  if (!tab || !overlay) return;
+  var videos = Array.prototype.slice.call(overlay.querySelectorAll('video.raffi-video'));
+  videos.forEach(function(v){
+    v.muted = true;
+    v.volume = 0;
+    v.addEventListener('volumechange', function(){ if (!v.muted) { v.muted = true; v.volume = 0; } });
+  });
+  var lastFocus = null;
+  function openRaffi(e){
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    lastFocus = document.activeElement;
+    overlay.classList.add('open');
+    document.body.classList.add('lb-locked');
+    if (scrollEl) scrollEl.scrollTop = 0;
+    if (closeBtn) closeBtn.focus();
+    if (scrollEl) scrollEl.focus({preventScroll:true});
+  }
+  function closeRaffi(){
+    if (!overlay.classList.contains('open')) return;
+    videos.forEach(function(v){ try { v.pause(); } catch(err) {} });
+    overlay.classList.remove('open');
+    document.body.classList.remove('lb-locked');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  tab.addEventListener('click', openRaffi);
+  if (closeBtn) closeBtn.addEventListener('click', closeRaffi);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeRaffi(); });
+  document.addEventListener('keydown', function(e){
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeRaffi();
+  });
+})();
+</script>
+<script>
+/* Selected Works & Exhibitions: highlight the target photo briefly after jumping to it */
+(function(){
+  function flashFromHash(){
+    var id = (location.hash || '').slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var fig = el.tagName === 'FIGURE' ? el : el.querySelector('figure.zoomable');
+    if (!fig) return;
+    fig.classList.remove('work-flash');
+    void fig.offsetWidth;
+    fig.classList.add('work-flash');
+    setTimeout(function(){ fig.classList.remove('work-flash'); }, 2600);
+  }
+  window.addEventListener('hashchange', flashFromHash);
+  document.querySelectorAll('a.work-link, a.ex-link').forEach(function(a){
+    a.addEventListener('click', function(){ setTimeout(flashFromHash, 60); setTimeout(flashFromHash, 450); });
+  });
+  if (location.hash) setTimeout(flashFromHash, 300);
+})();
+</script>
+<script>
+/* Scrollspy: embolden the nav tab for the section currently in view.
+   As the visitor scrolls, the last tabbed section whose top has crossed
+   the activation line (upper part of the viewport) becomes active;
+   scrolling into the next tabbed section moves the bold to its tab.
+   Sections without a tab (e.g. Basket Bar) keep the previous
+   tabbed section active until the next tabbed section is entered.
+   TRYST, A Cabinet of Curiosities and Laguna are nested inside
+   #exhibitions, so the Exhibitions tab stays active through them. */
+(function(){
+  var ids = ['bio','exhibitions','painters-pool','figures','selected-works','gag','contact'];
+  var links = Array.prototype.slice.call(document.querySelectorAll('.topnav nav a[href^="#"]'));
+  if (!links.length) return;
+  var sections = [];
+  ids.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) sections.push(el);
+  });
+  if (!sections.length) return;
+
+  var currentId = null;
+  function setActive(id){
+    if (id === currentId) return;
+    currentId = id;
+    links.forEach(function(link){
+      var isActive = id && link.getAttribute('href') === '#' + id;
+      link.classList.toggle('active', !!isActive);
+      if (isActive) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function update(){
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    /* At the very bottom, the final section (Contact) is in view even
+       if its top never crosses the activation line. */
+    var doc = document.documentElement;
+    if (y + window.innerHeight >= doc.scrollHeight - 4) {
+      setActive(sections[sections.length - 1].id);
+      return;
+    }
+    var line = y + Math.max(120, window.innerHeight * 0.35);
+    var current = null;
+    for (var i = 0; i < sections.length; i++) {
+      var top = sections[i].getBoundingClientRect().top + y;
+      if (top <= line) current = sections[i];
+      else break;
+    }
+    setActive(current ? current.id : null);
+  }
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){ ticking = false; update(); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('hashchange', update);
+  links.forEach(function(link){
+    link.addEventListener('click', function(){
+      var id = link.getAttribute('href').slice(1);
+      if (ids.indexOf(id) !== -1) { currentId = null; setActive(id); }
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>
