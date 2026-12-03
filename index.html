@@ -1423,6 +1423,15 @@
   });
   var brand = document.querySelector('.brand');
   if (brand) brand.addEventListener('click', function(e){ e.preventDefault(); showHome(); });
+  var homeGif = document.getElementById('homeGif');
+  if (homeGif){
+    homeGif.style.cursor = 'pointer';
+    homeGif.title = 'Enter — Bio';
+    homeGif.addEventListener('click', function(){
+      showContent('#bio');
+      if (history.replaceState) history.replaceState(null, '', '#bio');
+    });
+  }
   if (window.location.hash){
     var t0 = document.querySelector(window.location.hash);
     if (t0 && cv.contains(t0)) showContent(window.location.hash);
