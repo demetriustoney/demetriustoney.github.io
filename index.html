@@ -55,6 +55,8 @@
 
   /* ---------- cover ---------- */
   .cover{padding:0}
+  .home-screen{min-height:calc(100svh - 150px);display:flex;align-items:center}
+  .home-screen .wrap{width:100%}
   .home-flex{display:flex;align-items:center;gap:38px;padding:36px 0 10px}
   .home-flex figure{flex:1.25}
   .home-flex figure img{width:100%;height:auto;display:block;box-shadow:0 14px 34px rgba(0,0,0,.12)}
@@ -285,13 +287,14 @@
     <span id="soundToggleLabel">Sound off</span>
   </button>
 
+  <div id="cvContent" hidden>
+
   <!-- BIO -->
   <section id="bio">
     <div class="wrap">
       <div class="bio-grid">
         <div class="bio-text">
           <h2 class="bio-name">Demetrius Toney</h2>
-          <p class="bio-loc">Los Angeles, CA</p>
           <p>Demetrius Toney is a figurative painter who lives and works in Los Angeles, CA. Working mostly on wood, he paints portraits of the people and artists he is surrounded by and close to, drawn from moments of vulnerability and community.</p>
           <h2 class="mini-head">Artist statement</h2>
           <p>His work captures the subtle voyeurism of an observer watching his subjects in their element — unguarded, and often unaware they are being watched.</p>
@@ -628,9 +631,11 @@
     </div>
   </section>
 
+  </div>
+
 </main>
 
-<footer>Demetrius Toney · Los Angeles, CA · Click any image to view it large</footer>
+<footer id="cvFooter" hidden>Demetrius Toney · Click any image to view it large</footer>
 
 <!-- VIDEO LIGHTBOX -->
 <div class="video-lightbox" id="videoLightbox" role="dialog" aria-modal="true" aria-label="Painters' Pool video">
@@ -1373,6 +1378,53 @@
     if (Math.abs(dx) > 48) show(idx + (dx < 0 ? 1 : -1));
     tx = null;
   }, {passive:true});
+})();
+</script>
+
+<script>
+/* Home screen is its own opening page. Clicking a nav tab reveals the
+   rest of the site (scrolled to that section); clicking the name in the
+   header returns to the home screen. A link carrying a section hash
+   (e.g. the Instagram bio link to #gag) opens straight into that section. */
+(function(){
+  var home = document.querySelector('.home-screen');
+  var cv = document.getElementById('cvContent');
+  var foot = document.getElementById('cvFooter');
+  if (!home || !cv || !foot) return;
+  function showContent(hash){
+    if (cv.hidden){
+      cv.hidden = false;
+      foot.hidden = false;
+      home.style.display = 'none';
+    }
+    if (hash){
+      var t = document.querySelector(hash);
+      if (t){ t.scrollIntoView(); return; }
+    }
+    window.scrollTo(0, 0);
+  }
+  function showHome(){
+    cv.hidden = true;
+    foot.hidden = true;
+    home.style.display = '';
+    window.scrollTo(0, 0);
+    if (history.replaceState) history.replaceState(null, '', window.location.pathname);
+  }
+  var navLinks = document.querySelectorAll('.topnav nav a[href^="#"]');
+  Array.prototype.forEach.call(navLinks, function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var hash = a.getAttribute('href');
+      showContent(hash);
+      if (history.replaceState) history.replaceState(null, '', hash);
+    });
+  });
+  var brand = document.querySelector('.brand');
+  if (brand) brand.addEventListener('click', function(e){ e.preventDefault(); showHome(); });
+  if (window.location.hash){
+    var t0 = document.querySelector(window.location.hash);
+    if (t0 && cv.contains(t0)) showContent(window.location.hash);
+  }
 })();
 </script>
 </body>
