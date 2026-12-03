@@ -268,7 +268,7 @@
   <section class="home-screen" aria-label="Home">
     <div class="wrap home-flex">
       <figure>
-        <img src="assets/asset-05.gif" alt="Looping studio footage of Demetrius Toney seated in his studio, reading, with his paintings on the walls behind him">
+        <img id="homeGif" src="assets/asset-05.gif" alt="Looping studio footage of Demetrius Toney seated in his studio, reading, with his paintings on the walls behind him">
       </figure>
       <h1 class="home-name">Demetrius Toney</h1>
     </div>
@@ -1427,6 +1427,26 @@
     var t0 = document.querySelector(window.location.hash);
     if (t0 && cv.contains(t0)) showContent(window.location.hash);
   }
+})();
+</script>
+
+<script>
+(function(){
+  var img = document.getElementById('homeGif');
+  if(!img) return;
+  var clips = [
+    {src:'assets/asset-05.gif', ms:7400},
+    {src:'assets/asset-71.gif', ms:3150},
+    {src:'assets/asset-72.gif', ms:4850}
+  ];
+  clips.forEach(function(c){ var p = new Image(); p.src = c.src; });
+  var i = 0;
+  function next(){
+    i = (i + 1) % clips.length;
+    img.src = clips[i].src;
+    setTimeout(next, clips[i].ms);
+  }
+  setTimeout(next, clips[0].ms);
 })();
 </script>
 </body>
