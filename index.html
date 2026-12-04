@@ -287,6 +287,10 @@
     <source src="assets/asset-02.m4a" type="audio/mp4">
     <source src="assets/asset-03.mp3" type="audio/mpeg">
   </audio>
+  <audio id="gagAudio" class="media-hidden" loop preload="none" aria-hidden="true" tabindex="-1">
+    <source src="assets/asset-76.m4a" type="audio/mp4">
+    <source src="assets/asset-76.mp3" type="audio/mpeg">
+  </audio>
   <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn the background song on or off" title="Background song on / off">
     <span class="st-row">
     <svg class="st-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
@@ -453,11 +457,6 @@
           <figure class="zoomable" id="work-portrait-of-weggens-jean-baptiste"><img src="assets/asset-70.jpg" alt="Portrait of Weggens Jean-Baptiste — a seated figure in a dark interior"><figcaption><b><i>Portrait of Weggens Jean-Baptiste</i></b> · Oil on panel, 2024</figcaption></figure>
         </div>
       </div>
-      <figure style="margin:26px 0 6px">
-        <video id="gagVideo" controls preload="none" poster="assets/asset-75.jpg" playsinline style="width:100%;height:auto;display:block;background:#000">
-          <source src="assets/asset-74.mp4" type="video/mp4">
-        </video>
-      </figure>
       <hr class="rule">
     </div>
   </section>
@@ -1474,17 +1473,44 @@
 })();
 </script>
 
+
+
 <script>
-/* GAG video: plays only when clicked; pause the background song while it plays */
+/* GAG tab song: "sayonara" (MP3 pulled from his video) replaces the background
+   song only while the GAG! section is on screen; the regular song resumes after. */
 (function(){
-  var v = document.getElementById('gagVideo');
-  var audio = document.getElementById('siteAudio');
-  if (!v || !audio) return;
-  var was = false;
-  v.addEventListener('play', function(){ was = !audio.paused; try { audio.pause(); } catch(e) {} });
-  function resume(){ if (was) { try { audio.muted = false; } catch(e) {} var p = audio.play(); if (p && typeof p.catch === 'function') p.catch(function(){}); } }
-  v.addEventListener('pause', resume);
-  v.addEventListener('ended', resume);
+  var main = document.getElementById('siteAudio');
+  var gag = document.getElementById('gagAudio');
+  var gagSection = document.getElementById('gag');
+  var toggle = document.getElementById('soundToggle');
+  if (!main || !gag || !gagSection) return;
+  var onGag = false;
+  function soundOn(){ return (toggle && toggle.classList.contains('is-on')) || !main.paused || !gag.paused; }
+  function gagVisible(){
+    var r = gagSection.getBoundingClientRect();
+    var mid = window.innerHeight * 0.5;
+    return r.top < mid && r.bottom > mid;
+  }
+  function apply(){
+    var v = gagVisible();
+    if (v === onGag) return;
+    onGag = v;
+    var on = soundOn();
+    if (v) {
+      try { main.pause(); } catch(e) {}
+      if (on) { try { gag.muted = false; } catch(e) {} var p = gag.play(); if (p && typeof p.catch === 'function') p.catch(function(){}); }
+    } else {
+      try { gag.pause(); } catch(e) {}
+      if (on) { try { main.muted = false; } catch(e) {} var p2 = main.play(); if (p2 && typeof p2.catch === 'function') p2.catch(function(){}); }
+    }
+  }
+  window.addEventListener('scroll', apply, {passive:true});
+  window.addEventListener('resize', apply);
+  if (toggle) toggle.addEventListener('click', function(){ setTimeout(function(){
+    if (!soundOn()) { try { gag.pause(); } catch(e) {} }
+    onGag = false; apply();
+  }, 400); });
+  setInterval(apply, 800);
 })();
 </script>
 </body>
