@@ -29,6 +29,9 @@
   .topnav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .topnav-inner{max-width:1180px;margin:0 auto;padding:3px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .topnav .brand{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.02em;text-decoration:none;-webkit-text-stroke:.35px currentColor}
+  .brand-group{display:flex;align-items:center;gap:9px}
+  .brand-logo{display:inline-flex;align-items:center}
+  .brand-logo img{height:26px;width:auto;display:block}
   .topnav nav{display:flex;gap:2px;flex-wrap:wrap}
   .topnav nav a{text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:4px 8px;border-radius:6px;transition:color .2s ease,background .2s ease,box-shadow .2s ease}
   .topnav nav a:hover{color:var(--ink);background:var(--soft)}
@@ -252,7 +255,7 @@
 
 <header class="topnav">
   <div class="topnav-inner">
-    <a class="brand" href="#top">Demetrius Toney</a>
+    <span class="brand-group"><a class="brand" href="#top">Demetrius Toney</a><a class="brand-logo" id="brandLogo" href="#work-pool-drawing" title="Pool drawing — Painters Pool series"><img src="assets/asset-79.png" alt="Pool drawing — Painters Pool series"></a></span>
     <nav aria-label="Sections">
       <a href="#bio">Bio</a>
       <a href="#exhibitions">Exhibitions</a>
@@ -1484,6 +1487,12 @@
       showContent(hash);
       if (history.replaceState) history.replaceState(null, '', hash);
     });
+  });
+  var brandLogo = document.getElementById('brandLogo');
+  if (brandLogo) brandLogo.addEventListener('click', function(e){
+    e.preventDefault();
+    showContent('#work-pool-drawing');
+    if (history.replaceState) history.replaceState(null, '', '#work-pool-drawing');
   });
   var brand = document.querySelector('.brand');
   if (brand) brand.addEventListener('click', function(e){ e.preventDefault(); showHome(); });
