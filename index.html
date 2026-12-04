@@ -56,14 +56,13 @@
   /* ---------- cover ---------- */
   .cover{padding:0}
   html.home-lock, html.home-lock body{overflow:hidden;height:100%}
-  .home-screen{min-height:calc(100svh - 96px);display:flex;align-items:center;padding-bottom:6.5svh}
+  .home-screen{min-height:calc(100svh - 96px);display:flex;align-items:center;padding-bottom:4svh}
   .home-screen .wrap{width:100%}
   .home-flex{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:36px 0 10px}
   .home-flex figure{flex:none;width:100%}
   .home-flex figure img{width:100%;height:auto;display:block;box-shadow:0 14px 34px rgba(0,0,0,.12)}
   .home-name{display:none}
-  .home-brand{position:fixed;right:16px;bottom:80px;z-index:59;background:none;border:none;padding:2px 1px;font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:0;color:var(--ink);-webkit-text-stroke:.3px currentColor;cursor:pointer}
-  @media (max-width:700px){ .home-screen{min-height:calc(100svh - 84px);display:flex;align-items:center;padding-top:0;padding-bottom:6.5svh} .home-screen .wrap{padding:0 14px;width:100%} .home-flex{flex-direction:column;align-items:stretch;gap:18px;padding-top:0} .home-flex figure{flex:none;width:100%;margin-left:0} .home-name{display:none} }
+  @media (max-width:700px){ .home-screen{min-height:calc(100svh - 84px);display:flex;align-items:center;padding-top:0;padding-bottom:4svh} .home-screen .wrap{padding:0 14px;width:100%} .home-flex{flex-direction:column;align-items:stretch;gap:18px;padding-top:0} .home-flex figure{flex:none;width:100%;margin-left:0} .home-name{display:none} }
   .cover figure{max-width:1180px;margin:0 auto;padding:18px 20px 0}
   .cover img{width:100%;max-height:88vh;object-fit:cover;object-position:center 30%}
   .cover figcaption{text-align:center;padding-bottom:6px}
@@ -276,7 +275,6 @@
       </figure>
       <h1 class="home-name">Demetrius Toney</h1>
     </div>
-    <button class="home-brand" id="homeBrand" type="button">Demetrius Toney</button>
   </section>
 
   <!-- Background audio: preloads immediately and tries to start right away;
@@ -1489,8 +1487,6 @@
   });
   var brand = document.querySelector('.brand');
   if (brand) brand.addEventListener('click', function(e){ e.preventDefault(); showHome(); });
-  var homeBrand = document.getElementById('homeBrand');
-  if (homeBrand) homeBrand.addEventListener('click', function(e){ e.preventDefault(); showHome(); });
   var homeGif = document.getElementById('homeGif');
   if (homeGif){
     homeGif.style.cursor = 'pointer';
