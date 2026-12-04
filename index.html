@@ -807,6 +807,15 @@
 (function(){
   var audio = document.getElementById('siteAudio');
   if (!audio) return;
+  var gag = document.getElementById('gagAudio');
+  var gagSection = document.getElementById('gag');
+  function onGag(){
+    if (!gagSection) return false;
+    var r = gagSection.getBoundingClientRect();
+    var mid = window.innerHeight * 0.5;
+    return r.top < mid && r.bottom > mid;
+  }
+  function cur(){ return (gag && onGag()) ? gag : audio; }
   var toggle = document.getElementById('soundToggle');
   var toggleLabel = document.getElementById('soundToggleLabel');
   var wantSound = true;   /* the visitor has not muted via the toggle */
@@ -833,23 +842,25 @@
   function attempt(unmute){
     if (poolIsOpen()) return;
     if (unmute && !wantSound) return;
-    if (!audio.paused && (!unmute || !audio.muted)) return;
+    var a = cur();
+    var o = (a === gag) ? audio : gag;
+    if (!a.paused && (!unmute || !a.muted)) return;
     /* iOS fetches nothing before the first gesture: start the load
        inside the gesture's own call stack. */
-    if (audio.readyState === 0) { try { audio.load(); } catch(e) {} }
-    if (unmute) audio.muted = false;
-    else if (!heard) audio.muted = true;
+    if (a.readyState === 0) { try { a.load(); } catch(e) {} }
+    if (unmute) { a.muted = false; if (o) { try { o.pause(); } catch(e) {} } }
+    else if (!heard) a.muted = true;
     var p;
-    try { p = audio.play(); } catch(e) { reflect(); return; }
+    try { p = a.play(); } catch(e) { reflect(); return; }
     if (p && typeof p.then === 'function') {
       p.then(function(){
-        if (!audio.muted && !audio.paused) heard = true;
+        if (!a.muted && !a.paused) heard = true;
         reflect();
       }).catch(function(){
         /* Blocked again — stay ready; the next interaction retries.
            If we just unmuted speculatively, re-mute so a later muted
            start attempt is not mistaken for audible playback. */
-        if (!heard) audio.muted = true;
+        if (!heard) a.muted = true;
         reflect();
       });
     }
@@ -884,7 +895,11 @@
     if (!audio.muted) heard = true;
     reflect();
   });
-  audio.addEventListener('pause', function(){ heard = false; reflect(); });
+  audio.addEventListener('pause', function(){ heard = !!(gag && !gag.paused && !gag.muted); reflect(); });
+  if (gag) {
+    gag.addEventListener('playing', function(){ if (!gag.muted) heard = true; reflect(); });
+    gag.addEventListener('pause', function(){ heard = !!(!audio.paused && !audio.muted); reflect(); });
+  }
 
   /* Sound toggle: a direct tap is the strongest activation a browser
      accepts, so this always works as a manual start. It records the
@@ -903,13 +918,17 @@
       if (wasOn) {
         wantSound = false;
         audio.muted = true;
+        if (gag) gag.muted = true;
         heard = false;
       } else {
         wantSound = true;
-        if (audio.readyState === 0) { try { audio.load(); } catch(e) {} }
-        audio.muted = false;
+        var a = cur();
+        var o = (a === gag) ? audio : gag;
+        if (o) { try { o.pause(); } catch(e) {} o.muted = true; }
+        if (a.readyState === 0) { try { a.load(); } catch(e) {} }
+        a.muted = false;
         var p;
-        try { p = audio.play(); } catch(e) { p = null; }
+        try { p = a.play(); } catch(e) { p = null; }
         if (p && typeof p.then === 'function') {
           p.then(function(){ heard = true; reflect(); }).catch(function(){ reflect(); });
         }
@@ -917,6 +936,32 @@
       reflect();
     });
   }
+  /* GAG zone: while the GAG! section is on screen, sayonara is the
+     background song and the toggle shows its credit line; the button
+     state above already tracks whichever track is playing. */
+  var credit = document.getElementById('soundCredit');
+  var zoneGag = null;
+  function zoneCheck(){
+    var v = onGag();
+    if (credit) credit.style.display = v ? '' : 'none';
+    if (v === zoneGag) return;
+    zoneGag = v;
+    if (!wantSound) return;
+    var a = cur();
+    var o = (a === gag) ? audio : gag;
+    if (o) { try { o.pause(); } catch(e) {} }
+    if (heard || interacted) {
+      if (a.readyState === 0) { try { a.load(); } catch(e) {} }
+      a.muted = false;
+      var p;
+      try { p = a.play(); } catch(e) { p = null; }
+      if (p && typeof p.then === 'function') p.then(function(){ heard = true; reflect(); }).catch(function(){ reflect(); });
+    }
+  }
+  window.addEventListener('scroll', zoneCheck, {passive:true});
+  window.addEventListener('resize', zoneCheck);
+  setInterval(zoneCheck, 800);
+  zoneCheck();
   reflect();
 })();
 </script>
@@ -1482,45 +1527,6 @@
 
 
 
-<script>
-/* GAG tab song: "sayonara" (MP3 pulled from his video) replaces the background
-   song only while the GAG! section is on screen; the regular song resumes after. */
-(function(){
-  var main = document.getElementById('siteAudio');
-  var gag = document.getElementById('gagAudio');
-  var gagSection = document.getElementById('gag');
-  var toggle = document.getElementById('soundToggle');
-  if (!main || !gag || !gagSection) return;
-  var onGag = false;
-  function soundOn(){ return (toggle && toggle.classList.contains('is-on')) || !main.paused || !gag.paused; }
-  function gagVisible(){
-    var r = gagSection.getBoundingClientRect();
-    var mid = window.innerHeight * 0.5;
-    return r.top < mid && r.bottom > mid;
-  }
-  function apply(){
-    var v = gagVisible();
-    var credit = document.getElementById('soundCredit');
-    if (credit) credit.style.display = v ? '' : 'none';
-    if (v === onGag) return;
-    onGag = v;
-    var on = soundOn();
-    if (v) {
-      try { main.pause(); } catch(e) {}
-      if (on) { try { gag.muted = false; } catch(e) {} var p = gag.play(); if (p && typeof p.catch === 'function') p.catch(function(){}); }
-    } else {
-      try { gag.pause(); } catch(e) {}
-      if (on) { try { main.muted = false; } catch(e) {} var p2 = main.play(); if (p2 && typeof p2.catch === 'function') p2.catch(function(){}); }
-    }
-  }
-  window.addEventListener('scroll', apply, {passive:true});
-  window.addEventListener('resize', apply);
-  if (toggle) toggle.addEventListener('click', function(){ setTimeout(function(){
-    if (!soundOn()) { try { gag.pause(); } catch(e) {} }
-    onGag = false; apply();
-  }, 400); });
-  setInterval(apply, 800);
-})();
-</script>
+
 </body>
 </html>
