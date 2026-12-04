@@ -96,7 +96,9 @@
   /* The audio element stays rendered (some browsers refuse to play a
      display:none / hidden element) but is visually clipped away. */
   .media-hidden{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;border:0;padding:0;margin:0}
-  .sound-toggle{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.14);min-height:44px}
+  .sound-toggle{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;background:rgba(255,255,255,.96);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:9px 16px;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.14);min-height:44px}
+  .sound-toggle .st-row{display:inline-flex;align-items:center;gap:8px}
+  .sound-credit{font-size:10px;font-weight:600;letter-spacing:.03em;text-transform:none;color:var(--muted)}
   .sound-toggle:hover{background:var(--soft)}
   .sound-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .sound-toggle svg{width:18px;height:18px;flex-shrink:0}
@@ -286,9 +288,12 @@
     <source src="assets/asset-03.mp3" type="audio/mpeg">
   </audio>
   <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn the background song on or off" title="Background song on / off">
+    <span class="st-row">
     <svg class="st-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
     <svg class="st-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>
     <span id="soundToggleLabel">Sound off</span>
+    </span>
+    <span class="sound-credit">sayonara by the burbank police department</span>
   </button>
 
   <div id="cvContent" hidden>
@@ -448,6 +453,11 @@
           <figure class="zoomable" id="work-portrait-of-weggens-jean-baptiste"><img src="assets/asset-70.jpg" alt="Portrait of Weggens Jean-Baptiste — a seated figure in a dark interior"><figcaption><b><i>Portrait of Weggens Jean-Baptiste</i></b> · Oil on panel, 2024</figcaption></figure>
         </div>
       </div>
+      <figure style="margin:26px 0 6px">
+        <video id="gagVideo" controls preload="none" poster="assets/asset-75.jpg" playsinline style="width:100%;height:auto;display:block;background:#000">
+          <source src="assets/asset-74.mp4" type="video/mp4">
+        </video>
+      </figure>
       <hr class="rule">
     </div>
   </section>
@@ -1461,6 +1471,20 @@
     setTimeout(next, clips[i].ms);
   }
   setTimeout(next, clips[0].ms);
+})();
+</script>
+
+<script>
+/* GAG video: plays only when clicked; pause the background song while it plays */
+(function(){
+  var v = document.getElementById('gagVideo');
+  var audio = document.getElementById('siteAudio');
+  if (!v || !audio) return;
+  var was = false;
+  v.addEventListener('play', function(){ was = !audio.paused; try { audio.pause(); } catch(e) {} });
+  function resume(){ if (was) { try { audio.muted = false; } catch(e) {} var p = audio.play(); if (p && typeof p.catch === 'function') p.catch(function(){}); } }
+  v.addEventListener('pause', resume);
+  v.addEventListener('ended', resume);
 })();
 </script>
 </body>
