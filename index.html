@@ -71,8 +71,8 @@
   .home-screen.hinting #homeGif{animation:hintgrey 6s ease-in-out infinite}
   @keyframes hintgrey{0%,100%{filter:none}12%,52%{filter:grayscale(.55) brightness(1.04)}68%{filter:none}}
   .hint-dot{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(0,0,0,.08);opacity:0}
-  .home-screen.hinting .hint-dot{animation:hintdot 6s ease-in-out infinite}
-  @keyframes hintdot{0%,10%{opacity:0;transform:scale(.6)}18%{opacity:.9;transform:scale(1.15)}26%{opacity:.9;transform:scale(1)}38%,100%{opacity:0;transform:scale(1)}}
+  .home-screen.hinting .hint-dot{animation:hintdot 1.2s ease-in-out infinite}
+  @keyframes hintdot{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:.95;transform:scale(1.25)}}
   .hint-ripple{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid rgba(255,255,255,.55);opacity:0}
   .home-screen.hinting .hint-ripple{animation:hintripple 6s ease-out infinite}
   .home-screen.hinting .hint-ripple.r2{animation-delay:.45s}
@@ -1540,14 +1540,14 @@
   var i = 0;
   function next(){
     i = (i + 1) % clips.length;
-    if (i === 0){
-      var hs = document.querySelector('.home-screen');
-      if (hs) hs.classList.add('hinting');
-    }
     img.src = clips[i].src;
     setTimeout(next, clips[i].ms);
   }
   setTimeout(next, clips[0].ms);
+  setTimeout(function(){
+    var hs = document.querySelector('.home-screen');
+    if (hs) hs.classList.add('hinting');
+  }, 7000);
 })();
 </script>
 
