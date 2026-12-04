@@ -65,9 +65,18 @@
   .home-flex figure{flex:none;width:100%}
   .home-flex figure img{width:100%;height:auto;display:block;box-shadow:0 14px 34px rgba(0,0,0,.12)}
   .home-name{display:none}
-  .home-hint{position:fixed;left:0;right:0;bottom:15svh;text-align:center;font-size:12.5px;letter-spacing:.14em;color:#a39d92;opacity:0;pointer-events:none;z-index:5}
-  .home-hint.show{animation:hintblink 1.1s ease-in-out infinite}
-  @keyframes hintblink{0%,100%{opacity:0}50%{opacity:.8}}
+  .home-screen figure{position:relative}
+  .gif-hint{position:absolute;inset:0;pointer-events:none;opacity:0}
+  .home-screen.hinting .gif-hint{opacity:1}
+  .home-screen.hinting #homeGif{animation:hintgrey 6s ease-in-out infinite}
+  @keyframes hintgrey{0%,100%{filter:none}12%,52%{filter:grayscale(.55) brightness(1.04)}68%{filter:none}}
+  .hint-dot{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(0,0,0,.08);opacity:0}
+  .home-screen.hinting .hint-dot{animation:hintdot 6s ease-in-out infinite}
+  @keyframes hintdot{0%,10%{opacity:0;transform:scale(.6)}18%{opacity:.9;transform:scale(1.15)}26%{opacity:.9;transform:scale(1)}38%,100%{opacity:0;transform:scale(1)}}
+  .hint-ripple{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid rgba(255,255,255,.55);opacity:0}
+  .home-screen.hinting .hint-ripple{animation:hintripple 6s ease-out infinite}
+  .home-screen.hinting .hint-ripple.r2{animation-delay:.45s}
+  @keyframes hintripple{0%,24%{opacity:0;transform:scale(1)}30%{opacity:.75}58%{opacity:0;transform:scale(13)}100%{opacity:0}}
   @media (max-width:700px){ .home-screen{min-height:calc(100svh - 84px);display:flex;align-items:center;padding-top:0;padding-bottom:4svh} .home-screen .wrap{padding:0 14px;width:100%} .home-flex{flex-direction:column;align-items:stretch;gap:18px;padding-top:0} .home-flex figure{flex:none;width:100%;margin-left:0} .home-name{display:none} }
   .cover figure{max-width:1180px;margin:0 auto;padding:18px 20px 0}
   .cover img{width:100%;max-height:88vh;object-fit:cover;object-position:center 30%}
@@ -278,10 +287,10 @@
     <div class="wrap home-flex">
       <figure>
         <img id="homeGif" src="assets/asset-05.gif" alt="Looping studio footage of Demetrius Toney seated in his studio, reading, with his paintings on the walls behind him">
+        <div class="gif-hint" aria-hidden="true"><span class="hint-dot"></span><span class="hint-ripple r1"></span><span class="hint-ripple r2"></span></div>
       </figure>
       <h1 class="home-name">Demetrius Toney</h1>
     </div>
-    <div class="home-hint" id="homeHint" aria-hidden="true">click to enter</div>
   </section>
 
   <!-- Background audio: preloads immediately and tries to start right away;
@@ -1532,8 +1541,8 @@
   function next(){
     i = (i + 1) % clips.length;
     if (i === 0){
-      var hint = document.getElementById('homeHint');
-      if (hint) hint.classList.add('show');
+      var hs = document.querySelector('.home-screen');
+      if (hs) hs.classList.add('hinting');
     }
     img.src = clips[i].src;
     setTimeout(next, clips[i].ms);
