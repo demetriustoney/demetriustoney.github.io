@@ -1220,7 +1220,10 @@
       else link.removeAttribute('aria-current');
     });
   }
+  var cvContent = document.getElementById('cvContent');
   function update(){
+    /* On the home screen the content is hidden: no tab is active. */
+    if (cvContent && cvContent.hidden) { setActive(null); return; }
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
     /* At the very bottom, the final section (Contact) is in view even
        if its top never crosses the activation line. */
@@ -1243,6 +1246,10 @@
     if (ticking) return;
     ticking = true;
     window.requestAnimationFrame(function(){ ticking = false; update(); });
+  }
+  if (cvContent && window.MutationObserver) {
+    new MutationObserver(function(){ if (cvContent.hidden) setActive(null); else update(); })
+      .observe(cvContent, {attributes:true, attributeFilter:['hidden']});
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', onScroll);
