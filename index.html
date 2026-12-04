@@ -125,6 +125,19 @@
   .sound-toggle:hover{background:var(--soft)}
   .sound-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .sound-toggle svg{width:18px;height:18px;flex-shrink:0}
+  .sound-hint{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0}
+  .sound-hint.on{opacity:1}
+  .sound-hint .sh-dot{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--ink);opacity:0}
+  .sound-hint .sh-ring{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid var(--ink);opacity:0}
+  .sound-hint .sh-ripple{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid rgba(20,20,20,.45);opacity:0}
+  .sound-hint.on .sh-dot{animation:shdot 5s ease-in-out 1 both}
+  .sound-hint.on .sh-ring{animation:shring 5s ease-in-out 1 both}
+  .sound-hint.on .sh-ripple{animation:shripple 5s ease-out 1 both}
+  .sound-hint.on .sh-ripple.r2{animation-name:shripple2}
+  @keyframes shdot{0%,6%{opacity:0;transform:scale(.7)}12%{opacity:.85;transform:scale(1.2)}22%{transform:scale(.95)}32%{transform:scale(1.15)}42%{transform:scale(.95)}52%{opacity:.85;transform:scale(1.08)}78%,100%{opacity:0;transform:scale(1)}}
+  @keyframes shring{0%,6%{opacity:0;transform:scale(.7)}12%{opacity:.7;transform:scale(1.12)}22%{transform:scale(.96)}32%{transform:scale(1.08)}42%{transform:scale(.97)}52%{opacity:.7;transform:scale(1.04)}78%,100%{opacity:0;transform:scale(1)}}
+  @keyframes shripple{0%,14%{opacity:0;transform:scale(1)}20%{opacity:.6}48%{opacity:0;transform:scale(3.2)}100%{opacity:0}}
+  @keyframes shripple2{0%,30%{opacity:0;transform:scale(1)}36%{opacity:.55}64%{opacity:0;transform:scale(3.2)}100%{opacity:0}}
   .sound-toggle .st-on{display:none}
   .sound-toggle.is-on .st-on{display:block}
   .sound-toggle.is-on .st-off{display:none}
@@ -316,6 +329,7 @@
     <source src="assets/asset-76.mp3" type="audio/mpeg">
   </audio>
   <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn the background song on or off" title="Background song on / off">
+    <span class="sound-hint" id="soundHint" aria-hidden="true"><span class="sh-ripple"></span><span class="sh-ripple r2"></span><span class="sh-ring"></span><span class="sh-dot"></span></span>
     <span class="st-row">
     <svg class="st-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
     <svg class="st-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>
@@ -1553,11 +1567,9 @@
   ];
   clips.forEach(function(c){ var p = new Image(); p.src = c.src; });
   var i = 0;
-  var hinted = false;
   function next(){
     i = (i + 1) % clips.length;
-    if (i === 0 && !hinted){
-      hinted = true;
+    if (i === 0){
       var hs = document.querySelector('.home-screen');
       if (hs){
         hs.classList.add('hinting');
@@ -1574,5 +1586,18 @@
 
 
 
+<script>
+(function(){
+  var hint = document.getElementById('soundHint');
+  var btn = document.getElementById('soundToggle');
+  if (!hint || !btn) return;
+  hint.classList.add('on');
+  var t = setTimeout(function(){ hint.classList.remove('on'); }, 5000);
+  btn.addEventListener('click', function(){
+    hint.classList.remove('on');
+    clearTimeout(t);
+  }, { once:true });
+})();
+</script>
 </body>
 </html>
