@@ -11,6 +11,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <style>
   *{box-sizing:border-box}
+  :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
   html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#111;font-family:Verdana,Geneva,sans-serif;color:#fff;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
   button{min-height:40px;touch-action:none}
   #game{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;touch-action:none}
@@ -18,7 +19,7 @@
   canvas{display:block;touch-action:none}
   /* HUD */
   /* HUD — slim corner chips: small, quiet, and out of the sightlines */
-  #hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:8px 10px;pointer-events:none;z-index:5;gap:8px;flex-wrap:wrap}
+  #hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(8px + var(--sat)) calc(10px + var(--sar)) 8px calc(10px + var(--sal));pointer-events:none;z-index:5;gap:8px;flex-wrap:wrap}
   .hudBox{background:rgba(4,4,7,.52);border:1px solid rgba(232,221,200,.22);padding:6px 10px;border-radius:2px}
   #hud .title{font-family:'IM Fell English',Georgia,serif;font-weight:400;letter-spacing:.08em;font-size:13px;color:#e8ddc8}
   #hud .sub{font-size:10px;opacity:.85}
@@ -32,9 +33,9 @@
   #startBtn{background:#fffdf6;color:#2a2118;border:1px solid #8a7648;padding:14px 30px;font-family:'IM Fell English',Georgia,serif;letter-spacing:.12em;font-size:16px;cursor:pointer;border-radius:2px}
   #startBtn:hover{background:#f0e6cf}
   /* Prompt */
-  #prompt{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:rgba(10,8,6,.85);color:#e8ddc8;font-family:'IM Fell English',Georgia,serif;padding:9px 18px;border:1px solid rgba(232,221,200,.35);border-radius:2px;display:none;z-index:6;font-size:16px;letter-spacing:.04em;box-shadow:0 4px 24px rgba(0,0,0,.7);white-space:nowrap}
+  #prompt{position:fixed;left:50%;bottom:calc(178px + var(--sab));transform:translateX(-50%);max-width:min(92vw,520px);white-space:normal;text-align:center;background:rgba(10,8,6,.85);color:#e8ddc8;font-family:'IM Fell English',Georgia,serif;padding:9px 18px;border:1px solid rgba(232,221,200,.35);border-radius:2px;display:none;z-index:6;font-size:16px;letter-spacing:.04em;box-shadow:0 4px 24px rgba(0,0,0,.7)}
   /* Dialog */
-  #dialog{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(680px,94vw);background:rgba(10,8,6,.94);color:#e8ddc8;border:1px solid #6b5a3e;border-radius:2px;padding:18px;z-index:20;display:none;box-shadow:0 14px 50px rgba(0,0,0,.85)}
+  #dialog{position:fixed;left:50%;bottom:calc(14px + var(--sab));transform:translateX(-50%);width:min(680px,94vw);max-height:calc(100dvh - 120px - var(--sat) - var(--sab));overflow-y:auto;background:rgba(10,8,6,.94);color:#e8ddc8;border:1px solid #6b5a3e;border-radius:2px;padding:18px;z-index:20;display:none;box-shadow:0 14px 50px rgba(0,0,0,.85)}
   #dialog .who{font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a68d5f}
   #dialog .line{font-family:'IM Fell English',Georgia,serif;font-size:19px;line-height:1.55;margin:8px 0 12px}
   #dialog .choices{display:grid;gap:8px}
@@ -44,27 +45,48 @@
   #dialog .closeRow button{background:transparent;color:#cfc3ab;border:1px solid #55452c;padding:8px 14px;cursor:pointer;border-radius:2px;font-family:'IM Fell English',Georgia,serif;font-size:14px}
   #feedback{font-weight:800;margin-top:8px;min-height:20px}
   /* Controls */
-  #controlsBar{position:fixed;bottom:16px;left:10px;z-index:6;background:rgba(0,0,0,.55);padding:6px 8px;border-radius:4px;font-size:10px;line-height:1.5;max-width:240px}
-  #touch{position:fixed;right:12px;bottom:118px;z-index:7;display:flex;gap:8px;align-items:flex-end}
-  .tbtn{width:64px;height:64px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.65);color:#fff;font-weight:900;font-size:11px;cursor:pointer}
-  .tbtn:active{background:#fff;color:#000}
-  #stick{position:fixed;left:14px;bottom:118px;width:110px;height:110px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);z-index:7;display:none}
-  #knob{width:48px;height:48px;border-radius:50%;background:#fff;position:absolute;left:31px;top:31px;opacity:.9}
+  #controlsBar{position:fixed;bottom:calc(14px + var(--sab));left:calc(10px + var(--sal));z-index:6;background:rgba(0,0,0,.55);padding:6px 8px;border-radius:4px;font-size:10px;line-height:1.5;max-width:240px}
+  /* Thumb zones: movement stick bottom-LEFT, action cluster bottom-RIGHT,
+     both sitting on the bottom edge of the screen (inside the safe area)
+     where thumbs actually rest in fullscreen — never floating mid-screen,
+     never under the HUD, the hands art, or the dialog. TALK is the big
+     primary button in the extreme corner; SMOKE beside it; RUN and JUMP
+     on the smaller row just above, still inside right-thumb reach. */
+  #touch{position:fixed;right:calc(14px + var(--sar));bottom:calc(14px + var(--sab));z-index:12;display:grid;grid-template-columns:repeat(2,74px);gap:10px;justify-items:center;align-items:center}
+  .tbtn{width:58px;height:58px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.62);color:#fff;font-weight:900;font-size:10px;letter-spacing:.04em;cursor:pointer;padding:0;line-height:1.25}
+  .tbtn.big{width:74px;height:74px;font-size:12px;border-color:#fff;background:rgba(20,14,8,.78)}
+  .tbtn:active,.tbtn.on{background:#fff;color:#000}
+  #stick{position:fixed;left:calc(14px + var(--sal));bottom:calc(14px + var(--sab));width:124px;height:124px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);z-index:12;display:none}
+  #knob{width:54px;height:54px;border-radius:50%;background:#fff;position:absolute;left:35px;top:35px;opacity:.9}
   @media (pointer:coarse){ #stick{display:block} #controlsBar{display:none} }
+  /* While a conversation or the band performance owns the bottom of the
+     screen, the free-roam thumb controls step aside entirely so nothing
+     is ever covered, doubled up, or competing for the same tap. */
+  body.dialog-open #touch,body.dialog-open #stick,body.band-open #touch,body.band-open #stick{opacity:0;pointer-events:none}
+  #touch,#stick{transition:opacity .18s ease}
+  /* Short landscape windows (fullscreen phones on their side): shrink the
+     clusters a touch so they hug the corners without eating the view. */
+  @media (max-height:480px){
+    #stick{width:96px;height:96px} #knob{width:44px;height:44px;left:26px;top:26px}
+    #touch{grid-template-columns:repeat(2,62px);gap:8px}
+    .tbtn{width:50px;height:50px} .tbtn.big{width:62px;height:62px}
+    #prompt{bottom:calc(140px + var(--sab))}
+  }
   /* Cutscene */
-  #cutscene{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.88) 32%);z-index:40;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding:64px 20px 20px;text-align:center;pointer-events:none}
+  #cutscene{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.88) 32%);z-index:40;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding:64px 20px calc(20px + var(--sab));text-align:center;pointer-events:none}
+  @media (pointer:coarse){ #cutscene{padding-bottom:calc(176px + var(--sab))} }
   #cutscene .scene{font-size:64px;line-height:1.2;animation:bob 1s infinite alternate}
   @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
   #cutscene .cap{font-size:clamp(16px,3.5vw,24px);max-width:600px;line-height:1.5;min-height:72px}
   #cutBarWrap{width:min(420px,80vw);height:10px;background:#333;margin-top:16px}
   #cutBar{height:100%;background:#f5c542;width:0%}
   #smokeFx{position:fixed;left:50%;top:42%;transform:translateX(-50%);font-size:28px;pointer-events:none;z-index:8;display:none}
-  #toast{position:fixed;top:74px;left:50%;transform:translateX(-50%);background:rgba(16,12,8,.92);color:#e8ddc8;border:1px solid #6b5a3e;font-family:'IM Fell English',Georgia,serif;font-style:italic;padding:9px 18px;border-radius:2px;display:none;z-index:9;font-size:15px;text-align:center;max-width:92vw}
+  #toast{position:fixed;top:calc(76px + var(--sat));left:50%;transform:translateX(-50%);background:rgba(16,12,8,.92);color:#e8ddc8;border:1px solid #6b5a3e;font-family:'IM Fell English',Georgia,serif;font-style:italic;padding:9px 18px;border-radius:2px;display:none;z-index:9;font-size:15px;text-align:center;max-width:92vw}
   #failed{position:fixed;inset:0;background:rgba(60,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:35;text-align:center;padding:20px}
   #failed h1{font-family:'IM Fell English',Georgia,serif;font-weight:400;color:#e8b4a0;font-size:clamp(28px,7vw,52px);letter-spacing:.10em;margin:0;text-transform:lowercase}
   #failed p{max-width:520px;line-height:1.6;opacity:.92}
   #retryBtn{background:#fff;color:#000;border:0;padding:14px 28px;font-weight:900;font-size:16px;cursor:pointer;border-radius:4px}
-  #winBanner{position:fixed;top:110px;left:50%;transform:translateX(-50%);background:rgba(12,9,6,.92);color:#e8ddc8;border:1px solid #8a7648;font-family:'IM Fell English',Georgia,serif;font-size:19px;letter-spacing:.06em;padding:14px 22px;border-radius:2px;display:none;z-index:9;text-align:center}
+  #winBanner{position:fixed;top:calc(118px + var(--sat));left:50%;transform:translateX(-50%);background:rgba(12,9,6,.92);color:#e8ddc8;border:1px solid #8a7648;font-family:'IM Fell English',Georgia,serif;font-size:19px;letter-spacing:.06em;padding:14px 22px;border-radius:2px;display:none;z-index:9;text-align:center}
   .bannerBtns{margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .bannerBtns button{background:rgba(20,14,8,.8);color:#e8ddc8;border:1px solid #8a7648;font-family:'IM Fell English',Georgia,serif;letter-spacing:.08em;padding:9px 18px;font-size:14px;cursor:pointer;border-radius:2px}
   .bannerBtns button:hover{background:rgba(60,44,20,.9)}
@@ -117,7 +139,7 @@
   /* ---- the band performance: a guitar-hero note highway ---- */
   /* The highway lives in a panel down the RIGHT side of the screen so
      the band itself stays in full view on the left while you play. */
-  #bandUI{position:fixed;top:0;right:0;bottom:0;left:auto;width:min(360px,46vw);display:none;flex-direction:column;align-items:center;z-index:34;pointer-events:none;padding:6vh 14px 12px;background:linear-gradient(270deg,rgba(5,4,8,.78),rgba(5,4,8,.45) 70%,rgba(5,4,8,0))}
+  #bandUI{position:fixed;top:0;right:0;bottom:0;left:auto;width:min(360px,46vw);display:none;flex-direction:column;align-items:center;z-index:34;pointer-events:none;padding:6vh calc(14px + var(--sar)) calc(16px + var(--sab));background:linear-gradient(270deg,rgba(5,4,8,.78),rgba(5,4,8,.45) 70%,rgba(5,4,8,0))}
   #bandHead{font-family:'IM Fell English',Georgia,serif;color:#e8ddc8;background:rgba(8,6,4,.82);border:1px solid #6b5a3e;padding:8px 14px;font-size:15px;letter-spacing:.08em;text-align:center}
   #bandScore{margin-top:8px;font-family:Verdana,sans-serif;font-weight:900;font-size:14px;color:#ffd23e;text-shadow:0 2px 8px #000;letter-spacing:.06em}
   #highway{position:relative;width:100%;height:52vh;margin-top:10px;background:linear-gradient(180deg,rgba(10,8,14,.88),rgba(24,10,16,.92));border:1px solid rgba(232,221,200,.4);overflow:hidden}
@@ -193,8 +215,10 @@
 </div>
 
 <div id="touch">
-  <button class="tbtn" id="btnTalk">TALK<br>E</button>
-  <button class="tbtn" id="btnSmoke">SMOKE</button>
+  <button class="tbtn" id="btnRun">RUN</button>
+  <button class="tbtn" id="btnJump">JUMP</button>
+  <button class="tbtn big" id="btnSmoke">SMOKE</button>
+  <button class="tbtn big" id="btnTalk">TALK</button>
 </div>
 <div id="stick"><div id="knob"></div></div>
 
@@ -1983,8 +2007,8 @@ renderer.domElement.addEventListener('touchend',function(e){ for(var i=0;i<e.cha
 // touch stick
 var stickVec={x:0,y:0}, stickEl=document.getElementById('stick'), knob=document.getElementById('knob'), stickId=null;
 stickEl.addEventListener('touchstart',function(e){stickId=e.changedTouches[0].identifier;},{passive:true});
-addEventListener('touchmove',function(e){ for(var i=0;i<e.changedTouches.length;i++){ var t=e.changedTouches[i]; if(t.identifier===stickId){ var r=stickEl.getBoundingClientRect(); var dx=t.clientX-(r.left+55), dy=t.clientY-(r.top+55); var len=Math.min(38,Math.hypot(dx,dy)||1); var a=Math.atan2(dy,dx); knob.style.left=(31+Math.cos(a)*len)+'px'; knob.style.top=(31+Math.sin(a)*len)+'px'; stickVec.x=Math.cos(a)*(len/38); stickVec.y=Math.sin(a)*(len/38); } } },{passive:true});
-addEventListener('touchend',function(e){ for(var i=0;i<e.changedTouches.length;i++){ if(e.changedTouches[i].identifier===stickId){ stickId=null; stickVec.x=0; stickVec.y=0; knob.style.left='31px'; knob.style.top='31px'; } } });
+addEventListener('touchmove',function(e){ for(var i=0;i<e.changedTouches.length;i++){ var t=e.changedTouches[i]; if(t.identifier===stickId){ var r=stickEl.getBoundingClientRect(); var half=r.width/2, maxTravel=half-24, rest=half-knob.offsetWidth/2; var dx=t.clientX-(r.left+half), dy=t.clientY-(r.top+half); var len=Math.min(maxTravel,Math.hypot(dx,dy)||1); var a=Math.atan2(dy,dx); knob.style.left=(rest+Math.cos(a)*len)+'px'; knob.style.top=(rest+Math.sin(a)*len)+'px'; stickVec.x=Math.cos(a)*(len/maxTravel); stickVec.y=Math.sin(a)*(len/maxTravel); } } },{passive:true});
+addEventListener('touchend',function(e){ for(var i=0;i<e.changedTouches.length;i++){ if(e.changedTouches[i].identifier===stickId){ stickId=null; stickVec.x=0; stickVec.y=0; knob.style.left=''; knob.style.top=''; } } });
 // CLICK / TAP A MARKER TO TALK — the little ! / letter badge floating
 // over each person's head is a button: hit-test every visible marker's
 // screen position against the tap (or, with the mouse locked, against
@@ -2012,6 +2036,17 @@ renderer.domElement.addEventListener('pointerdown',function(e){
 });
 document.getElementById('btnSmoke').addEventListener('click',doSmoke);
 document.getElementById('btnTalk').addEventListener('click',tryTalk);
+document.getElementById('btnJump').addEventListener('click',doJump);
+// RUN is a hold-to-run thumb button (hold it while you steer with the
+// stick); a plain mouse click toggles it so desktop players get it too.
+var btnRunEl=document.getElementById('btnRun');
+function runOn(){ keys['ShiftLeft']=true; btnRunEl.classList.add('on'); }
+function runOff(){ keys['ShiftLeft']=false; btnRunEl.classList.remove('on'); }
+btnRunEl.addEventListener('touchstart',function(e){ e.preventDefault(); runOn(); },{passive:false});
+btnRunEl.addEventListener('touchend',function(e){ e.preventDefault(); runOff(); },{passive:false});
+btnRunEl.addEventListener('touchcancel',runOff);
+btnRunEl.addEventListener('mousedown',runOn);
+addEventListener('mouseup',runOff);
 document.getElementById('eyeBtn').addEventListener('click',function(){ eyePress(); });
 document.getElementById('mogBtn').addEventListener('click',function(){ mogPress(); });
 document.getElementById('saleBtn').addEventListener('click',function(){ salePress(); });
@@ -2375,7 +2410,7 @@ function closeDialog(){
    document.getElementById('batteryBar').style.width=battery+'%';
  }
  dialogBatteryBonus=0;
- dialogEl.style.display='none'; inDialog=false;
+ dialogEl.style.display='none'; inDialog=false; document.body.classList.remove('dialog-open');
  if(dialogCleanup){ var dc=dialogCleanup; dialogCleanup=null; dc(); }
  else if(talkingTo&&(talkingTo.state==='pose')) talkingTo.state='wander';
  talkingTo=null;
@@ -2389,7 +2424,7 @@ function openDialog(who,line,choices){
  // collector drag handing you from one dialog to the next) resets
  // the charge flags
  if(!inDialog){ dialogConvoCharged=false; dialogWalkedAway=false; dialogBatteryBonus=0; }
- inDialog=true; if(document.exitPointerLock&&document.pointerLockElement) document.exitPointerLock();
+ inDialog=true; document.body.classList.add('dialog-open'); if(document.exitPointerLock&&document.pointerLockElement) document.exitPointerLock();
  dialogEl.style.display='block'; dWho.textContent=who; dLine.textContent=line; dFb.textContent=''; dFb.style.fontSize=''; dChoices.innerHTML='';
  choices.forEach(function(ch){ var b=document.createElement('button'); b.textContent=ch.label; b.addEventListener('click',ch.fn); dChoices.appendChild(b); });
 }
@@ -2998,7 +3033,7 @@ function startBandPerformance(){
    (function(l){ pad.addEventListener('click',function(){ laneHit(l); }); })(li);
    hw.appendChild(pad);
  }
- document.getElementById('bandUI').style.display='flex';
+ document.getElementById('bandUI').style.display='flex'; document.body.classList.add('band-open');
  document.getElementById('lbTop').style.display='block'; document.getElementById('lbBottom').style.display='block';
  document.getElementById('bandMsg').textContent='the Burbank police department — live, in your gallery';
  updateBandScore();
@@ -3042,7 +3077,7 @@ function finishBandPerformance(finished){
  if(bandTickInt){ clearInterval(bandTickInt); bandTickInt=null; }
  var audio=document.getElementById('sayonaraAudio'); if(audio){ audio.pause(); }
  bandChart.forEach(function(nt){ if(nt.el){ nt.el.remove(); nt.el=null; } });
- document.getElementById('bandUI').style.display='none';
+ document.getElementById('bandUI').style.display='none'; document.body.classList.remove('band-open');
  document.getElementById('lbTop').style.display='none'; document.getElementById('lbBottom').style.display='none';
  bandMoshers.forEach(function(m){ m.state='wander'; m.stateT=0; m.mesh.position.y=0; });
  bandMoshers=[];
