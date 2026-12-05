@@ -282,21 +282,20 @@
     figure.zoomable img{transition:none}
     .sound-toggle.is-waiting{animation:none}
   }
-  /* ---------- secret game controller (Shroud painting) ---------- */
-  #work-son-of-man-shroud{position:relative}
-  .game-pad{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,10,10,.42);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;padding:0;-webkit-tap-highlight-color:transparent}
-  .game-pad svg{display:block;opacity:.92}
-  .game-pad:hover{background:rgba(10,10,10,.62)}
+  /* ---------- secret game hotspot (GoldenEye painting) ---------- */
+  #work-goldeneye{position:relative}
+  .goldeneye-wrap{position:relative;display:block}
+  .game-hotspot{position:absolute;left:52%;top:67%;width:18%;height:19%;transform:translate(-50%,-50%);background:transparent;border:0;border-radius:0;cursor:pointer;z-index:3;padding:0;margin:0;-webkit-tap-highlight-color:transparent}
   .pad-dot,.pad-ring{position:absolute;left:50%;top:50%;border-radius:50%;opacity:0;pointer-events:none}
   .pad-dot{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:rgba(255,255,255,.9)}
   .pad-ring{width:16px;height:16px;margin:-8px 0 0 -8px;border:2px solid rgba(255,255,255,.6)}
-  #work-son-of-man-shroud.pad-hint .pad-dot{animation:padpulse 2.4s ease-in-out infinite}
-  #work-son-of-man-shroud.pad-hint .pad-ring{animation:padripple 2.4s ease-out infinite}
-  #work-son-of-man-shroud.pad-hint .pad-ring.r2{animation-delay:1.2s}
+  #work-goldeneye.pad-hint .pad-dot{animation:padpulse 2.4s ease-in-out infinite}
+  #work-goldeneye.pad-hint .pad-ring{animation:padripple 2.4s ease-out infinite}
+  #work-goldeneye.pad-hint .pad-ring.r2{animation-delay:1.2s}
   @keyframes padpulse{0%,100%{opacity:0;transform:scale(.7)}25%{opacity:.95;transform:scale(1.15)}50%{opacity:.85;transform:scale(.95)}75%{opacity:.95;transform:scale(1.1)}}
   @keyframes padripple{0%{opacity:0;transform:scale(1)}25%{opacity:.7}70%,100%{opacity:0;transform:scale(3.2)}}
   @media (prefers-reduced-motion: reduce){
-    #work-son-of-man-shroud.pad-hint .pad-dot,#work-son-of-man-shroud.pad-hint .pad-ring{animation:none;opacity:.55}
+    #work-goldeneye.pad-hint .pad-dot,#work-goldeneye.pad-hint .pad-ring{animation:none;opacity:.55}
   }
 </style>
 </head>
@@ -487,7 +486,7 @@
         <figure class="zoomable"><img src="assets/asset-10.jpg" alt="Self and Raffi — a sepia canvas with two figures"><figcaption><b><i>Self and Raffi</i></b></figcaption></figure>
       </div>
       <div class="g2" style="margin-top:28px">
-        <figure class="zoomable" id="work-goldeneye"><img src="assets/asset-11.jpg" alt="GoldenEye — a kneeling girl on a yellow wood panel"><figcaption><b><i>GoldenEye</i></b> · Oil on wood panel, 2025</figcaption></figure>
+        <figure class="zoomable" id="work-goldeneye"><span class="goldeneye-wrap"><img src="assets/asset-11.jpg" alt="GoldenEye — a kneeling girl on a yellow wood panel"><button type="button" class="game-hotspot" id="secretGamePad" aria-label="Play the secret game"><span class="pad-ring"></span><span class="pad-ring r2"></span><span class="pad-dot"></span></button></span><figcaption><b><i>GoldenEye</i></b> · Oil on wood panel, 2025</figcaption></figure>
         <figure class="zoomable" id="work-goldeneye-ii"><img src="assets/asset-12.jpg" alt="GoldenEye II — a woman holding a drink on an ochre wood panel"><figcaption><b><i>GoldenEye II</i></b> · Oil on wood panel, 2025</figcaption></figure>
       </div>
       <p class="note">Demetrius made many paintings and drawings depicting his time studying under Raffi Kalenderian at the Brewery Art Village.</p>
@@ -588,7 +587,7 @@
       <p class="kicker">2025 · A Pairing</p>
       <h2 class="sec-title">Shroud &amp; Dictator</h2>
       <div class="g2">
-        <figure class="zoomable" id="work-son-of-man-shroud"><img src="assets/asset-40.jpg" alt="Son of Man Shroud painting"><button type="button" class="game-pad" id="secretGamePad" aria-label="Play the secret game"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/></svg><span class="pad-ring"></span><span class="pad-ring r2"></span><span class="pad-dot"></span></button><figcaption><b><i>“Son of Man” Shroud</i></b> · Oil on wood panel, 2025</figcaption></figure>
+        <figure class="zoomable" id="work-son-of-man-shroud"><img src="assets/asset-40.jpg" alt="Son of Man Shroud painting"><figcaption><b><i>“Son of Man” Shroud</i></b> · Oil on wood panel, 2025</figcaption></figure>
         <figure class="zoomable" id="work-inflated-dictator"><img src="assets/asset-41.jpg" alt="Inflated dictator painting"><figcaption><b><i>Inflated dictator</i></b> · Oil on canvas, 2025</figcaption></figure>
       </div>
       <hr class="rule">
@@ -1624,9 +1623,9 @@
 })();
 </script>
 <script>
-/* secret game: controller on the "Son of Man" Shroud painting */
+/* secret game: the controller the figure holds in the GoldenEye painting */
 (function(){
-  var fig = document.getElementById('work-son-of-man-shroud');
+  var fig = document.getElementById('work-goldeneye');
   var pad = document.getElementById('secretGamePad');
   if (!fig || !pad) return;
   pad.addEventListener('click', function(e){
