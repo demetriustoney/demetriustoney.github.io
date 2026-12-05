@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>8-Bit Paint Platformer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --page: #8ecfee;
+        --page-ink: #14213a;
+        --cabinet: #1d2142;
+        --cabinet-edge: #0f1230;
+        --cabinet-ink: #f5f1e3;
+        --accent: #f2b705;
+        --accent-ink: #241a00;
+        --btn: #2c3160;
+        --btn-edge: #12142e;
+        --danger: #e03c31;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page: #0b0e24;
+          --page-ink: #dfe6ff;
+          --cabinet: #171b3d;
+          --cabinet-edge: #080a1e;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--page);
+        color: var(--page-ink);
+        font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 14px 10px 28px;
+      }
+      .wrap { width: 100%; max-width: 760px; }
+      .cabinet {
+        background: var(--cabinet);
+        border: 4px solid var(--cabinet-edge);
+        border-radius: 14px;
+        padding: 12px 12px 14px;
+        box-shadow: 0 10px 0 rgba(0,0,0,.18), 0 22px 44px rgba(0,0,0,.28);
+      }
+      /* ---------- HUD ---------- */
+      .hud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--cabinet-ink);
+        font-family: "Press Start 2P", monospace;
+        padding: 2px 2px 10px;
+      }
+      .hud-item { display: flex; align-items: center; gap: 7px; font-size: 11px; letter-spacing: .02em; }
+      .hud-label { color: var(--accent); font-size: 9px; }
+      .hud svg { display: block; }
+      /* ---------- Screen ---------- */
+      .screen {
+        position: relative;
+        border: 4px solid var(--cabinet-edge);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #5c94fc;
+        line-height: 0;
+      }
+      canvas {
+        width: 100%;
+        height: auto;
+        display: block;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        touch-action: none;
+      }
+      .scanlines {
+        position: absolute; inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px,
+          rgba(0,0,0,.07) 3px, rgba(0,0,0,.07) 4px
+        );
+        mix-blend-mode: multiply;
+      }
+      .vignette {
+        position: absolute; inset: 0;
+        pointer-events: none;
+        box-shadow: inset 0 0 42px rgba(10, 8, 40, .35);
+      }
+      /* ---------- Overlay ---------- */
+      #overlay {
+        position: absolute; inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        text-align: center;
+        padding: 18px;
+        background: rgba(10, 10, 34, .72);
+        line-height: 1.5;
+      }
+      #overlay.hidden { display: none; }
+      #overlay h2 {
+        margin: 0;
+        font-family: "Press Start 2P", monospace;
+        font-size: clamp(17px, 4.6vw, 30px);
+        color: var(--accent);
+        text-shadow: 3px 3px 0 #7a2c0e, 6px 6px 0 rgba(0,0,0,.35);
+        line-height: 1.35;
+      }
+      #overlay p {
+        margin: 0;
+        max-width: 44ch;
+        color: #fff;
+        font-family: "Press Start 2P", monospace;
+        font-size: clamp(9px, 2.4vw, 12px);
+        line-height: 1.9;
+      }
+      #overlay .big-btn { margin-top: 4px; }
+      /* ---------- Buttons ---------- */
+      button {
+        font-family: "Press Start 2P", monospace;
+        cursor: pointer;
+        border: 3px solid var(--btn-edge);
+        border-radius: 8px;
+        background: var(--btn);
+        color: var(--cabinet-ink);
+        box-shadow: 0 4px 0 var(--btn-edge);
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 11px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-edge); }
+      button.primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: #8a6400;
+        box-shadow: 0 4px 0 #8a6400;
+      }
+      button.primary:active { box-shadow: 0 1px 0 #8a6400; }
+      .controls-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .controls-row button { flex: 1 1 auto; }
+      /* ---------- Touch controls ---------- */
+      .touch {
+        display: none;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+        gap: 12px;
+      }
+      .touch-group { display: flex; gap: 12px; }
+      .touch button {
+        width: 64px; height: 64px;
+        min-height: 64px;
+        border-radius: 50%;
+        font-size: 18px;
+        padding: 0;
+        touch-action: none;
+      }
+      .touch button.held { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-edge); background: #3d448a; }
+      #t-jump { width: 76px; height: 76px; min-height: 76px; font-size: 11px; background: var(--danger); border-color: #6e130c; box-shadow: 0 4px 0 #6e130c; }
+      #t-jump.held { box-shadow: 0 1px 0 #6e130c; background: #b92c22; }
+      @media (pointer: coarse) { .touch { display: flex; } }
+      @media (max-width: 560px) { .touch { display: flex; } }
+      /* ---------- How to play ---------- */
+      .howto {
+        margin: 16px 4px 0;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .howto strong { font-weight: 700; }
+      .howto .keys {
+        font-family: "Press Start 2P", monospace;
+        font-size: 10px;
+        background: rgba(127,127,180,.18);
+        border-radius: 5px;
+        padding: 3px 6px;
+        white-space: nowrap;
+      }
+      .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; font-size: 14px; }
+      .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="cabinet">
+        <div class="hud" aria-label="Game status">
+          <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score">000000</span></div>
+          <div class="hud-item">
+            <svg width="13" height="16" viewBox="0 0 10 12" aria-hidden="true"><rect x="2" y="0" width="6" height="2" fill="#b9bfc9"/><rect x="1" y="2" width="8" height="7" fill="#f2f2ee"/><rect x="1" y="4" width="8" height="3" fill="#e03c31"/><rect x="3" y="9" width="4" height="1" fill="#b9bfc9"/><rect x="3" y="10" width="4" height="2" fill="#3c4048"/></svg>
+            <span id="hud-tubes">×00</span>
+          </div>
+          <div class="hud-item">
+            <svg width="15" height="15" viewBox="0 0 12 12" aria-hidden="true"><rect x="9" y="0" width="3" height="2" fill="#d63384"/><rect x="8" y="2" width="3" height="2" fill="#c8ccd4"/><rect x="6" y="4" width="3" height="2" fill="#a06a35"/><rect x="4" y="6" width="3" height="2" fill="#a06a35"/><rect x="2" y="8" width="3" height="2" fill="#a06a35"/><rect x="0" y="10" width="3" height="2" fill="#a06a35"/></svg>
+            <span id="hud-brushes">×00</span>
+          </div>
+          <div class="hud-item"><span class="hud-label">Lives</span><span id="hud-lives">3</span></div>
+          <div class="hud-item"><span class="hud-label">Time</span><span id="hud-time">300</span></div>
+          <div class="hud-item"><span class="hud-label">Power</span><span id="hud-power">—</span></div>
+        </div>
+
+        <div class="screen">
+          <canvas id="game" width="256" height="240" aria-label="Paint Platformer game screen"></canvas>
+          <div class="scanlines"></div>
+          <div class="vignette"></div>
+          <div id="overlay">
+            <h2 id="ov-title">Paint<br />Platformer</h2>
+            <p id="ov-text">Run, jump and stomp your way across Los Angeles. Grab paint tubes and brushes, dodge the snobby collectors, and reach the gallery at the end!</p>
+            <button id="ov-btn" class="primary big-btn" type="button">Start Game</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button id="btn-start" class="primary" type="button">Start</button>
+          <button id="btn-pause" type="button">Pause</button>
+          <button id="btn-sound" type="button">Sound: On</button>
+        </div>
+
+        <div class="touch" aria-label="Touch controls">
+          <div class="touch-group">
+            <button id="t-left" type="button" aria-label="Move left">◀</button>
+            <button id="t-right" type="button" aria-label="Move right">▶</button>
+          </div>
+          <button id="t-jump" type="button" aria-label="Jump">Jump</button>
+        </div>
+      </div>
+
+      <p class="howto">
+        <strong>How to play:</strong> move with <span class="keys">← →</span> or <span class="keys">A D</span>,
+        jump with <span class="keys">Space</span>, <span class="keys">↑</span> or <span class="keys">W</span> — hold for a higher jump.
+        Bump the painting blocks from below for bonus paint tubes — each one is a tiny 8-bit version of one of your paintings.
+        Stomp the snobby collectors and gallerists from above; a side hit costs a life unless you have a power-up.
+        The cigarette makes you faster (and shows in your mouth) until a hit knocks it out. The XXX liquor bottle makes you bigger and jump higher — you sip from it every few seconds — until a hit knocks it from your hand.
+        Cross a checkpoint to respawn there, and reach the gallery across Los Angeles before the clock runs out.
+      </p>
+      <div class="legend" aria-label="Collectibles">
+        <span>
+          <svg width="15" height="18" viewBox="0 0 10 12" aria-hidden="true"><rect x="2" y="0" width="6" height="2" fill="#b9bfc9"/><rect x="1" y="2" width="8" height="7" fill="#f2f2ee"/><rect x="1" y="4" width="8" height="3" fill="#2b50c8"/><rect x="3" y="9" width="4" height="1" fill="#b9bfc9"/><rect x="3" y="10" width="4" height="2" fill="#3c4048"/></svg>
+          Paint tube — 100 pts
+        </span>
+        <span>
+          <svg width="17" height="17" viewBox="0 0 12 12" aria-hidden="true"><rect x="9" y="0" width="3" height="2" fill="#1f9e6e"/><rect x="8" y="2" width="3" height="2" fill="#c8ccd4"/><rect x="6" y="4" width="3" height="2" fill="#a06a35"/><rect x="4" y="6" width="3" height="2" fill="#a06a35"/><rect x="2" y="8" width="3" height="2" fill="#a06a35"/><rect x="0" y="10" width="3" height="2" fill="#a06a35"/></svg>
+          Paint brush — 300 pts
+        </span>
+        <span>Cigarette — speed boost until you're hit</span>
+        <span>XXX bottle — bigger + higher jump until you're hit</span>
+      </div>
+    </main>
+    <script>
+    "use strict";
+    /* ============================================================
+       PAINT PLATFORMER — a tiny 8-bit side-scroller on canvas.
+       Internal resolution 256x240 (NES-style), scaled up crisp.
+       ============================================================ */
+    var TILE = 16, ROWS = 15, VIEW_W = 256, VIEW_H = 240;
+    var LW = 181;                       // level width in tiles
+    var GRAV = 0.38, MOVE = 1.8, JUMP_V = 8.6, MAX_FALL = 9;
+
+    var canvas = document.getElementById("game");
+    var ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+
+    /* ---------------- Pixel maps ----------------
+       Player restyled like NES Mega Man: oversized head (~half the
+       sprite), compact torso, chunky arms and legs, bold shading.
+       Outfit kept: black curly hair, lighter brown skin, light-blue
+       denim button-up BUTTONED except the top two buttons (white tee
+       shows in a V at the chest), brown baggy slacks, brown boots
+       mostly covered by the slacks. Sprite is 16 wide x 22 tall. */
+    var PAL_PLAYER = {
+      H: "#17110d",  // black curly hair
+      h: "#2e211a",  // hair highlight
+      S: "#b08256",  // skin — lightened
+      s: "#96683d",  // skin shadow
+      e: "#17110b",  // eyes
+      w: "#ffffff",  // eye highlight
+      D: "#7fb2dd",  // light-blue denim
+      d: "#4f83b8",  // denim shadow / seam
+      b: "#2f4f6e",  // buttons
+      W: "#f7f3e8",  // white undershirt
+      P: "#7a4f2a",  // brown baggy slacks
+      p: "#5b3a1e",  // slacks shadow
+      O: "#452a13"   // brown boots
+    };
+    /* Head + torso, rows 0-15 (16 rows). Legs are separate frames. */
+    var BODY_IDLE = [
+      "....HHHHHHHH....",
+      "..HHHHHHHHHHHH..",
+      ".HHhHHHHHHHHhHH.",
+      ".HHSSSSSSSSSSHH.",
+      "..SSSSSSSSSSSS..",
+      "..SSeSSSSSeSSS..",
+      "..SSewSSSw eSS..".replace(" ",""),
+      "..SSSSSSSSSSSS..",
+      "...SSSSSSSSSS...",
+      "....SSSSSSSS....",
+      "..DDDWWWWDDD....".slice(0,16),
+      ".SDDDDWWDDDDDS..".slice(0,16),
+      ".SDDDDDbDDDDDS..".slice(0,16),
+      "..DDDDDbDDDDD...",
+      "..DDDDDbDDDDD...",
+      "...PPPPPPPPP....".slice(0,16)
+    ];
+    /* fix row lengths to exactly 16 by padding/truncating in code below */
+    var BODY_RUN_ARMS = BODY_IDLE.slice();
+    var LEGS_IDLE = [
+      "...PPP...PPP....".slice(0,16),
+      "...PPP...PPP....".slice(0,16),
+      "...PPP...PPP....".slice(0,16),
+      "...PPP...PPP....".slice(0,16),
+      "...PPp...PPp....".slice(0,16),
+      "...OOO...OOO....".slice(0,16)
+    ];
+    var LEGS_RUN1 = [
+      "..PPPP...PPPP...",
+      "..PPP.....PPP...",
+      ".PPP.......PPP..".slice(0,16),
+      ".PP.........PP..".slice(0,16),
+      ".OO.........OO..".slice(0,16),
+      "................"
+    ];
+    var LEGS_RUN2 = [
+      "....PPPPPPP.....".slice(0,16),
+      ".....PPPPP......".slice(0,16),
+      "......PPP.......".slice(0,16),
+      ".....PP.PP......".slice(0,16),
+      ".....O...O......".slice(0,16),
+      "................"
+    ];
+    var LEGS_JUMP = [
+      "...PPPPPPPP.....".slice(0,16),
+      "...PPPPPPPP.....".slice(0,16),
+      "....PPP.PPP.....".slice(0,16),
+      "....PP...PP.....".slice(0,16),
+      "....OO...OO.....".slice(0,16),
+      "................"
+    ];
+    function fixMap(m){ for(var i=0;i<m.length;i++){ var r=m[i]; while(r.length<16) r=r+"."; if(r.length>16) r=r.slice(0,16); m[i]=r; } return m; }
+    fixMap(BODY_IDLE); fixMap(LEGS_IDLE); fixMap(LEGS_RUN1); fixMap(LEGS_RUN2); fixMap(LEGS_JUMP);
+    /* Power-up pixel maps */
+    var CIG_MAP = [
+      "wwwwwwwo",
+      "wwwwwwwo"
+    ];
+    var PAL_CIG = { w:"#f5f5f0", o:"#f2762e" };
+    var BOTTLE_MAP = [
+      "...gg...",
+      "...gg...",
+      "..gggg..",
+      "..gWWg..",
+      ".gWWWWg.",
+      ".gWxxWg.",
+      ".gWWWWg.",
+      ".gWxxWg.",
+      ".gWWWWg.",
+      "..gggg.."
+    ];
+    var PAL_BOTTLE = { g:"#3f7a3a", W:"#f2e8d0", x:"#b02020" };
+    fixMap(CIG_MAP); /* cig map is 8 wide; fixMap pads to 16 — undo: keep original width handling in drawMap2 */
+    CIG_MAP = ["wwwwwwwo","wwwwwwwo"];
+
+    var TUBE_MAP = [
+      "..######..",
+      "..######..",
+      ".#wwwwww#.",
+      ".#wBBBBw#.",
+      ".#wBBBBw#.",
+      ".#wwwwww#.",
+      ".#wwwwww#.",
+      ".#wwwwww#.",
+      "..#wwww#..",
+      "...####...",
+      "...#kk#...",
+      "...####..."
+    ];
+    var BRUSH_MAP = [
+      "..........PP",
+      ".........PPP",
+      ".........FF.",
+      "........FF..",
+      ".......HH...",
+      "......HH....",
+      ".....HH.....",
+      "....HH......",
+      "...HH.......",
+      "..HH........",
+      ".HH.........",
+      "HH.........."
+    ];
+    /* Snobby collector (slow) — slick hair, sunglasses, black suit,
+       red tie, wine glass in hand, nose in the air. 16 x 18 + legs. */
+    var COLLECTOR_BODY = [
+      "...hhhhhhhh...",
+      "..hhhhhhhhhh..",
+      "..SSSSSSSSSS..",
+      "..SggggggggS..",
+      "..SSSSSSSSSS..",
+      "...SSSSSSSS...",
+      "..KKKWKKKKK...",
+      ".SKKKWKKKKKSW.",
+      ".SKKKRKKKKKSW.",
+      ".SKKKRKKKKKS..",
+      "..KKKKKKKKK...",
+      "..KKKKKKKKK...",
+      "...KKK.KKK....",
+      "...KKK.KKK...."
+    ];
+    var COLLECTOR_LEGS_A = ["...KK....KK...", "...KK....KK...", "...KK....KK...", "..BBB....BBB.."];
+    var COLLECTOR_LEGS_B = ["....KK..KK....", "....KK..KK....", "....KK..KK....", "...BBB...BBB.."];
+    /* Gallerist (faster) — grey quiff, sunglasses, black turtleneck/blazer,
+       wine glass, chin up. */
+    var GALLERIST_BODY = [
+      "...qqqqqqqq...",
+      "..qqqqqqqqqq..",
+      "..SSSSSSSSSS..",
+      "..SggggggggS..",
+      "..SSSSSSSSSS..",
+      "...SSSSSSSS...",
+      "..NNNNNNNNNN..",
+      ".SNNNWNNNNNNSW.",
+      ".SNNNWNNNNNNSW.",
+      ".SNNNNNNNNNNS..",
+      "..NNNNNNNNNN..",
+      "..NNNNNNNNNN..",
+      "...NNN.NNN....",
+      "...NNN.NNN...."
+    ];
+    var GALLERIST_LEGS_A = COLLECTOR_LEGS_A;
+    var GALLERIST_LEGS_B = COLLECTOR_LEGS_B;
+    var PAL_TUBE = { "#": "#b9bfc9", w: "#f2f2ee", k: "#3c4048" };
+    var PAL_BRUSH = { F: "#c8ccd4", H: "#a06a35" };
+    var PAL_COLLECTOR = { h:"#3a2c1c", S:"#e8b98d", g:"#14141c", K:"#1c1c26", W:"#f5f2ea", R:"#b02020", B:"#0d0d12" };
+    var PAL_GALLERIST = { q:"#c9c9c9", S:"#f0c8a0", g:"#14141c", N:"#26262e", W:"#7a1f2b", B:"#0d0d12" };
+    fixMap(COLLECTOR_BODY); fixMap(GALLERIST_BODY); fixMap(COLLECTOR_LEGS_A); fixMap(COLLECTOR_LEGS_B);
+    var PAINT_COLORS = ["#e03c31", "#2b50c8", "#f2b705", "#1f9e6e", "#d63384", "#f2762e"];
+
+    function drawMap(map, pal, x, y, flip) {
+      var h = map.length, w = map[0].length, r, c, ch;
+      for (r = 0; r < h; r++) {
+        for (c = 0; c < w; c++) {
+          ch = map[r].charAt(flip ? (w - 1 - c) : c);
+          if (ch === "." || ch === " ") continue;
+          ctx.fillStyle = pal[ch] || "#f0f";
+          ctx.fillRect(x + c, y + r, 1, 1);
+        }
+      }
+    }
+
+    /* ---------------- Audio (WebAudio bleeps) ---------------- */
+    var AC = null, soundOn = true, bgmTimer = null, bgmStep = 0;
+    function audio() {
+      if (!AC) {
+        var Ctor = window.AudioContext || window.webkitAudioContext;
+        if (Ctor) AC = new Ctor();
+      }
+      if (AC && AC.state === "suspended") AC.resume();
+      return AC;
+    }
+    function tone(freq, dur, type, vol, slideTo, delay) {
+      if (!soundOn) return;
+      var ac = audio(); if (!ac) return;
+      var t = ac.currentTime + (delay || 0);
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || "square";
+      o.frequency.setValueAtTime(freq, t);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t + dur);
+      g.gain.setValueAtTime(vol || 0.05, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+    function sfx(name) {
+      if (!soundOn) return;
+      switch (name) {
+        case "jump":  tone(280, 0.16, "square", 0.045, 720); break;
+        case "tube":  tone(988, 0.07, "square", 0.05); tone(1319, 0.14, "square", 0.05, null, 0.07); break;
+        case "brush": tone(784, 0.07, "square", 0.05); tone(988, 0.07, "square", 0.05, null, 0.07); tone(1568, 0.16, "square", 0.05, null, 0.14); break;
+        case "stomp": tone(320, 0.14, "square", 0.055, 60); break;
+        case "bump":  tone(140, 0.09, "square", 0.06, 90); break;
+        case "pop":   tone(520, 0.08, "square", 0.05, 980); break;
+        case "flag":  tone(659, 0.08, "square", 0.05); tone(880, 0.08, "square", 0.05, null, 0.08); tone(1175, 0.18, "square", 0.05, null, 0.16); break;
+        case "die":   tone(660, 0.5, "triangle", 0.06, 110); break;
+        case "win":
+          [523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { tone(f, 0.16, "square", 0.05, null, i * 0.13); });
+          break;
+        case "over":
+          [392, 370, 349, 311].forEach(function (f, i) { tone(f, 0.22, "triangle", 0.06, null, i * 0.2); });
+          break;
+      }
+    }
+    var BGM_MEL = [659, 0, 784, 0, 880, 0, 784, 0, 659, 0, 587, 0, 523, 587, 659, 0,
+                   659, 0, 784, 0, 880, 0, 1047, 0, 988, 0, 880, 0, 784, 0, 0, 0];
+    var BGM_BASS = [131, 196, 220, 196, 131, 196, 220, 196, 131, 196, 220, 196, 165, 196, 131, 0];
+    function bgmTick() {
+      if (!soundOn) return;
+      var m = BGM_MEL[bgmStep % BGM_MEL.length];
+      if (m) tone(m, 0.13, "square", 0.016);
+      if (bgmStep % 2 === 0) {
+        var b = BGM_BASS[(bgmStep / 2) % BGM_BASS.length];
+        if (b) tone(b, 0.24, "triangle", 0.03);
+      }
+      bgmStep++;
+    }
+    function startBgm() { if (!bgmTimer) bgmTimer = setInterval(bgmTick, 145); }
+    function stopBgm() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+
+    /* ---------------- Input ---------------- */
+    var keys = { left: false, right: false, jump: false };
+    var jumpPressed = false; // edge trigger, consumed by physics
+    function setKey(name, down) {
+      if (name === "jump" && down && !keys.jump) jumpPressed = true;
+      keys[name] = down;
+    }
+    var KEYMAP = {
+      ArrowLeft: "left", KeyA: "left",
+      ArrowRight: "right", KeyD: "right",
+      ArrowUp: "jump", KeyW: "jump", Space: "jump"
+    };
+    document.addEventListener("keydown", function (ev) {
+      var name = KEYMAP[ev.code];
+      if (name) { ev.preventDefault(); setKey(name, true); }
+      if (ev.code === "Enter") {
+        if (state === "win") goToLevel2();
+        else if (state === "title" || state === "over") startGame();
+        else if (state === "paused") togglePause();
+      }
+      if (ev.code === "KeyP" && (state === "playing" || state === "paused")) togglePause();
+    });
+    document.addEventListener("keyup", function (ev) {
+      var name = KEYMAP[ev.code];
+      if (name) { ev.preventDefault(); setKey(name, false); }
+    });
+    function bindTouch(id, name) {
+      var el = document.getElementById(id);
+      function dn(ev) { ev.preventDefault(); el.classList.add("held"); setKey(name, true); }
+      function up(ev) { ev.preventDefault(); el.classList.remove("held"); setKey(name, false); }
+      el.addEventListener("pointerdown", dn);
+      el.addEventListener("pointerup", up);
+      el.addEventListener("pointerleave", up);
+      el.addEventListener("pointercancel", up);
+      el.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+    }
+    bindTouch("t-left", "left");
+    bindTouch("t-right", "right");
+    bindTouch("t-jump", "jump");
+
+    /* ---------------- Level ---------------- */
+    var T = { EMPTY: 0, GROUND: 1, DIRT: 2, BRICK: 3, SUPPLY: 4, SOLID: 5, USED: 6, WOOD: 7 };
+    var grid, tubes, brushes, enemies, particles, popups, bumps, powerups, fallingProps;
+    var cigActive = false, bigActive = false, invuln = 0, drinkCycle = 0, drinkAnim = 0;
+    var goalTileX, checkpoints, totalTubes, totalBrushes;
+
+    function setTile(x, y, t) { if (x >= 0 && x < LW && y >= 0 && y < ROWS) grid[y * LW + x] = t; }
+    function getTile(x, y) {
+      if (x < 0 || x >= LW) return T.SOLID;
+      if (y < 0 || y >= ROWS) return T.EMPTY;
+      return grid[y * LW + x];
+    }
+    function isSolid(x, y) { return getTile(x, y) !== T.EMPTY; }
+
+    function buildLevel() {
+      grid = new Uint8Array(LW * ROWS);
+      tubes = []; brushes = []; enemies = []; particles = []; popups = []; bumps = {};
+      powerups = []; fallingProps = [];
+      cigActive = false; bigActive = false; invuln = 0; drinkCycle = 0; drinkAnim = 0;
+      var ci = 0;
+      function ground(x, w) {
+        for (var i = 0; i < w; i++) { setTile(x + i, 13, T.GROUND); setTile(x + i, 14, T.DIRT); }
+      }
+      function wood(x, y, w) { for (var i = 0; i < w; i++) setTile(x + i, y, T.WOOD); }
+      function tube(tx, ty) { tubes.push({ x: tx * TILE + 3, y: ty * TILE + 2, color: PAINT_COLORS[ci++ % PAINT_COLORS.length], taken: false, phase: Math.random() * 6.28 }); }
+      function brush(tx, ty, color) { brushes.push({ x: tx * TILE + 2, y: ty * TILE + 2, color: color || PAINT_COLORS[ci++ % PAINT_COLORS.length], taken: false, phase: Math.random() * 6.28 }); }
+      function tubeRow(x, ty, n) { for (var i = 0; i < n; i++) tube(x + i, ty); }
+      function blob(tx, type) { var t = type === "eraser" ? "gallerist" : "collector"; enemies.push({ x: tx * TILE + 2, y: 13 * TILE - 18, w: 12, h: 18, vx: t === "gallerist" ? 0.62 : 0.36, dir: -1, type: t, alive: true, squish: 0, frame: 0 }); }
+      function power(tx, ty, type) { powerups.push({ x: tx * TILE + 2, y: ty * TILE + 3, type: type, taken: false, phase: Math.random() * 6.28 }); }
+
+      ground(0, 30); ground(33, 26); ground(62, 30); ground(95, 28); ground(126, 55);
+
+      /* Power-ups: cigarettes (speed) and XXX liquor bottles (big + high jump) */
+      power(22, 11, "cig"); power(56, 11, "cig"); power(113, 9, "cig"); power(154, 10, "cig");
+      power(20, 11, "liquor"); power(76, 7, "liquor"); power(140, 11, "liquor");
+
+      /* Section 1 — home stretch */
+      tubeRow(5, 11, 3);
+      setTile(9, 9, T.BRICK); setTile(10, 9, T.SUPPLY); setTile(11, 9, T.BRICK);
+      wood(14, 10, 3); tube(15, 9);
+      wood(18, 11, 4); brush(19, 10, "#e03c31");
+      blob(24, "blob"); blob(27, "blob");
+
+      /* Section 2 */
+      tubeRow(35, 11, 3);
+      blob(38, "blob");
+      setTile(41, 9, T.BRICK); setTile(42, 9, T.SUPPLY); setTile(43, 9, T.BRICK);
+      wood(45, 10, 3); tube(46, 9);
+      wood(49, 8, 3); brush(50, 7, "#2b50c8");
+      blob(53, "eraser");
+      tubeRow(55, 11, 2);
+
+      /* Section 3 — past checkpoint 1 (tile 64) */
+      blob(66, "blob");
+      wood(70, 11, 3); tube(71, 10);
+      wood(74, 9, 4); tubeRow(75, 8, 2); brush(77, 8, "#f2b705");
+      wood(79, 11, 3); tube(80, 10);
+      blob(84, "blob"); blob(88, "eraser");
+      setTile(86, 9, T.SUPPLY);
+
+      /* Section 4 */
+      setTile(100, 9, T.BRICK); setTile(101, 9, T.SUPPLY); setTile(102, 9, T.BRICK);
+      setTile(103, 9, T.SUPPLY); setTile(104, 9, T.BRICK);
+      tubeRow(100, 7, 5);
+      blob(108, "eraser");
+      wood(110, 10, 4); tubeRow(111, 9, 2);
+      blob(116, "blob"); blob(119, "blob");
+
+      /* Final stretch — checkpoint 2 at tile 129 */
+      blob(135, "blob");
+      setTile(139, 9, T.SUPPLY);
+      blob(143, "eraser");
+      setTile(147, 9, T.SUPPLY);
+      blob(151, "blob");
+      tubeRow(153, 11, 3);
+      /* staircase up to the gallery plateau */
+      var sx, sy, i, j;
+      for (i = 0; i < 5; i++) for (j = 0; j <= i; j++) setTile(159 + i, 12 - j, T.SOLID);
+      for (sx = 164; sx <= 170; sx++) setTile(sx, 8, T.SOLID);
+      brush(167, 7, "#d63384");
+      tubeRow(172, 11, 2);
+
+      goalTileX = 176;
+      checkpoints = [
+        { tileX: 64, x: 64 * TILE, active: false },
+        { tileX: 129, x: 129 * TILE, active: false }
+      ];
+      totalTubes = tubes.length;
+      totalBrushes = brushes.length;
+    }
+
+    /* ---------------- Game state ---------------- */
+    var state = "title"; // title | playing | dying | paused | over | win
+    var player, camX, score, tubeCount, brushCount, lives, timeLeft, timeTick;
+    var respawnX, respawnY, frameCount, dieTimer, winTimer;
+
+    var hudScore = document.getElementById("hud-score");
+    var hudTubes = document.getElementById("hud-tubes");
+    var hudBrushes = document.getElementById("hud-brushes");
+    var hudLives = document.getElementById("hud-lives");
+    var hudTime = document.getElementById("hud-time");
+    var hudPower = document.getElementById("hud-power");
+    var overlay = document.getElementById("overlay");
+    var ovTitle = document.getElementById("ov-title");
+    var ovText = document.getElementById("ov-text");
+    var ovBtn = document.getElementById("ov-btn");
+
+    function pad(n, w) { var s = String(Math.max(0, Math.floor(n))); while (s.length < w) s = "0" + s; return s; }
+    function updateHud() {
+      hudScore.textContent = pad(score, 6);
+      hudTubes.textContent = "×" + pad(tubeCount, 2);
+      hudBrushes.textContent = "×" + pad(brushCount, 2);
+      hudLives.textContent = lives;
+      hudTime.textContent = timeLeft;
+      if (hudPower) hudPower.textContent = (bigActive && cigActive) ? "XXX+SMOKE" : bigActive ? "XXX BIG" : cigActive ? "SMOKE FAST" : "—";
+    }
+    function showOverlay(title, text, btn) {
+      ovTitle.innerHTML = title;
+      ovText.textContent = text;
+      ovBtn.textContent = btn;
+      overlay.classList.remove("hidden");
+    }
+    function hideOverlay() { overlay.classList.add("hidden"); }
+
+    function resetPlayer(atX) {
+      player = {
+        x: atX, y: 11 * TILE, w: 10, h: 15,
+        vx: 0, vy: 0, dir: 1, onGround: false,
+        animTime: 0, dead: false
+      };
+      camX = Math.max(0, Math.min(atX - 60, LW * TILE - VIEW_W));
+    }
+    function startGame() {
+      buildLevel();
+      score = 0; tubeCount = 0; brushCount = 0; lives = 3;
+      timeLeft = 300; timeTick = 0; frameCount = 0;
+      respawnX = 2 * TILE; respawnY = 11 * TILE;
+      checkpoints.forEach(function (c) { c.active = false; });
+      resetPlayer(respawnX);
+      state = "playing";
+      hideOverlay();
+      updateHud();
+      audio(); startBgm();
+    }
+    function die() {
+      if (state !== "playing") return;
+      state = "dying"; dieTimer = 0;
+      player.vy = -6.5; player.dead = true;
+      sfx("die"); stopBgm();
+    }
+    function finishDeath() {
+      lives--;
+      updateHud();
+      if (lives < 0) {
+        state = "over";
+        sfx("over");
+        showOverlay("Game Over", "The LA night swallows the canvas… but every great painter starts another one. Final score: " + score + ".", "Try Again");
+      } else {
+        cigActive = false; bigActive = false; invuln = 0; drinkAnim = 0; drinkCycle = 0;
+        if (fallingProps) fallingProps.length = 0;
+        resetPlayer(respawnX);
+        timeLeft = Math.max(timeLeft, 120);
+        state = "playing";
+        startBgm();
+        updateHud();
+      }
+    }
+    var LEVEL2_URL = "https://demetriustoney.github.io/games/level2.html";
+    function goToLevel2() { window.location.href = LEVEL2_URL; }
+    function winGame() {
+      state = "win"; winTimer = 0;
+      score += timeLeft * 10;
+      sfx("win"); stopBgm();
+      updateHud();
+      showOverlay("Level 1<br />Complete!",
+        "You reached the gallery — LEVEL 1 is complete! Paint tubes: " + tubeCount + "/" + totalTubes +
+        " · Brushes: " + brushCount + "/" + totalBrushes +
+        " · Time bonus included. Final score: " + score +
+        ". Next up: LEVEL 2 — the 3D gallery opening.",
+        "Continue to Level 2 ▸");
+    }
+    function togglePause() {
+      if (state === "playing") {
+        state = "paused"; stopBgm();
+        showOverlay("Paused", "Take a breath. The paint isn't going anywhere.", "Resume");
+      } else if (state === "paused") {
+        state = "playing"; hideOverlay(); startBgm();
+      }
+    }
+
+    document.getElementById("btn-start").addEventListener("click", function () { startGame(); });
+    document.getElementById("btn-pause").addEventListener("click", function () {
+      if (state === "playing" || state === "paused") togglePause();
+    });
+    var btnSound = document.getElementById("btn-sound");
+    btnSound.addEventListener("click", function () {
+      soundOn = !soundOn;
+      btnSound.textContent = soundOn ? "Sound: On" : "Sound: Off";
+      if (soundOn && state === "playing") { audio(); startBgm(); }
+      if (!soundOn) stopBgm();
+    });
+    ovBtn.addEventListener("click", function () {
+      if (state === "paused") togglePause();
+      else if (state === "win") goToLevel2();
+      else startGame();
+    });
+
+    /* ---------------- Particles & popups ---------------- */
+    function splat(x, y, color, n) {
+      for (var i = 0; i < n; i++) {
+        particles.push({
+          x: x, y: y,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: -Math.random() * 2.6 - 0.4,
+          life: 22 + Math.random() * 14,
+          color: color, size: Math.random() < 0.4 ? 2 : 1
+        });
+      }
+    }
+    function popup(x, y, text, color) {
+      popups.push({ x: x, y: y, text: text, color: color || "#fff", life: 45 });
+    }
+    function addScore(n, x, y) {
+      score += n;
+      popup(x, y - 6, String(n), "#ffe45e");
+      updateHud();
+    }
+
+    /* ---------------- Physics helpers ---------------- */
+    function rectsOverlap(a, b) {
+      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+    function moveAndCollide(e, isPlayer) {
+      var i, tx, ty;
+      /* X axis */
+      e.x += e.vx;
+      if (e.vx > 0) {
+        tx = Math.floor((e.x + e.w) / TILE);
+        for (ty = Math.floor(e.y / TILE); ty <= Math.floor((e.y + e.h - 1) / TILE); ty++) {
+          if (isSolid(tx, ty)) { e.x = tx * TILE - e.w - 0.01; e.vx = 0; e.hitWall = true; break; }
+        }
+      } else if (e.vx < 0) {
+        tx = Math.floor(e.x / TILE);
+        for (ty = Math.floor(e.y / TILE); ty <= Math.floor((e.y + e.h - 1) / TILE); ty++) {
+          if (isSolid(tx, ty)) { e.x = (tx + 1) * TILE + 0.01; e.vx = 0; e.hitWall = true; break; }
+        }
+      }
+      /* Y axis */
+      e.y += e.vy;
+      e.onGround = false;
+      if (e.vy > 0) {
+        ty = Math.floor((e.y + e.h) / TILE);
+        for (tx = Math.floor(e.x / TILE); tx <= Math.floor((e.x + e.w - 1) / TILE); tx++) {
+          if (isSolid(tx, ty)) { e.y = ty * TILE - e.h - 0.01; e.vy = 0; e.onGround = true; break; }
+        }
+      } else if (e.vy < 0) {
+        ty = Math.floor(e.y / TILE);
+        for (tx = Math.floor(e.x / TILE); tx <= Math.floor((e.x + e.w - 1) / TILE); tx++) {
+          if (isSolid(tx, ty)) {
+            e.y = (ty + 1) * TILE + 0.01; e.vy = 0;
+            if (isPlayer) bumpTile(tx, ty);
+            break;
+          }
+        }
+      }
+    }
+    function bumpTile(tx, ty) {
+      var t = getTile(tx, ty);
+      if (t === T.SUPPLY) {
+        setTile(tx, ty, T.USED);
+        tubeCount++;
+        addScore(100, tx * TILE + 8, ty * TILE);
+        splat(tx * TILE + 8, ty * TILE - 2, PAINT_COLORS[Math.floor(Math.random() * PAINT_COLORS.length)], 10);
+        sfx("pop");
+        updateHud();
+      } else if (t === T.BRICK || t === T.SOLID || t === T.WOOD || t === T.USED) {
+        bumps[tx + "," + ty] = 6;
+        sfx("bump");
+      }
+    }
+
+    /* ---------------- Update ---------------- */
+    function updatePlayer() {
+      var p = player;
+      var spd = cigActive ? 2.9 : MOVE;
+      var jv = bigActive ? 11.2 : JUMP_V;
+      if (keys.left) { p.vx = -spd; p.dir = -1; }
+      else if (keys.right) { p.vx = spd; p.dir = 1; }
+      else p.vx = 0;
+
+      if (jumpPressed && p.onGround) {
+        p.vy = -jv;
+        sfx("jump");
+      }
+      jumpPressed = false;
+      if (!keys.jump && p.vy < -3) p.vy = -3; // variable jump height
+      p.vy = Math.min(p.vy + GRAV, MAX_FALL);
+      p.hitWall = false;
+      moveAndCollide(p, true);
+
+      if (p.onGround && p.vx !== 0) p.animTime += Math.abs(p.vx) * 0.09;
+      if (p.y > VIEW_H + 40) die();
+    }
+    function updateEnemies() {
+      enemies.forEach(function (e) {
+        if (!e.alive) {
+          if (e.squish > 0) e.squish--;
+          return;
+        }
+        e.frame++;
+        e.vy = Math.min((e.vy || 0) + GRAV, MAX_FALL);
+        e.vx = e.dir * (e.type === "gallerist" ? 0.62 : 0.36);
+        e.hitWall = false;
+        moveAndCollide(e, false);
+        if (e.hitWall) e.dir *= -1;
+        if (e.onGround) {
+          var aheadX = e.dir > 0 ? Math.floor((e.x + e.w + 2) / TILE) : Math.floor((e.x - 2) / TILE);
+          var belowY = Math.floor((e.y + e.h + 4) / TILE);
+          if (!isSolid(aheadX, belowY)) e.dir *= -1;
+        }
+        if (e.y > VIEW_H + 60) e.alive = false;
+      });
+    }
+    function losePowerup(fromX) {
+      /* A hit ends a power-up instead of costing a life. The lost item
+         flops out and tumbles off the bottom of the screen. */
+      var type = null;
+      if (bigActive) { bigActive = false; type = "liquor"; drinkAnim = 0; drinkCycle = 0; }
+      else if (cigActive) { cigActive = false; type = "cig"; }
+      if (!type) return false;
+      fallingProps.push({ x: player.x + player.w / 2, y: player.y + 4, vx: (player.x < fromX ? -0.9 : 0.9), vy: -2.2, rot: 0, type: type });
+      invuln = 110;
+      player.vy = -4.2;
+      player.x += (player.x < fromX ? -6 : 6);
+      popup(player.x + 5, player.y - 4, "LOST IT!", "#ffb27a");
+      sfx("bump");
+      updateHud();
+      return true;
+    }
+    function checkInteractions() {
+      var p = player;
+      var i, it, box;
+      for (i = 0; i < powerups.length; i++) {
+        it = powerups[i];
+        if (it.taken) continue;
+        box = { x: it.x, y: it.y, w: 12, h: 12 };
+        if (rectsOverlap(p, box)) {
+          it.taken = true;
+          if (it.type === "cig") { cigActive = true; popup(it.x + 6, it.y, "FAST!", "#ffe45e"); }
+          else { bigActive = true; drinkCycle = 0; drinkAnim = 40; popup(it.x + 6, it.y, "XXX! BIG!", "#ffe45e"); }
+          splat(it.x + 6, it.y + 6, "#ffffff", 8);
+          addScore(200, it.x + 6, it.y);
+          sfx("pop"); updateHud();
+        }
+      }
+      for (i = 0; i < tubes.length; i++) {
+        it = tubes[i];
+        if (it.taken) continue;
+        box = { x: it.x, y: it.y, w: 10, h: 12 };
+        if (rectsOverlap(p, box)) {
+          it.taken = true; tubeCount++;
+          splat(it.x + 5, it.y + 6, it.color, 8);
+          addScore(100, it.x + 5, it.y);
+          sfx("tube"); updateHud();
+        }
+      }
+      for (i = 0; i < brushes.length; i++) {
+        it = brushes[i];
+        if (it.taken) continue;
+        box = { x: it.x, y: it.y, w: 12, h: 12 };
+        if (rectsOverlap(p, box)) {
+          it.taken = true; brushCount++;
+          splat(it.x + 6, it.y + 6, it.color, 12);
+          addScore(300, it.x + 6, it.y);
+          sfx("brush"); updateHud();
+        }
+      }
+      for (i = 0; i < enemies.length; i++) {
+        var e = enemies[i];
+        if (!e.alive) continue;
+        if (rectsOverlap(p, e)) {
+          var stomp = p.vy > 0.5 && (p.y + p.h) - e.y < 11;
+          if (stomp) {
+            e.alive = false; e.squish = 18;
+            p.vy = keys.jump ? -7.4 : -5.2;
+            splat(e.x + 6, e.y + 4, "#2b2b33", 10);
+            addScore(200, e.x + 6, e.y);
+            sfx("stomp");
+          } else if (invuln > 0) {
+            /* pass through while flashing after losing a power-up */
+          } else if (losePowerup(e.x + e.w / 2)) {
+            return;
+          } else {
+            die();
+            return;
+          }
+        }
+      }
+      for (i = 0; i < checkpoints.length; i++) {
+        var c = checkpoints[i];
+        if (!c.active && p.x + p.w > c.x) {
+          c.active = true;
+          respawnX = c.x - 8;
+          splat(c.x + 8, 10 * TILE, "#f2762e", 12);
+          popup(c.x + 8, 9 * TILE, "CHECKPOINT", "#ffb27a");
+          sfx("flag");
+        }
+      }
+      if (p.x + p.w >= goalTileX * TILE + 4) winGame();
+    }
+    function updateFx() {
+      var i;
+      if (fallingProps) for (i = fallingProps.length - 1; i >= 0; i--) {
+        var fp = fallingProps[i];
+        fp.x += fp.vx; fp.y += fp.vy; fp.vy += 0.22; fp.rot++;
+        if (fp.y > VIEW_H + 30) fallingProps.splice(i, 1);
+      }
+      for (i = particles.length - 1; i >= 0; i--) {
+        var pt = particles[i];
+        pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.12; pt.life--;
+        if (pt.life <= 0) particles.splice(i, 1);
+      }
+      for (i = popups.length - 1; i >= 0; i--) {
+        popups[i].y -= 0.5; popups[i].life--;
+        if (popups[i].life <= 0) popups.splice(i, 1);
+      }
+      for (var k in bumps) { if (bumps[k] > 0) bumps[k]--; }
+    }
+    function step() {
+      frameCount++;
+      if (state === "playing") {
+        if (invuln > 0) invuln--;
+        if (bigActive) {
+          drinkCycle++;
+          if (drinkAnim > 0) drinkAnim--;
+          else if (drinkCycle >= 360) { drinkCycle = 0; drinkAnim = 48; sfx("pop"); }
+        }
+        updatePlayer();
+        if (state === "playing") {
+          updateEnemies();
+          checkInteractions();
+        }
+        timeTick++;
+        if (timeTick >= 60) {
+          timeTick = 0; timeLeft--;
+          updateHud();
+          if (timeLeft <= 0) { timeLeft = 0; die(); }
+        }
+        var target = player.x + player.w / 2 - VIEW_W / 2;
+        camX += (target - camX) * 0.18;
+        camX = Math.max(0, Math.min(camX, LW * TILE - VIEW_W));
+      } else if (state === "dying") {
+        dieTimer++;
+        if (dieTimer > 14) {
+          player.y += player.vy;
+          player.vy = Math.min(player.vy + GRAV, MAX_FALL);
+        }
+        if (dieTimer > 95) finishDeath();
+      } else if (state === "win") {
+        winTimer++;
+        if (winTimer % 9 === 0) {
+          splat(player.x + Math.random() * 60 - 20, player.y - Math.random() * 40,
+                PAINT_COLORS[Math.floor(Math.random() * PAINT_COLORS.length)], 8);
+        }
+      }
+      updateFx();
+    }
+
+    /* ---------------- Rendering ---------------- */
+    function hash2(x, y) { var n = (x * 374761393 + y * 668265263) ^ 0x5bf03635; n = (n ^ (n >> 13)) % 100; if (n < 0) n = -n; return n / 100; }
+
+    function drawBackground() {
+      /* Los Angeles golden-hour sky */
+      var g = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+      g.addColorStop(0, "#3d6fc4");
+      g.addColorStop(0.55, "#7db3e8");
+      g.addColorStop(0.8, "#f7c873");
+      g.addColorStop(1, "#f9a95c");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      /* sun low over LA */
+      ctx.fillStyle = "#ffd94a";
+      ctx.fillRect(216, 26, 24, 24);
+      ctx.fillStyle = "#ffe98a";
+      ctx.fillRect(221, 31, 14, 14);
+      var i, hx;
+      /* Hollywood hills + sign (far parallax) */
+      var hoff = -(camX * 0.12) % 256;
+      ctx.fillStyle = "#6b7f4e";
+      for (i = -1; i < 3; i++) {
+        hx = i * 256 + hoff;
+        ctx.fillRect(hx, 150, 256, 58);
+        ctx.fillRect(hx + 30, 138, 150, 12);
+        ctx.fillRect(hx + 70, 128, 80, 10);
+      }
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "7px 'Press Start 2P', monospace"; ctx.textAlign = "left";
+      for (i = -1; i < 3; i++) { hx = i * 256 + hoff; ctx.fillText("HOLLYWOOD", hx + 88, 140); }
+      /* Downtown LA skyline (mid parallax) */
+      var soff = -(camX * 0.3) % 192;
+      var towers = [[0,62,22],[26,44,16],[46,78,26],[76,52,18],[98,88,24],[126,58,20],[150,70,22],[176,48,16]];
+      for (var rep = -1; rep < 3; rep++) {
+        for (i = 0; i < towers.length; i++) {
+          hx = rep * 192 + soff + towers[i][0];
+          var th = towers[i][1], tw = towers[i][2], ty = 208 - th;
+          ctx.fillStyle = "#2e3a5c"; ctx.fillRect(hx, ty, tw, th);
+          ctx.fillStyle = "#ffd97a";
+          for (var wy = ty + 5; wy < 204; wy += 7) for (var wx = hx + 3; wx < hx + tw - 3; wx += 5) if (hash2(wx, wy) > 0.45) ctx.fillRect(wx, wy, 2, 3);
+        }
+      }
+      /* Palm trees (near parallax) */
+      var poff = -(camX * 0.55) % 96;
+      for (i = -1; i < 5; i++) {
+        hx = i * 96 + poff + 20;
+        ctx.fillStyle = "#7a5a34";
+        ctx.fillRect(hx, 168, 4, 40); ctx.fillRect(hx + 2, 156, 3, 12); ctx.fillRect(hx + 4, 146, 3, 10);
+        ctx.fillStyle = "#2f8f3a";
+        var px = hx + 5, py = 146;
+        ctx.fillRect(px - 14, py - 3, 12, 3); ctx.fillRect(px - 18, py + 1, 8, 2);
+        ctx.fillRect(px + 3, py - 3, 12, 3); ctx.fillRect(px + 11, py + 1, 8, 2);
+        ctx.fillRect(px - 4, py - 8, 10, 3); ctx.fillRect(px - 1, py - 11, 4, 3);
+      }
+      /* clouds */
+      var coff = -(camX * 0.18) % 170;
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      var clouds = [[10, 26], [90, 46], [150, 18], [40, 66], [185, 52]];
+      for (i = 0; i < clouds.length; i++) {
+        hx = clouds[i][0] + coff + (i % 2) * 170;
+        if (hx > VIEW_W) hx -= 340; if (hx < -60) hx += 340;
+        var cy = clouds[i][1];
+        ctx.fillRect(hx, cy, 34, 7); ctx.fillRect(hx + 6, cy - 4, 20, 4); ctx.fillRect(hx + 10, cy + 7, 16, 3);
+      }
+    }
+
+    /* Each bump block is a tiny 8-bit painting of Demetrius's, in a gilt
+       frame. Which painting is chosen by the block's position. */
+    function drawPaintingBlock(x, y, tx, ty) {
+      var idx = Math.abs(tx * 7 + ty * 3) % 5;
+      var pulse = Math.sin(frameCount * 0.09 + tx) > 0;
+      ctx.fillStyle = pulse ? "#e8c33a" : "#c9a227"; ctx.fillRect(x, y, 16, 16);
+      ctx.fillStyle = "#8a6d1f"; ctx.fillRect(x, y + 14, 16, 2); ctx.fillRect(x + 14, y, 2, 16);
+      ctx.fillStyle = "#fff3d6"; ctx.fillRect(x + 1, y + 1, 2, 2);
+      /* canvas area 3..12 */
+      if (idx === 0) { /* Pool drawing — B&W pool, figures around the table */
+        ctx.fillStyle = "#e9e6da"; ctx.fillRect(x + 3, y + 3, 10, 10);
+        ctx.fillStyle = "#14161c"; ctx.fillRect(x + 4, y + 6, 8, 5);
+        ctx.fillStyle = "#f5f3ea"; ctx.fillRect(x + 5, y + 7, 6, 3);
+        ctx.fillStyle = "#14161c"; ctx.fillRect(x + 4, y + 3, 2, 3); ctx.fillRect(x + 10, y + 3, 2, 3); ctx.fillRect(x + 7, y + 11, 2, 2);
+      } else if (idx === 1) { /* Naheim portrait */
+        ctx.fillStyle = "#4a3b2c"; ctx.fillRect(x + 3, y + 3, 10, 10);
+        ctx.fillStyle = "#17110d"; ctx.fillRect(x + 5, y + 3, 6, 3);
+        ctx.fillStyle = "#b08256"; ctx.fillRect(x + 5, y + 5, 6, 6);
+        ctx.fillStyle = "#17110d"; ctx.fillRect(x + 6, y + 7, 1, 2); ctx.fillRect(x + 9, y + 7, 1, 2);
+        ctx.fillStyle = "#7fb2dd"; ctx.fillRect(x + 4, y + 11, 8, 2);
+      } else if (idx === 2) { /* Alice Coltrane portrait */
+        ctx.fillStyle = "#1d2440"; ctx.fillRect(x + 3, y + 3, 10, 10);
+        ctx.fillStyle = "#17110d"; ctx.fillRect(x + 5, y + 3, 6, 4);
+        ctx.fillStyle = "#96683d"; ctx.fillRect(x + 6, y + 5, 4, 5);
+        ctx.fillStyle = "#e8c33a"; ctx.fillRect(x + 10, y + 6, 2, 6); ctx.fillRect(x + 3, y + 10, 3, 2);
+      } else if (idx === 3) { /* Ballerina clown */
+        ctx.fillStyle = "#2b2b3d"; ctx.fillRect(x + 3, y + 3, 10, 10);
+        ctx.fillStyle = "#f5f2ea"; ctx.fillRect(x + 6, y + 3, 4, 5);
+        ctx.fillStyle = "#e03c31"; ctx.fillRect(x + 7, y + 6, 2, 2);
+        ctx.fillStyle = "#f2a7c3"; ctx.fillRect(x + 4, y + 9, 8, 3);
+        ctx.fillStyle = "#f5f2ea"; ctx.fillRect(x + 5, y + 9, 6, 1);
+      } else { /* The Rasputins — a row of bearded faces */
+        ctx.fillStyle = "#3d2f23"; ctx.fillRect(x + 3, y + 3, 10, 10);
+        ctx.fillStyle = "#c9a37e"; ctx.fillRect(x + 4, y + 4, 3, 4); ctx.fillRect(x + 9, y + 4, 3, 4);
+        ctx.fillStyle = "#241a12"; ctx.fillRect(x + 4, y + 7, 3, 4); ctx.fillRect(x + 9, y + 7, 3, 4);
+        ctx.fillStyle = "#17110d"; ctx.fillRect(x + 4, y + 3, 3, 1); ctx.fillRect(x + 9, y + 3, 3, 1);
+      }
+    }
+    function drawTile(tx, ty, t) {
+      var x = tx * TILE - camX, y = ty * TILE;
+      var bumpOff = bumps[tx + "," + ty] > 0 ? -Math.sin((6 - bumps[tx + "," + ty]) / 6 * Math.PI) * 3 : 0;
+      y += bumpOff;
+      var h = hash2(tx, ty);
+      if (t === T.GROUND) {
+        /* LA sidewalk: pale concrete top with curb */
+        ctx.fillStyle = "#cfc8b8"; ctx.fillRect(x, y, 16, 16);
+        ctx.fillStyle = "#e8e2d2"; ctx.fillRect(x, y, 16, 6);
+        ctx.fillStyle = "#9a937f"; ctx.fillRect(x, y + 6, 16, 2); ctx.fillRect(x, y, 1, 16);
+        ctx.fillStyle = "#6f6a5c"; ctx.fillRect(x, y + 11, 16, 5);
+        if (h > 0.5) { ctx.fillStyle = PAINT_COLORS[Math.floor(h * 6) % 6]; ctx.fillRect(x + 3 + Math.floor(h * 8), y + 2, 3, 2); }
+      } else if (t === T.DIRT) {
+        /* Asphalt street below the sidewalk */
+        ctx.fillStyle = "#3c3f46"; ctx.fillRect(x, y, 16, 16);
+        ctx.fillStyle = "#f2c230"; if ((tx % 4) < 2) ctx.fillRect(x, y + 7, 16, 2);
+        ctx.fillStyle = "#2c2f34"; ctx.fillRect(x + 2 + Math.floor(h * 9), y + 12, 4, 2);
+      } else if (t === T.BRICK) {
+        ctx.fillStyle = "#c1553b"; ctx.fillRect(x, y, 16, 16);
+        ctx.fillStyle = "#8f3520";
+        ctx.fillRect(x, y + 5, 16, 2); ctx.fillRect(x, y + 11, 16, 2);
+        ctx.fillRect(x + 7, y, 2, 5); ctx.fillRect(x + 3, y + 7, 2, 4); ctx.fillRect(x + 11, y + 7, 2, 4); ctx.fillRect(x + 7, y + 13, 2, 3);
+        ctx.fillStyle = "#d97a5c"; ctx.fillRect(x, y, 16, 1);
+      } else if (t === T.SUPPLY) {
+        drawPaintingBlock(x, y, tx, ty);
+      } else if (t === T.USED) {
+        /* spent painting block: empty gilt frame */
+        ctx.fillStyle = "#8a6d1f"; ctx.fillRect(x, y, 16, 16);
+        ctx.fillStyle = "#5e4a14"; ctx.fillRect(x + 2, y + 2, 12, 12);
+        ctx.fillStyle = "#3a3a3a"; ctx.fillRect(x + 3, y + 3, 10, 10);
+      } else if (t === T.SOLID) {
+        /* Gallery marble steps / plinth */
+        ctx.fillStyle = "#e8e3d5"; ctx.fillRect(x, y, 16, 16);
+        ctx.fillStyle = "#fbf8ee"; ctx.fillRect(x, y, 16, 3); ctx.fillRect(x, y, 3, 16);
+        ctx.fillStyle = "#c9a227"; ctx.fillRect(x, y + 13, 16, 2);
+        ctx.fillStyle = "#b9b09a"; ctx.fillRect(x + 13, y, 3, 16);
+      } else if (t === T.WOOD) {
+        ctx.fillStyle = "#b07a3f"; ctx.fillRect(x, y, 16, 10);
+        ctx.fillStyle = "#8a5a2b"; ctx.fillRect(x, y + 7, 16, 3); ctx.fillRect(x, y, 16, 1);
+        ctx.fillStyle = "#c99052"; ctx.fillRect(x, y + 2, 16, 2);
+        ctx.fillStyle = "#5e3d21"; ctx.fillRect(x + 2, y + 4, 2, 2); ctx.fillRect(x + 12, y + 4, 2, 2);
+      }
+    }
+
+    function drawTiles() {
+      var x0 = Math.max(0, Math.floor(camX / TILE)), x1 = Math.min(LW - 1, x0 + 17);
+      for (var ty = 0; ty < ROWS; ty++)
+        for (var tx = x0; tx <= x1; tx++) {
+          var t = getTile(tx, ty);
+          if (t !== T.EMPTY) drawTile(tx, ty, t);
+        }
+    }
+
+    function drawGoal() {
+      /* End-of-level GALLERY — like Mario's castle: a little white-cube
+         gallery building with columns, a flag, and paintings in the windows. */
+      var gx = goalTileX * TILE - camX - 26, gy = 13 * TILE;
+      if (gx < -90 || gx > VIEW_W + 10) return;
+      var wave = Math.sin(frameCount * 0.12) > 0 ? 0 : 1;
+      /* flag pole on the roof */
+      ctx.fillStyle = "#5e3d21"; ctx.fillRect(gx + 38, gy - 96, 2, 22);
+      ctx.fillStyle = "#f2762e"; ctx.fillRect(gx + 40, gy - 96, 11 - wave, 7);
+      ctx.fillStyle = "#ffb27a"; ctx.fillRect(gx + 40, gy - 96, 11 - wave, 2);
+      /* roof + body */
+      ctx.fillStyle = "#d8d2c2"; ctx.fillRect(gx + 4, gy - 76, 72, 6);
+      ctx.fillStyle = "#fbf8ee"; ctx.fillRect(gx + 8, gy - 70, 64, 62);
+      ctx.fillStyle = "#e3ddcd"; ctx.fillRect(gx + 8, gy - 70, 64, 3);
+      /* GALLERY sign */
+      ctx.fillStyle = "#1c1c26"; ctx.fillRect(gx + 18, gy - 66, 44, 9);
+      ctx.fillStyle = "#ffd94a"; ctx.font = "6px 'Press Start 2P', monospace"; ctx.textAlign = "center";
+      ctx.fillText("GALLERY", gx + 40, gy - 59); ctx.textAlign = "left";
+      /* windows with tiny paintings */
+      ctx.fillStyle = "#c9a227"; ctx.fillRect(gx + 12, gy - 52, 14, 18); ctx.fillRect(gx + 54, gy - 52, 14, 18);
+      ctx.fillStyle = "#27406e"; ctx.fillRect(gx + 14, gy - 50, 10, 14);
+      ctx.fillStyle = "#b08256"; ctx.fillRect(gx + 17, gy - 47, 4, 6);
+      ctx.fillStyle = "#7fb2dd"; ctx.fillRect(gx + 56, gy - 50, 10, 14);
+      ctx.fillStyle = "#14161c"; ctx.fillRect(gx + 58, gy - 45, 6, 4); ctx.fillStyle = "#f5f3ea"; ctx.fillRect(gx + 59, gy - 44, 4, 2);
+      /* columns + door */
+      ctx.fillStyle = "#e8e3d5"; ctx.fillRect(gx + 30, gy - 52, 4, 44); ctx.fillRect(gx + 46, gy - 52, 4, 44);
+      ctx.fillStyle = "#3a2c1c"; ctx.fillRect(gx + 36, gy - 34, 8, 26);
+      ctx.fillStyle = "#ffd94a"; ctx.fillRect(gx + 42, gy - 22, 1, 2);
+      /* steps */
+      ctx.fillStyle = "#cfc8b8"; ctx.fillRect(gx + 2, gy - 8, 76, 3); ctx.fillRect(gx - 2, gy - 5, 84, 5);
+      /* red carpet */
+      ctx.fillStyle = "#b02020"; ctx.fillRect(gx + 34, gy - 8, 12, 8);
+    }
+
+    function drawCheckpoints() {
+      checkpoints.forEach(function (c) {
+        var x = c.x - camX;
+        if (x < -20 || x > VIEW_W + 10) return;
+        var gy = 13 * TILE;
+        ctx.fillStyle = "#8b8f9a"; ctx.fillRect(x + 7, gy - 34, 2, 34);
+        ctx.fillStyle = c.active ? "#f2762e" : "#c9ccd4";
+        var wave = Math.sin(frameCount * 0.15 + c.tileX) > 0 ? 0 : 1;
+        ctx.fillRect(x + 9, gy - 34, 10 - wave, 6);
+        ctx.fillStyle = "#5e3d21"; ctx.fillRect(x + 3, gy - 3, 10, 3);
+      });
+    }
+
+    function drawItems() {
+      var i, it, bob;
+      for (i = 0; i < tubes.length; i++) {
+        it = tubes[i];
+        if (it.taken) continue;
+        bob = Math.round(Math.sin(frameCount * 0.08 + it.phase) * 1.5);
+        var pal = { "#": PAL_TUBE["#"], w: PAL_TUBE.w, k: PAL_TUBE.k, B: it.color };
+        drawMap(TUBE_MAP, pal, Math.round(it.x - camX), it.y + bob, false);
+        if ((frameCount + i * 13) % 70 < 4) {
+          ctx.fillStyle = "#ffffff";
+          var sx = it.x - camX + 8, sy = it.y + bob - 2;
+          ctx.fillRect(sx, sy, 1, 5); ctx.fillRect(sx - 2, sy + 2, 5, 1);
+        }
+      }
+      for (i = 0; i < brushes.length; i++) {
+        it = brushes[i];
+        if (it.taken) continue;
+        bob = Math.round(Math.sin(frameCount * 0.08 + it.phase) * 1.5);
+        var pal2 = { F: PAL_BRUSH.F, H: PAL_BRUSH.H, P: it.color };
+        drawMap(BRUSH_MAP, pal2, Math.round(it.x - camX), it.y + bob, false);
+        if ((frameCount + i * 21) % 80 < 4) {
+          ctx.fillStyle = "#ffffff";
+          var sx2 = it.x - camX + 10, sy2 = it.y + bob - 2;
+          ctx.fillRect(sx2, sy2, 1, 5); ctx.fillRect(sx2 - 2, sy2 + 2, 5, 1);
+        }
+      }
+      for (i = 0; i < powerups.length; i++) {
+        it = powerups[i];
+        if (it.taken) continue;
+        bob = Math.round(Math.sin(frameCount * 0.08 + it.phase) * 1.5);
+        var ix = Math.round(it.x - camX), iy = it.y + bob;
+        if (it.type === "cig") {
+          drawMap(CIG_MAP, PAL_CIG, ix + 2, iy + 5, false);
+          ctx.fillStyle = "#d8d8d8";
+          var sm = (frameCount + i * 17) % 40;
+          ctx.fillRect(ix + 3, iy + 2 - Math.floor(sm / 10), 1, 1);
+        } else {
+          drawMap(BOTTLE_MAP, PAL_BOTTLE, ix + 1, iy, false);
+          if ((frameCount + i * 19) % 80 < 4) { ctx.fillStyle = "#ffffff"; ctx.fillRect(ix + 8, iy - 2, 1, 5); ctx.fillRect(ix + 6, iy, 5, 1); }
+        }
+      }
+    }
+
+    function drawEnemies() {
+      enemies.forEach(function (e) {
+        var x = Math.round(e.x - camX) - 2, y = Math.round(e.y);
+        if (x < -24 || x > VIEW_W + 10) return;
+        if (!e.alive) {
+          if (e.squish > 0) {
+            ctx.fillStyle = "#1c1c26";
+            ctx.fillRect(x + 1, y + 15, 14, 3);
+            ctx.fillStyle = "#7a1f2b"; ctx.fillRect(x + 12, y + 13, 3, 3);
+          }
+          return;
+        }
+        var flip = e.dir > 0;
+        var legs = e.frame % 24 < 12 ? COLLECTOR_LEGS_A : COLLECTOR_LEGS_B;
+        if (e.type === "gallerist") {
+          drawMap(GALLERIST_BODY, PAL_GALLERIST, x, y, flip);
+          drawMap(legs, PAL_GALLERIST, x, y + 14, flip);
+        } else {
+          drawMap(COLLECTOR_BODY, PAL_COLLECTOR, x, y, flip);
+          drawMap(legs, PAL_COLLECTOR, x, y + 14, flip);
+        }
+      });
+    }
+
+    function drawPlayer() {
+      var p = player;
+      if (invuln > 0 && state === "playing" && Math.floor(frameCount / 3) % 2 === 0) return; /* flash */
+      var legs;
+      if (state === "dying") legs = LEGS_JUMP;
+      else if (!p.onGround) legs = LEGS_JUMP;
+      else if (p.vx !== 0) legs = (Math.floor(p.animTime) % 2 === 0) ? LEGS_RUN1 : LEGS_RUN2;
+      else legs = LEGS_IDLE;
+      var flip = p.dir < 0;
+      var scale = bigActive ? 1.38 : 1;
+      var footX = p.x - camX + p.w / 2, footY = p.y + p.h;
+      ctx.save();
+      ctx.translate(Math.round(footX), Math.round(footY));
+      ctx.scale(scale, scale);
+      /* sprite is 16 wide x 22 tall, feet at bottom centre */
+      drawMap(BODY_IDLE, PAL_PLAYER, -8, -22, flip);
+      drawMap(legs, PAL_PLAYER, -8, -6, flip);
+      /* cigarette in the mouth while the speed power-up is active */
+      if (cigActive && state !== "dying") {
+        var mx = flip ? -13 : 5, my = -16;
+        drawMap(CIG_MAP, PAL_CIG, mx, my, flip);
+        if (frameCount % 24 < 8) { ctx.fillStyle = "#e8e8e8"; ctx.fillRect(flip ? -14 : 12, my - 2 - (frameCount % 8 > 3 ? 1 : 0), 1, 1); }
+      }
+      /* XXX bottle raised to the mouth during the drink animation */
+      if (bigActive && drinkAnim > 0 && state !== "dying") {
+        var bx = flip ? -11 : 3, by = -20;
+        drawMap(BOTTLE_MAP, PAL_BOTTLE, bx, by, flip);
+      } else if (bigActive && state !== "dying") {
+        /* bottle held down at his side the rest of the time */
+        var hx2 = flip ? -13 : 9, hy2 = -11;
+        drawMap(BOTTLE_MAP, PAL_BOTTLE, hx2, hy2, flip);
+      }
+      ctx.restore();
+    }
+
+    function drawFx() {
+      var i;
+      if (fallingProps) for (i = 0; i < fallingProps.length; i++) {
+        var fp2 = fallingProps[i];
+        var fx = Math.round(fp2.x - camX), fy = Math.round(fp2.y);
+        var tumble = Math.floor(fp2.rot / 5) % 2 === 0;
+        if (fp2.type === "cig") drawMap(CIG_MAP, PAL_CIG, fx, fy, tumble);
+        else drawMap(BOTTLE_MAP, PAL_BOTTLE, fx, fy, tumble);
+      }
+      for (i = 0; i < particles.length; i++) {
+        var pt = particles[i];
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(Math.round(pt.x - camX), Math.round(pt.y), pt.size, pt.size);
+      }
+      ctx.font = "8px 'Press Start 2P', monospace";
+      ctx.textAlign = "center";
+      for (i = 0; i < popups.length; i++) {
+        var pp = popups[i];
+        ctx.fillStyle = "#141428";
+        ctx.fillText(pp.text, Math.round(pp.x - camX) + 1, Math.round(pp.y) + 1);
+        ctx.fillStyle = pp.color;
+        ctx.fillText(pp.text, Math.round(pp.x - camX), Math.round(pp.y));
+      }
+      ctx.textAlign = "left";
+    }
+
+    function render() {
+      drawBackground();
+      drawCheckpoints();
+      drawGoal();
+      drawTiles();
+      drawItems();
+      drawEnemies();
+      if (!(state === "dying" && dieTimer > 100)) drawPlayer();
+      drawFx();
+      if (state === "title") {
+        ctx.fillStyle = "rgba(10,10,34,0.25)";
+        ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      }
+    }
+
+    /* ---------------- Main loop (fixed timestep) ---------------- */
+    var last = 0, acc = 0, STEP_MS = 1000 / 60;
+    function loop(ts) {
+      requestAnimationFrame(loop);
+      if (!last) last = ts;
+      var dt = ts - last; last = ts;
+      if (dt > 250) dt = 250;
+      acc += dt;
+      while (acc >= STEP_MS) {
+        if (state !== "paused") step();
+        acc -= STEP_MS;
+      }
+      render();
+    }
+
+    /* ---------------- Boot ---------------- */
+    buildLevel();
+    score = 0; tubeCount = 0; brushCount = 0; lives = 3; timeLeft = 300; timeTick = 0; frameCount = 0;
+    respawnX = 2 * TILE;
+    resetPlayer(respawnX);
+    player.x = 3 * TILE;
+    camX = 0;
+    updateHud();
+    requestAnimationFrame(loop);
+    </script>
+  </body>
+</html>
