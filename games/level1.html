@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>8-Bit Paint Platformer</title>
@@ -31,23 +31,32 @@
         }
       }
       * { box-sizing: border-box; }
-      html, body { margin: 0; padding: 0; }
+      html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; }
       body {
-        background: var(--page);
+        background: var(--cabinet);
         color: var(--page-ink);
         font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
-        min-height: 100vh;
+        height: 100dvh;
+        min-height: 100dvh;
         display: flex;
         justify-content: center;
-        padding: 14px 10px 28px;
+        padding: 0;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
       }
-      .wrap { width: 100%; max-width: 760px; }
+      .wrap { width: 100%; max-width: none; height: 100dvh; display: flex; flex-direction: column; }
       .cabinet {
         background: var(--cabinet);
-        border: 4px solid var(--cabinet-edge);
-        border-radius: 14px;
-        padding: 12px 12px 14px;
-        box-shadow: 0 10px 0 rgba(0,0,0,.18), 0 22px 44px rgba(0,0,0,.28);
+        border: none;
+        border-radius: 0;
+        padding: 8px 8px 10px;
+        box-shadow: none;
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
       }
       /* ---------- HUD ---------- */
       .hud {
@@ -71,10 +80,16 @@
         overflow: hidden;
         background: #5c94fc;
         line-height: 0;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        touch-action: none;
       }
       canvas {
         width: 100%;
-        height: auto;
+        height: 100%;
+        flex: 1 1 auto;
+        min-height: 0;
         display: block;
         image-rendering: pixelated;
         image-rendering: crisp-edges;
@@ -181,6 +196,7 @@
       @media (pointer: coarse) { .touch { display: flex; } }
       @media (max-width: 560px) { .touch { display: flex; } }
       /* ---------- How to play ---------- */
+      .howto, .legend { display: none !important; }
       .howto {
         margin: 16px 4px 0;
         font-size: 15px;
@@ -222,8 +238,8 @@
           <div class="scanlines"></div>
           <div class="vignette"></div>
           <div id="overlay">
-            <h2 id="ov-title">Paint<br />Platformer</h2>
-            <p id="ov-text">Run, jump and stomp your way across Los Angeles. Grab paint tubes and brushes, dodge the snobby collectors, and reach the gallery at the end!</p>
+            <h2 id="ov-title">Level 1</h2>
+            <p id="ov-text">Level 1 — get to the gallery<br /><br />Level 2 — survive your reception</p>
             <button id="ov-btn" class="primary big-btn" type="button">Start Game</button>
           </div>
         </div>
@@ -244,12 +260,7 @@
       </div>
 
       <p class="howto">
-        <strong>How to play:</strong> move with <span class="keys">← →</span> or <span class="keys">A D</span>,
-        jump with <span class="keys">Space</span>, <span class="keys">↑</span> or <span class="keys">W</span> — hold for a higher jump.
-        Bump the painting blocks from below for bonus paint tubes — each one is a tiny 8-bit version of one of your paintings.
-        Stomp the snobby collectors and gallerists from above; a side hit costs a life unless you have a power-up.
-        The cigarette makes you faster (and shows in your mouth) until a hit knocks it out. The XXX liquor bottle makes you bigger and jump higher — you sip from it every few seconds — until a hit knocks it from your hand.
-        Cross a checkpoint to respawn there, and reach the gallery across Los Angeles before the clock runs out.
+        <strong>Controls:</strong> <span class="keys">← →</span> move · <span class="keys">Space</span> jump
       </p>
       <div class="legend" aria-label="Collectibles">
         <span>
@@ -271,7 +282,7 @@
        Internal resolution 256x240 (NES-style), scaled up crisp.
        ============================================================ */
     var TILE = 16, ROWS = 15, VIEW_W = 256, VIEW_H = 240;
-    var LW = 181;                       // level width in tiles
+    var LW = 146;                       // level width in tiles — shortened
     var GRAV = 0.38, MOVE = 1.8, JUMP_V = 8.6, MAX_FALL = 9;
 
     var canvas = document.getElementById("game");
@@ -445,11 +456,50 @@
     ];
     var GALLERIST_LEGS_A = COLLECTOR_LEGS_A;
     var GALLERIST_LEGS_B = COLLECTOR_LEGS_B;
+    /* Influencers with selfie sticks — girl: long hair, pink top, denim shorts.
+       Boy: backwards cap, teal hoodie, shorts. Stick + phone drawn in drawEnemies. */
+    var INFLUENCER_GIRL_BODY = [
+      "...hhhhhhhh...",
+      "..hhhhhhhhhh..",
+      "..hSSSSSSSSh..",
+      "..hSggggggSh..",
+      "..hSSSSSSSSh..",
+      "..hhSSSSShh...",
+      "..PPPPPPPPP...",
+      ".SPPPPPPPPP...",
+      ".SPPPPPPPPP...",
+      "..PPPPPPPPP...",
+      "...DDDDDDD....",
+      "...DDD.DDD....",
+      "...DDD.DDD....",
+      "...DDD.DDD...."
+    ];
+    var INFLUENCER_BOY_BODY = [
+      "...CCCCCCCC...",
+      "..CCCCCCCCCC..",
+      "..SSSSSSSSSS..",
+      "...gggggggg...",
+      "..SSSSSSSSSS..",
+      "...SSSSSSSS...",
+      "..TTTTTTTTT...",
+      ".STTTTTTTTTT..",
+      ".STTTTTTTTTT..",
+      "..TTTTTTTTT...",
+      "...KKKKKKK....",
+      "...KKK.KKK....",
+      "...KKK.KKK....",
+      "...KKK.KKK...."
+    ];
+    var INFLUENCER_LEGS_A = ["...SS....SS...", "...SS....SS...", "...SS....SS...", "..WWW....WWW.."];
+    var INFLUENCER_LEGS_B = ["....SS..SS....", "....SS..SS....", "....SS..SS....", "...WWW...WWW.."];
+    var PAL_INF_GIRL = { h:"#24150e", S:"#c98a5a", g:"#14141c", P:"#e754a8", D:"#3a6ea8", W:"#ffffff" };
+    var PAL_INF_BOY = { C:"#e03c31", S:"#8a5a34", g:"#14141c", T:"#1a9e8a", K:"#2b2b33", W:"#ffffff" };
     var PAL_TUBE = { "#": "#b9bfc9", w: "#f2f2ee", k: "#3c4048" };
     var PAL_BRUSH = { F: "#c8ccd4", H: "#a06a35" };
     var PAL_COLLECTOR = { h:"#3a2c1c", S:"#e8b98d", g:"#14141c", K:"#1c1c26", W:"#f5f2ea", R:"#b02020", B:"#0d0d12" };
     var PAL_GALLERIST = { q:"#c9c9c9", S:"#f0c8a0", g:"#14141c", N:"#26262e", W:"#7a1f2b", B:"#0d0d12" };
     fixMap(COLLECTOR_BODY); fixMap(GALLERIST_BODY); fixMap(COLLECTOR_LEGS_A); fixMap(COLLECTOR_LEGS_B);
+    fixMap(INFLUENCER_GIRL_BODY); fixMap(INFLUENCER_BOY_BODY); fixMap(INFLUENCER_LEGS_A); fixMap(INFLUENCER_LEGS_B);
     var PAINT_COLORS = ["#e03c31", "#2b50c8", "#f2b705", "#1f9e6e", "#d63384", "#f2762e"];
 
     function drawMap(map, pal, x, y, flip) {
@@ -589,65 +639,63 @@
       function tube(tx, ty) { tubes.push({ x: tx * TILE + 3, y: ty * TILE + 2, color: PAINT_COLORS[ci++ % PAINT_COLORS.length], taken: false, phase: Math.random() * 6.28 }); }
       function brush(tx, ty, color) { brushes.push({ x: tx * TILE + 2, y: ty * TILE + 2, color: color || PAINT_COLORS[ci++ % PAINT_COLORS.length], taken: false, phase: Math.random() * 6.28 }); }
       function tubeRow(x, ty, n) { for (var i = 0; i < n; i++) tube(x + i, ty); }
-      function blob(tx, type) { var t = type === "eraser" ? "gallerist" : "collector"; enemies.push({ x: tx * TILE + 2, y: 13 * TILE - 18, w: 12, h: 18, vx: t === "gallerist" ? 0.62 : 0.36, dir: -1, type: t, alive: true, squish: 0, frame: 0 }); }
+      function blob(tx, type) { var t = type === "eraser" ? "gallerist" : type === "influencer_girl" ? "influencer_girl" : type === "influencer_boy" ? "influencer_boy" : "collector"; var spd = t === "gallerist" ? 0.62 : t.indexOf("influencer") === 0 ? 0.5 : 0.36; enemies.push({ x: tx * TILE + 2, y: 13 * TILE - 18, w: 12, h: 18, vx: spd, dir: -1, type: t, alive: true, squish: 0, frame: 0 }); }
       function power(tx, ty, type) { powerups.push({ x: tx * TILE + 2, y: ty * TILE + 3, type: type, taken: false, phase: Math.random() * 6.28 }); }
 
-      ground(0, 30); ground(33, 26); ground(62, 30); ground(95, 28); ground(126, 55);
+      ground(0, 24); ground(27, 22); ground(52, 24); ground(79, 22); ground(104, 42);
 
-      /* Power-ups: cigarettes (speed) and XXX liquor bottles (big + high jump) */
-      power(22, 11, "cig"); power(56, 11, "cig"); power(113, 9, "cig"); power(154, 10, "cig");
-      power(20, 11, "liquor"); power(76, 7, "liquor"); power(140, 11, "liquor");
+      /* Power-ups */
+      power(18, 11, "cig"); power(44, 11, "cig"); power(90, 9, "cig"); power(122, 10, "cig");
+      power(16, 11, "liquor"); power(62, 7, "liquor"); power(112, 11, "liquor");
 
-      /* Section 1 — home stretch */
+      /* Section 1 */
       tubeRow(5, 11, 3);
       setTile(9, 9, T.BRICK); setTile(10, 9, T.SUPPLY); setTile(11, 9, T.BRICK);
-      wood(14, 10, 3); tube(15, 9);
-      wood(18, 11, 4); brush(19, 10, "#e03c31");
-      blob(24, "blob"); blob(27, "blob");
+      wood(13, 10, 3); tube(14, 9);
+      wood(17, 11, 3); brush(18, 10, "#e03c31");
+      blob(20, "influencer_girl"); blob(22, "blob");
 
       /* Section 2 */
-      tubeRow(35, 11, 3);
-      blob(38, "blob");
-      setTile(41, 9, T.BRICK); setTile(42, 9, T.SUPPLY); setTile(43, 9, T.BRICK);
-      wood(45, 10, 3); tube(46, 9);
-      wood(49, 8, 3); brush(50, 7, "#2b50c8");
-      blob(53, "eraser");
-      tubeRow(55, 11, 2);
+      tubeRow(29, 11, 3);
+      blob(32, "influencer_boy");
+      setTile(35, 9, T.BRICK); setTile(36, 9, T.SUPPLY); setTile(37, 9, T.BRICK);
+      wood(39, 10, 3); tube(40, 9);
+      wood(42, 8, 3); brush(43, 7, "#2b50c8");
+      blob(46, "eraser");
+      tubeRow(47, 11, 2);
 
-      /* Section 3 — past checkpoint 1 (tile 64) */
-      blob(66, "blob");
-      wood(70, 11, 3); tube(71, 10);
-      wood(74, 9, 4); tubeRow(75, 8, 2); brush(77, 8, "#f2b705");
-      wood(79, 11, 3); tube(80, 10);
-      blob(84, "blob"); blob(88, "eraser");
-      setTile(86, 9, T.SUPPLY);
+      /* Section 3 — checkpoint 1 at 54 */
+      blob(56, "influencer_girl");
+      wood(59, 11, 3); tube(60, 10);
+      wood(63, 9, 4); tubeRow(64, 8, 2); brush(66, 8, "#f2b705");
+      wood(68, 11, 3); tube(69, 10);
+      blob(72, "blob"); blob(74, "influencer_boy");
+      setTile(73, 9, T.SUPPLY);
 
       /* Section 4 */
-      setTile(100, 9, T.BRICK); setTile(101, 9, T.SUPPLY); setTile(102, 9, T.BRICK);
-      setTile(103, 9, T.SUPPLY); setTile(104, 9, T.BRICK);
-      tubeRow(100, 7, 5);
-      blob(108, "eraser");
-      wood(110, 10, 4); tubeRow(111, 9, 2);
-      blob(116, "blob"); blob(119, "blob");
+      setTile(82, 9, T.BRICK); setTile(83, 9, T.SUPPLY); setTile(84, 9, T.BRICK);
+      setTile(85, 9, T.SUPPLY); setTile(86, 9, T.BRICK);
+      tubeRow(82, 7, 5);
+      blob(89, "eraser");
+      wood(91, 10, 4); tubeRow(92, 9, 2);
+      blob(96, "influencer_girl"); blob(99, "blob");
 
-      /* Final stretch — checkpoint 2 at tile 129 */
-      blob(135, "blob");
-      setTile(139, 9, T.SUPPLY);
-      blob(143, "eraser");
-      setTile(147, 9, T.SUPPLY);
-      blob(151, "blob");
-      tubeRow(153, 11, 3);
-      /* staircase up to the gallery plateau */
+      /* Final — checkpoint 2 at 106 */
+      blob(110, "influencer_boy");
+      setTile(114, 9, T.SUPPLY);
+      blob(118, "eraser");
+      setTile(121, 9, T.SUPPLY);
+      blob(125, "influencer_girl");
+      tubeRow(128, 11, 3);
       var sx, sy, i, j;
-      for (i = 0; i < 5; i++) for (j = 0; j <= i; j++) setTile(159 + i, 12 - j, T.SOLID);
-      for (sx = 164; sx <= 170; sx++) setTile(sx, 8, T.SOLID);
-      brush(167, 7, "#d63384");
-      tubeRow(172, 11, 2);
+      for (i = 0; i < 5; i++) for (j = 0; j <= i; j++) setTile(132 + i, 12 - j, T.SOLID);
+      for (sx = 137; sx <= 143; sx++) setTile(sx, 8, T.SOLID);
+      brush(140, 7, "#d63384");
 
-      goalTileX = 176;
+      goalTileX = 141;
       checkpoints = [
-        { tileX: 64, x: 64 * TILE, active: false },
-        { tileX: 129, x: 129 * TILE, active: false }
+        { tileX: 54, x: 54 * TILE, active: false },
+        { tileX: 106, x: 106 * TILE, active: false }
       ];
       totalTubes = tubes.length;
       totalBrushes = brushes.length;
@@ -680,10 +728,21 @@
     }
     function showOverlay(title, text, btn) {
       ovTitle.innerHTML = title;
-      ovText.textContent = text;
+      ovText.innerHTML = text;
       ovBtn.textContent = btn;
       overlay.classList.remove("hidden");
     }
+    /* Prevent double-click / double-tap zoom — game fills the window */
+    document.addEventListener("dblclick", function (ev) { ev.preventDefault(); }, { passive: false });
+    document.addEventListener("gesturestart", function (ev) { ev.preventDefault(); }, { passive: false });
+    document.addEventListener("gesturechange", function (ev) { ev.preventDefault(); }, { passive: false });
+    var lastTouchEnd = 0;
+    document.addEventListener("touchend", function (ev) {
+      var now = Date.now();
+      if (now - lastTouchEnd <= 350) ev.preventDefault();
+      lastTouchEnd = now;
+    }, { passive: false });
+    document.addEventListener("touchmove", function (ev) { if (ev.scale && ev.scale !== 1) ev.preventDefault(); }, { passive: false });
     function hideOverlay() { overlay.classList.add("hidden"); }
 
     function resetPlayer(atX) {
@@ -718,7 +777,7 @@
       if (lives < 0) {
         state = "over";
         sfx("over");
-        showOverlay("Game Over", "The LA night swallows the canvas… but every great painter starts another one. Final score: " + score + ".", "Try Again");
+        showOverlay("Game Over", "Score: " + score, "Try Again");
       } else {
         cigActive = false; bigActive = false; invuln = 0; drinkAnim = 0; drinkCycle = 0;
         if (fallingProps) fallingProps.length = 0;
@@ -737,16 +796,13 @@
       sfx("win"); stopBgm();
       updateHud();
       showOverlay("Level 1<br />Complete!",
-        "You reached the gallery — LEVEL 1 is complete! Paint tubes: " + tubeCount + "/" + totalTubes +
-        " · Brushes: " + brushCount + "/" + totalBrushes +
-        " · Time bonus included. Final score: " + score +
-        ". Next up: LEVEL 2 — the 3D gallery opening.",
+        "Level 2 — survive your reception<br />Score: " + score,
         "Continue to Level 2 ▸");
     }
     function togglePause() {
       if (state === "playing") {
         state = "paused"; stopBgm();
-        showOverlay("Paused", "Take a breath. The paint isn't going anywhere.", "Resume");
+        showOverlay("Paused", "", "Resume");
       } else if (state === "paused") {
         state = "playing"; hideOverlay(); startBgm();
       }
@@ -873,7 +929,7 @@
         }
         e.frame++;
         e.vy = Math.min((e.vy || 0) + GRAV, MAX_FALL);
-        e.vx = e.dir * (e.type === "gallerist" ? 0.62 : 0.36);
+        e.vx = e.dir * (e.type === "gallerist" ? 0.62 : e.type.indexOf("influencer") === 0 ? 0.5 : 0.36);
         e.hitWall = false;
         moveAndCollide(e, false);
         if (e.hitWall) e.dir *= -1;
@@ -1294,6 +1350,22 @@
         if (e.type === "gallerist") {
           drawMap(GALLERIST_BODY, PAL_GALLERIST, x, y, flip);
           drawMap(legs, PAL_GALLERIST, x, y + 14, flip);
+        } else if (e.type === "influencer_girl" || e.type === "influencer_boy") {
+          var isGirl = e.type === "influencer_girl";
+          var iLegs = e.frame % 24 < 12 ? INFLUENCER_LEGS_A : INFLUENCER_LEGS_B;
+          var iPal = isGirl ? PAL_INF_GIRL : PAL_INF_BOY;
+          drawMap(isGirl ? INFLUENCER_GIRL_BODY : INFLUENCER_BOY_BODY, iPal, x, y, flip);
+          drawMap(iLegs, iPal, x, y + 14, flip);
+          /* selfie stick: diagonal pole out from the hand + phone on top */
+          var hx = flip ? x + 13 : x + 2, hy = y + 8;
+          var dirS = flip ? 1 : -1;
+          ctx.fillStyle = "#c9ccd4";
+          for (var s = 0; s < 9; s++) ctx.fillRect(hx + dirS * s, hy - s, 1, 1);
+          var px = hx + dirS * 9, py = hy - 12;
+          ctx.fillStyle = "#14141c"; ctx.fillRect(px - 2, py, 5, 7);
+          ctx.fillStyle = "#7dd7f0"; ctx.fillRect(px - 1, py + 1, 3, 4);
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(px, py + 2, 1, 1);
+          if ((frameCount + Math.floor(e.x)) % 90 < 6) { ctx.fillStyle = "#fffbe0"; ctx.fillRect(px - 3, py - 2, 7, 1); ctx.fillRect(px, py - 3, 1, 3); }
         } else {
           drawMap(COLLECTOR_BODY, PAL_COLLECTOR, x, y, flip);
           drawMap(legs, PAL_COLLECTOR, x, y + 14, flip);

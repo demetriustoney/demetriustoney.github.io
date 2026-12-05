@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
 <title>Gallery Reception 3D — Demetrius Toney Solo Show</title>
@@ -11,10 +11,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:Verdana,Geneva,sans-serif;color:#fff}
-  button{min-height:40px}
-  #game{position:fixed;inset:0}
-  canvas{display:block}
+  html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#111;font-family:Verdana,Geneva,sans-serif;color:#fff;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+  button{min-height:40px;touch-action:none}
+  #game{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;touch-action:none}
+  #game canvas{width:100%!important;height:100%!important}
+  canvas{display:block;touch-action:none}
   /* HUD */
   /* HUD — slim corner chips: small, quiet, and out of the sightlines */
   #hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:8px 10px;pointer-events:none;z-index:5;gap:8px;flex-wrap:wrap}
@@ -186,7 +187,7 @@
   WASD / Arrows — Walk &nbsp;•&nbsp; Mouse — Look (click the room to lock the mouse)<br>
   <b>SHIFT</b> — Run &nbsp;•&nbsp; <b>SPACE</b> — Jump<br>
   <b>E</b> — Talk / use the exit door &nbsp;•&nbsp; Walk up to anyone with a <b>!</b> to talk — or <b>click / tap their ! marker</b> to talk to them from where you stand. People will also come up to <b>you</b> — to talk, take pictures of the paintings, and ask for selfies.<br>
-  <b>C</b> — Smoke / Puff. Your pack holds <b>20</b> — press it outside and watch your hands: the pack comes up, you pull one out and put it in your mouth. Smoking only happens <b>outside on the street</b> (exit door, south wall). Smoke in here and it's over.<br>
+  <b>C</b> — Smoke / Puff. Your pack holds <b>20</b> — press it outside and watch your hands: the pack comes up, you pull one out and put it in your mouth. Smoking only happens <b>outside on the street</b> (exit door, south wall). Smoke in here and it's over. Each puff: <b>+3 social battery</b>. Talking to <b>Raffi</b> or <b>Ben</b>: <b>+50</b>. Watching <b>the band</b> perform all the way through: back to <b>100%</b>.<br>
   Drinks come from the <b>bartender</b> at the bar — he asks what you want, and he cuts you off at 75% drunk.<br>
   Talking costs you: any conversation you actually have — instead of bailing with <b>Walk away</b> — drains <b>6 social battery</b> when it ends. Your <b>gallerist</b> comes to check on you. Outside, the smokers talk art and may ask <b>you</b> for a cigarette — ask them back: about <b>1 in 3</b> is carrying a spare. Talking to <b>Su</b> costs 6 social battery. He knows.
 </div>
@@ -262,8 +263,8 @@
 </div>
 
 <div id="mission">
-  <h1>mission: survive</h1>
-  <p>you're at your opening reception...good luck<br><span style="font-size:14px;opacity:.75">first person — wasd to walk, mouse to look, e to talk. keep your social battery alive. last the full 5 minutes — that's the only way to win. the END GAME button in the corner stays locked until you've finished the 5 minutes; once time's up it unlocks, and you can keep exploring or end the night from there. every conversation you stick with costs 6 social battery — walking away is free. drinks come from the bartender at the bar. smoking happens outside, through the exit door — never in here.</span></p>
+  <h1>level 2</h1>
+  <p>Level 2 — survive your reception<br>(try to keep your social battery up till the end of the night)<br><span style="font-size:14px;opacity:.75">Hint: drinking and smoking helps.</span></p>
   <button id="startBtn">ENTER THE RECEPTION</button>
 </div>
 
@@ -2195,7 +2196,7 @@ function finishSmokeAnim(fromPack){
  var hc=document.getElementById('handCig');
  hc.style.opacity='0';
  litCig=true; puffsLeft=5; smokes++; document.getElementById('smokes').textContent=smokes;
- battery=Math.min(100,battery+7);
+ // lighting up gives nothing by itself — each PUFF is what restores you: +3 social battery per puff (see doPuff)
  updatePack(); updateSmokeUI();
  // hands settle back down to idle with the cigarette in your mouth
  setHands('translateX(-50%)');
@@ -2213,13 +2214,16 @@ function cancelSmokeAnim(){
 }
 function doPuff(){
  puffsLeft--;
+ // every puff restores +3 social battery
+ battery=Math.min(100,battery+3);
+ document.getElementById('batteryBar').style.width=battery+'%';
  // your hand comes up to the cigarette in your mouth as you puff
  if(!smokingAnim){ setHands('translateX(-50%) translateY(-52px) scale(1.06)'); setTimeout(function(){ if(!smokingAnim) setHands('translateX(-50%)'); },520); }
  spawnDomPuff(); spawnDomPuff();
  var fx=-Math.sin(camYaw), fz=-Math.cos(camYaw);
  spawnPuff(playerPos.x+fx*0.4,1.48,playerPos.z+fz*0.4);
- if(puffsLeft<=0){ litCig=false; updateSmokeUI(); toast('The cigarette burns out. Down to the filter.'); }
- else toast('Puff. '+puffsLeft+' left in this one.');
+ if(puffsLeft<=0){ litCig=false; updateSmokeUI(); toast('Last puff — +3 social battery. The cigarette burns out, down to the filter.'); }
+ else toast('Puff. +3 social battery. '+puffsLeft+' left in this one.');
 }
 // ---------- THE GALLERIST ENDING ----------
 // Smoke inside and the nearest gallerist SEES it: she drops everything
@@ -2354,12 +2358,23 @@ var talkingTo=null;
 // transaction, not a conversation — both mark the session charged so
 // it never double-dips.)
 var dialogConvoCharged=false, dialogWalkedAway=false;
+// RESTORATIVE TALKS: talking to Raffi or Ben restores +50 social
+// battery (half the bar) instead of costing the usual 6 — talkRaffi /
+// talkBen set this when they open, and it lands here when the
+// conversation actually ends (walking away cold gets nothing).
+var dialogBatteryBonus=0;
 function closeDialog(){
- if(inDialog&&!dialogWalkedAway&&!dialogConvoCharged){
+ if(inDialog&&!dialogWalkedAway&&dialogBatteryBonus>0){
+   dialogConvoCharged=true;
+   battery=Math.min(100,battery+dialogBatteryBonus);
+   document.getElementById('batteryBar').style.width=battery+'%';
+   toast('Good company. Social battery +'+dialogBatteryBonus+'.');
+ } else if(inDialog&&!dialogWalkedAway&&!dialogConvoCharged){
    dialogConvoCharged=true;
    battery=Math.max(5,battery-6);
    document.getElementById('batteryBar').style.width=battery+'%';
  }
+ dialogBatteryBonus=0;
  dialogEl.style.display='none'; inDialog=false;
  if(dialogCleanup){ var dc=dialogCleanup; dialogCleanup=null; dc(); }
  else if(talkingTo&&(talkingTo.state==='pose')) talkingTo.state='wander';
@@ -2373,7 +2388,7 @@ function openDialog(who,line,choices){
  // a fresh conversation (not a mid-conversation reopen, like the
  // collector drag handing you from one dialog to the next) resets
  // the charge flags
- if(!inDialog){ dialogConvoCharged=false; dialogWalkedAway=false; }
+ if(!inDialog){ dialogConvoCharged=false; dialogWalkedAway=false; dialogBatteryBonus=0; }
  inDialog=true; if(document.exitPointerLock&&document.pointerLockElement) document.exitPointerLock();
  dialogEl.style.display='block'; dWho.textContent=who; dLine.textContent=line; dFb.textContent=''; dFb.style.fontSize=''; dChoices.innerHTML='';
  choices.forEach(function(ch){ var b=document.createElement('button'); b.textContent=ch.label; b.addEventListener('click',ch.fn); dChoices.appendChild(b); });
@@ -2599,7 +2614,7 @@ function talkRaffi(){
   [
    {label:'*he chuckles*',fn:function(){
       raffi.mesh.userData.chuckleStart=performance.now()/1000; // his model chuckles too — watch him
-      dChoices.innerHTML=''; dFb.style.color='#8fd07a'; dFb.textContent='He chuckles. That is all he says. +10 reputation, +10 battery.'; rep+=10; battery=Math.min(100,battery+10); chats++; updateScore();
+      dChoices.innerHTML=''; dFb.style.color='#8fd07a'; dFb.textContent='He chuckles. That is all he says. +10 reputation. (Talking to Raffi restores +50 social battery when you head back.)'; rep+=10; chats++; updateScore();
       var b=document.createElement('button'); b.textContent='Back to the crowd'; b.addEventListener('click',closeDialog); dChoices.appendChild(b);
    }},
    {label:'"Can I bum a cigarette?"',fn:function(){
@@ -2609,6 +2624,7 @@ function talkRaffi(){
       var b2=document.createElement('button'); b2.textContent='Back to the crowd'; b2.addEventListener('click',closeDialog); dChoices.appendChild(b2);
    }}
   ]);
+ dialogBatteryBonus=50; // talking to Raffi restores +50 social battery (lands in closeDialog)
 }
 // ---------- BEN + CUTSCENE ----------
 function talkBen(){
@@ -2624,6 +2640,7 @@ function talkBen(){
    }},
    {label:'"Not yet — I have to survive this room first."',fn:function(){ dLine.textContent='"Coward\'s answer. Respect. I\'ll be right here by the bar, pretending the wine doesn\'t make me feel things."'; dChoices.innerHTML=''; dFb.textContent='Ben respects the grind. +5 reputation'; rep+=5; updateScore(); }}
   ]);
+ dialogBatteryBonus=50; // talking to Ben restores +50 social battery (lands in closeDialog)
 }
 // ---------- BEN'S SMOKE BREAK — out on the street, not the alley ----------
 // Agreeing to smoke with Ben: the screen FADES TO BLACK, and when it comes
@@ -3032,7 +3049,8 @@ function finishBandPerformance(finished){
  if(ambMaster) ambMaster.gain.value=0.55;
  var bonus=finished?(20+Math.floor(bandScore/400)):8;
  rep+=bonus; chats++; updateScore();
- toast(finished?('SAYONARA. The whole room applauds the walls. +'+bonus+' reputation'):('You wave the song off early. Still — they played your opening. +'+bonus+' reputation'),4200);
+ if(finished){ battery=100; document.getElementById('batteryBar').style.width='100%'; document.getElementById('batteryBar').style.background='#c9962e'; } // watching the band perform, all the way through, restores social battery to 100%
+ toast(finished?('SAYONARA. The whole room applauds the walls. +'+bonus+' reputation — social battery restored to 100%.'):('You wave the song off early. Still — they played your opening. +'+bonus+' reputation'),4200);
 }
 document.getElementById('bandStop').addEventListener('click',function(){ finishBandPerformance(false); });
 document.getElementById('sayonaraAudio').addEventListener('ended',function(){ finishBandPerformance(true); });
@@ -3250,7 +3268,7 @@ function animate(){
  if(started&&!inDialog&&!inCutscene&&!gameOver&&!smokingAnim&&!curatorSeq){
    survived+=dt;
    if(gameOver){ battery=Math.max(0,battery-dt*30); document.getElementById('batteryBar').style.width=battery+'%'; }
-   battery=Math.max(0,battery-dt*1.5); // social battery drains FAST now — nearly double the old rate; a full battery is ~65 seconds of open room
+   battery=Math.max(0,battery-dt*1.25); // social battery drain — eased off a little from the 1.5/s rate, so a full battery lasts ~80 seconds of open room
    drunk=Math.max(0,drunk-dt*1.6);
    document.getElementById('drunk').textContent=gameOver?'PASSED OUT':(drunk>=65?'very drunk':(drunk>=35?'tipsy':(drunk>5?'buzzed':'sober')));
    if(smokeTimer>0){ smokeTimer-=dt; if(smokeTimer<=0){ viewCig.visible=false; } }
@@ -3794,7 +3812,23 @@ function ambClink(){
  o.connect(g); g.connect(ambMaster); o.start(t0); o.stop(t0+0.4);
 }
 
-document.getElementById('startBtn').addEventListener('click',function(){ document.getElementById('mission').style.display='none'; started=true; startAmbience(); lockPointer(); toast('Mission: SURVIVE 5 MINUTES. WASD to walk, mouse to look. Press E near a ! to talk.'); });
+// ---------- FULLSCREEN + NO DOUBLE-CLICK / DOUBLE-TAP ZOOM ----------
+// The game fills the whole window, and zoom gestures are killed so a
+// double-click or double-tap while playing never zooms the page.
+function goFullscreen(){
+ try{
+   var el=document.documentElement;
+   if(!document.fullscreenElement&&el.requestFullscreen){ var fp=el.requestFullscreen(); if(fp&&fp.catch) fp.catch(function(){}); }
+ }catch(err){}
+}
+document.addEventListener('dblclick',function(e){ e.preventDefault(); },{passive:false});
+document.addEventListener('gesturestart',function(e){ e.preventDefault(); });
+document.addEventListener('gesturechange',function(e){ e.preventDefault(); });
+// (No touchend blocker: double-tap zoom is already killed by
+// touch-action:none + user-scalable=no above, and blocking rapid
+// touchends would eat fast taps in the tap-fast mini-games.)
+document.addEventListener('wheel',function(e){ if(e.ctrlKey) e.preventDefault(); },{passive:false});
+document.getElementById('startBtn').addEventListener('click',function(){ document.getElementById('mission').style.display='none'; started=true; goFullscreen(); startAmbience(); lockPointer(); toast('Level 2 — survive your reception. Keep your social battery up till the end of the night.'); });
 addEventListener('resize',function(){ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
 })();
 </script>
