@@ -322,15 +322,20 @@
     /* ---------------- Pixel maps ----------------
        Player restyled like NES Mega Man: oversized head (~half the
        sprite), compact torso, chunky arms and legs, bold shading.
-       Outfit kept: black curly hair, lighter brown skin, light-blue
-       denim button-up BUTTONED except the top two buttons (white tee
-       shows in a V at the chest), brown baggy slacks, brown boots
-       mostly covered by the slacks. Sprite is 16 wide x 22 tall. */
+       Outfit kept: longer black curly hair — slightly fuller, rounder
+       curls (not a full afro), a little bit of bangs (small fringe
+       tufts over the forehead) — falling in locks to the shoulders,
+       thick black mustache, slightly lighter
+       brown skin, light-blue denim button-up BUTTONED except the top
+       two buttons (white tee shows in a V at the chest), brown baggy
+       slacks, brown boots mostly covered by the slacks.
+       Sprite is 16 wide x 22 tall. */
     var PAL_PLAYER = {
       H: "#17110d",  // black curly hair
       h: "#2e211a",  // hair highlight
-      S: "#b08256",  // skin — lightened
-      s: "#96683d",  // skin shadow
+      M: "#17110d",  // thick mustache
+      S: "#c09268",  // skin — slightly lighter
+      s: "#a87a4e",  // skin shadow
       e: "#17110b",  // eyes
       w: "#ffffff",  // eye highlight
       D: "#7fb2dd",  // light-blue denim
@@ -343,22 +348,22 @@
     };
     /* Head + torso, rows 0-15 (16 rows). Legs are separate frames. */
     var BODY_IDLE = [
-      "....HHHHHHHH....",
-      "..HHHHHHHHHHHH..",
+      "...HHHHHHHHHH...",
       ".HHhHHHHHHHHhHH.",
-      ".HHSSSSSSSSSSHH.",
-      "..SSSSSSSSSSSS..",
-      "..SSeSSSSSeSSS..",
-      "..SSewSSSw eSS..".replace(" ",""),
-      "..SSSSSSSSSSSS..",
-      "...SSSSSSSSSS...",
-      "....SSSSSSSS....",
-      "..DDDWWWWDDD....".slice(0,16),
-      ".SDDDDWWDDDDDS..".slice(0,16),
-      ".SDDDDDbDDDDDS..".slice(0,16),
+      "HHhHHHHHHHHHHhHH",
+      "HHHSHHSHHSHHSHHH",
+      ".HhSSHSSSSHSShH.",
+      ".HHSeSSSSSeSSHH.",
+      ".HHSewSSSweSSHH.",
+      ".HHSSSSsSSSSSHH.",
+      ".HHSSMMMMMMSSHH.",
+      ".HHSMMMssMMMSHH.",
+      ".HHDDDWWWWDDDHH.",
+      ".SDDDDDWWDDDDDS.",
+      ".SDDDDDbDDDDDDS.",
       "..DDDDDbDDDDD...",
       "..DDDDDbDDDDD...",
-      "...PPPPPPPPP....".slice(0,16)
+      "...PPPPPPPPP...."
     ];
     /* fix row lengths to exactly 16 by padding/truncating in code below */
     var BODY_RUN_ARMS = BODY_IDLE.slice();
@@ -717,10 +722,7 @@
       setTile(121, 9, T.SUPPLY);
       blob(125, "influencer_girl");
       tubeRow(128, 11, 3);
-      var sx, sy, i, j;
-      for (i = 0; i < 5; i++) for (j = 0; j <= i; j++) setTile(132 + i, 12 - j, T.SOLID);
-      for (sx = 137; sx <= 143; sx++) setTile(sx, 8, T.SOLID);
-      brush(140, 7, "#d63384");
+      brush(131, 11, "#d63384");
 
       goalTileX = 141;
       checkpoints = [
@@ -1420,9 +1422,9 @@
       /* sprite is 16 wide x 22 tall, feet at bottom centre */
       drawMap(BODY_IDLE, PAL_PLAYER, -8, -22, flip);
       drawMap(legs, PAL_PLAYER, -8, -6, flip);
-      /* cigarette in the mouth while the speed power-up is active */
+      /* cigarette at the mustache while the speed power-up is active */
       if (cigActive && state !== "dying") {
-        var mx = flip ? -13 : 5, my = -16;
+        var mx = flip ? -13 : 5, my = -14;
         drawMap(CIG_MAP, PAL_CIG, mx, my, flip);
         if (frameCount % 24 < 8) { ctx.fillStyle = "#e8e8e8"; ctx.fillRect(flip ? -14 : 12, my - 2 - (frameCount % 8 > 3 ? 1 : 0), 1, 1); }
       }
